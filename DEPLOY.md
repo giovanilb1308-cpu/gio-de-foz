@@ -13,6 +13,10 @@ O GitHub Actions também permite publicar manualmente.
 
 A rotina não altera DNS, segredos, produtos da Kiwify nem o banco de dados. O Worker existente utiliza o banco D1 `DB` para o pós-compra, Workers AI `AI` para o concierge e as variáveis listadas em `scripts/cloudflare-target.mjs`. A expiração do token impede novas publicações por essa credencial.
 
+## Concierge público
+
+O binding `AI` é configurado para prévia e produção no arquivo `wrangler.toml`. A conversa responde saudações e condições comerciais pelo guia da marca. Perguntas abertas são encaminhadas ao modelo. Antes de acrescentar bindings ou variáveis necessários ao pós-compra, preserve as configurações existentes no projeto e no arquivo Wrangler.
+
 ## Consultoria individual
 
 A oferta de R$ 299 encaminha o visitante para solicitar o contrato e os horários diretamente a Gio. O material disponível continha uma minuta com dados do prestador em aberto. Para reativar o pagamento automático, inclua o PDF final aprovado em `contratar/contrato-vigente.pdf` e registre a versão, o SHA-256 exato e `"aprovado": true` em `contratar/contrato.json`. A página confere o PDF e o Worker registra o aceite antes de liberar o checkout e o recibo. O esquema idempotente usado pelo Worker está em `database/schema.sql`, com acesso bloqueado no site. Valide o fluxo na prévia. Os outros cinco serviços passam pelo aceite de escopo e preço em suas páginas e seguem para os checkouts correspondentes.
