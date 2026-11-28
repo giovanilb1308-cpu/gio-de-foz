@@ -12,7 +12,7 @@ jobs:
         run: |
           python3 - <<'PY'
           import json, urllib.request as http, urllib.error, concurrent.futures
-          site = 'https://bbdb858d.gio-de-foz.pages.dev'
+          site = 'https://7dec2931.gio-de-foz.pages.dev'
           panel = 'https://gdf-connect.pages.dev'
           headers={'User-Agent':'Mozilla/5.0 (compatible; GioSiteCheck/1.0)','Accept':'application/json'}
           def call(host,path,data=None):
@@ -26,6 +26,7 @@ jobs:
               ('greeting','Oi',[]),('followup','E quanto custa?',[{'role':'user','content':'Quero conhecer Itaipu'}]),
               ('offer','Quero contratar o roteiro em PDF',[]),
               ('open','Por que os rios Paraná e Iguaçu podem ter tons de água diferentes?',[]),
+              ('engineering','Como a água vira eletricidade em Itaipu? Explica de um jeito simples.',[]),
               ('plan','Tenho dois dias em Foz, quero ver as Cataratas e Itaipu. Como divido o tempo?',[]),
               ('handoff','Quero falar com o Gio',[])]
           def ask(case):
@@ -35,6 +36,7 @@ jobs:
               offer=(d.get('offer') or {}).get('url');sources=[s.get('url','') for s in d.get('sources',[])]
               ok=code==200 and bool(d.get('answer'))
               if key=='open': ok &= d.get('mode')=='workers-ai' and any(t in d.get('answer','').lower() for t in ['sediment','partícul','minera','turbidez','argila','matéria','material','suspens'])
+              if key=='engineering': ok &= d.get('mode')=='workers-ai' and 'turbina' in d.get('answer','').lower()
               if key=='greeting': ok &= d.get('needsHuman') is False and not offer
               if key=='followup': ok &= any('turismoitaipu' in u for u in sources)
               if key=='offer': ok &= offer=='/contratar/roteiro.html'
@@ -43,8 +45,11 @@ jobs:
               return key,ok,code,d.get('mode'),offer,str(d.get('answer',raw))[:390]
           with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool: results=list(pool.map(ask,cases))
           for result in results: print(result)
-          code,asset=call(panel,'/visitante-painel.js')
-          print('Painel publicado',code,'visitante-form' in asset)
+          for host in [panel,'https://painel.giodefoz.com.br']:
+              try:
+                  code,asset=call(host,'/visitante-painel.js')
+                  print('Painel publicado',host,code,'visitante-form' in asset)
+              except OSError as e: print('Painel indisponível',host,str(e))
           code,text=call(panel,'/api/theo-master-simulate',{'channel':'site','message':'Oi'})
           print('Proteção do teste',code,text[:140])
           code,text=call(panel,'/api/theo-public-chat',{'question':'O que diferencia a margem brasileira da argentina nas Cataratas?','locale':'pt'})
