@@ -16,11 +16,13 @@ jobs:
           def ask(case):
               host, question = case
               data = json.dumps({'question':question, 'locale':'pt-BR'}).encode()
-              req = http.Request(host+'/api/theo-public-chat', data=data, headers={'Content-Type':'application/json','Origin':host})
+              req = http.Request(host+'/api/theo-public-chat', data=data, headers={'Content-Type':'application/json','Origin':host,'User-Agent':'Mozilla/5.0 (compatible; GioSiteCheck/1.0)','Accept':'application/json','Referer':host+'/'})
               try:
                   with http.urlopen(req,timeout=30) as reply:
                       body=json.load(reply)
                       return (host, question, reply.status, body.get('reason'), body.get('mode'),body.get('needsHuman'),str(body.get('answer',''))[:325])
+              except urllib.error.HTTPError as e:
+                  return (host,question,e.code,e.geturl(),e.headers.get('server'),e.read(420).decode('utf8','replace'))
               except Exception as e:
                   return (host,question,str(e))
           with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
