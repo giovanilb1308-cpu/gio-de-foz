@@ -12,7 +12,7 @@ jobs:
         run: |
           python3 - <<'PY'
           import json, urllib.request as http, urllib.error, concurrent.futures
-          site = 'https://b152e9b2.gio-de-foz.pages.dev'
+          site = 'https://giodefoz.com.br'
           panel = 'https://gdf-connect.pages.dev'
           headers={'User-Agent':'Mozilla/5.0 (compatible; GioSiteCheck/1.0)','Accept':'application/json'}
           def call(host,path,data=None):
@@ -48,5 +48,7 @@ jobs:
           print('Proteção do teste',code,text[:140])
           code,text=call(panel,'/api/theo-public-chat',{'question':'O que diferencia a margem brasileira da argentina nas Cataratas?','locale':'pt'})
           print('Provedor público disponível',code,text[:470])
+          code,text=call(site,'/api/order/session')
+          print('Estado público do atendimento pós-compra',code,text[:150])
           assert all(r[1] for r in results)
           PY
