@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { targetBranch } from "./cloudflare-target.mjs";
 
-const source = await readFile(new URL("../site/_worker.js", import.meta.url));
+const source = await readFile(new URL("../_worker.js", import.meta.url));
 const { default: worker, validate } = await import("data:text/javascript;base64," + source.toString("base64"));
 const vars = ["KIWIFY_CLIENT_ID","KIWIFY_CLIENT_SECRET","KIWIFY_ACCOUNT_ID",
   "KIWIFY_PRODUCTS_JSON","KIWIFY_WEBHOOK_TOKEN","DATA_PEPPER"];

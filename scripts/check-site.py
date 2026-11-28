@@ -7,7 +7,7 @@ import hashlib
 import sqlite3
 import re
 
-SITE = Path(__file__).resolve().parents[1] / "site"
+SITE = Path(__file__).resolve().parents[1]
 OFFERS = {
     "roteiro": ("tIoMAyL", "R$ 50"),
     "assessoria": ("mr2Gpe2", "R$ 199"),
@@ -80,7 +80,7 @@ def check():
         assert hashlib.sha256(pdf.read_bytes()).hexdigest() == manifest["sha256"]
     else:
         assert not pdf.exists(), "Publique apenas o PDF final aprovado."
-    schema = (SITE.parent / "database/schema.sql").read_text()
+    schema = (SITE / "database/schema.sql").read_text()
     with sqlite3.connect(":memory:") as db:
         db.executescript(schema)
         db.executescript(schema)

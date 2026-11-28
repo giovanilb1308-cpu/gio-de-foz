@@ -79,6 +79,8 @@ async function consulta(req, env) {
 }
 
 export default {async fetch(req,env){const url=new URL(req.url);try{
+ const internal = ['/README.md', '/DEPLOY.md', '/.github', '/database', '/scripts'];
+ if (internal.some(path => url.pathname === path || url.pathname.startsWith(path + '/'))) return new Response('Not found', {status:404});
  if(!url.pathname.startsWith('/api/')){if(/\/(?:setup|schema|wrangler)|\.sql$|^\/_worker/.test(url.pathname))return new Response('Not found',{status:404});const res=await env.ASSETS.fetch(req);const headers=new Headers(res.headers);headers.set('Referrer-Policy','no-referrer');headers.set('X-Content-Type-Options','nosniff');headers.set('Permissions-Policy','camera=(), microphone=(), geolocation=()');if(url.pathname.startsWith('/minha-selecao'))headers.set('Cache-Control','no-store');return new Response(res.body,{status:res.status,headers});}
  // Public concierge route is separate from the paid post-purchase workflow.
  if(url.pathname==='/api/theo-public-chat'){

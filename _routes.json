@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "include": [
+    "/api/*",
+    "/minha-selecao/*",
+    "/README.md",
+    "/DEPLOY.md",
+    "/.github*",
+    "/database*",
+    "/scripts*"
+  ],
+  "exclude": []
+}

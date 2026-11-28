@@ -1,3 +1,4 @@
 /contratar/termos.html  /contratar/  302
 /contratar/termos  /contratar/  302
 /contratar/contrato-v05.pdf  /contratar/  302
+/site/*  /:splat  301
