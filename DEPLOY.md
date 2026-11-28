@@ -1,6 +1,10 @@
 # Publicação do site Gio de Foz
 
-O diretório `site/` contém a versão pública para o projeto Cloudflare Pages `gio-de-foz`. O painel administrativo permanece em seu repositório próprio. O GitHub Actions verifica a proposta sem credenciais. A publicação é manual.
+A raiz do repositório contém a versão pública para o projeto Cloudflare Pages `gio-de-foz`. O painel administrativo permanece em seu repositório próprio. A integração nativa do Cloudflare Pages publica uma prévia por branch e atualiza o site ao integrar em `main`. Verifique, na prévia e no domínio principal, a página inicial, as seis ofertas e o endpoint do contrato. As rotas públicas ficam na raiz. A pasta `database/`, os scripts de verificação e o material do repositório ficam fora das rotas dos visitantes.
+
+## Publicação manual alternativa
+
+O GitHub Actions também permite publicar manualmente.
 
 1. Guarde `CLOUDFLARE_ACCOUNT_ID` e um `CLOUDFLARE_API_TOKEN` válido e reservado no GitHub, em **Settings → Secrets and variables → Actions**. A publicação precisa de **Cloudflare Pages → Editar**.
 2. Com a versão integrada em `main`, abra **Actions → Site Gio de Foz → Run workflow** e escolha `preview`. A ação confirma o domínio do projeto, registra o ID da implantação que está em produção e publica a prévia na branch `revisao-site`.
@@ -11,7 +15,7 @@ A rotina não altera DNS, segredos, produtos da Kiwify nem o banco de dados. O W
 
 ## Consultoria individual
 
-A oferta de R$ 299 encaminha o visitante para solicitar o contrato e os horários diretamente a Gio. O material disponível continha uma minuta com dados do prestador em aberto. Para reativar o pagamento automático, inclua o PDF final aprovado em `site/contratar/contrato-vigente.pdf` e registre a versão, o SHA-256 exato e `"aprovado": true` em `site/contratar/contrato.json`. A página confere o PDF e o Worker registra o aceite antes de liberar o checkout e o recibo. O esquema idempotente usado pelo Worker está em `database/schema.sql`, fora da pasta pública. Valide o fluxo na prévia. Os outros cinco serviços passam pelo aceite de escopo e preço em suas páginas e seguem para os checkouts correspondentes.
+A oferta de R$ 299 encaminha o visitante para solicitar o contrato e os horários diretamente a Gio. O material disponível continha uma minuta com dados do prestador em aberto. Para reativar o pagamento automático, inclua o PDF final aprovado em `contratar/contrato-vigente.pdf` e registre a versão, o SHA-256 exato e `"aprovado": true` em `contratar/contrato.json`. A página confere o PDF e o Worker registra o aceite antes de liberar o checkout e o recibo. O esquema idempotente usado pelo Worker está em `database/schema.sql`, com acesso bloqueado no site. Valide o fluxo na prévia. Os outros cinco serviços passam pelo aceite de escopo e preço em suas páginas e seguem para os checkouts correspondentes.
 
 ## Verificação local
 
