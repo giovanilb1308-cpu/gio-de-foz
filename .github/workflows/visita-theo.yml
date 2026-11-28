@@ -1,0 +1,28 @@
+name: Verificar o Theo publicado
+on:
+  push:
+    branches: [validacao/atendimento-theo]
+permissions: {}
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - name: Testar o atendimento público
+        run: |
+          python3 - <<'PY'
+          import json, urllib.request as http, urllib.error, concurrent.futures
+          cases = [('https://giodefoz.com.br','Oi'),('https://giodefoz.com.br','Por que os rios Paraná e Iguaçu têm cores diferentes?'),('https://gdf-connect.pages.dev','Como combinar Itaipu e Marco em um dia?')]
+          def ask(case):
+              host, question = case
+              data = json.dumps({'question':question, 'locale':'pt-BR'}).encode()
+              req = http.Request(host+'/api/theo-public-chat', data=data, headers={'Content-Type':'application/json','Origin':host})
+              try:
+                  with http.urlopen(req,timeout=30) as reply:
+                      body=json.load(reply)
+                      return (host, question, reply.status, body.get('reason'), body.get('mode'),body.get('needsHuman'),str(body.get('answer',''))[:325])
+              except Exception as e:
+                  return (host,question,str(e))
+          with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
+              for result in pool.map(ask,cases): print(result)
+          PY
