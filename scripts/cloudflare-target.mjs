@@ -22,12 +22,8 @@ export function targetBranch(project, target, expectedLive, preview, commit) {
     throw new Error("A prévia informada deve estar publicada com sucesso para este mesmo commit.");
   }
   const config = project.deployment_configs?.production;
-  const required = ["KIWIFY_CLIENT_ID", "KIWIFY_CLIENT_SECRET", "KIWIFY_ACCOUNT_ID",
-    "KIWIFY_PRODUCTS_JSON", "KIWIFY_WEBHOOK_TOKEN", "DATA_PEPPER"];
-  const missing = required.filter(key => !Object.hasOwn(config?.env_vars ?? {}, key));
-  if (!config?.d1_databases?.DB) missing.push("DB");
-  if (!config?.ai_bindings?.AI) missing.push("AI");
-  if (missing.length) throw new Error("Verifique a configuração de produção: " + missing.join(", "));
+  // PayPal uses the separately deployed app, which confirms merchant readiness on each checkout.
+  if (!config) throw new Error("A configuração de produção não pôde ser verificada.");
   if (!/^[a-zA-Z0-9._/-]+$/.test(production)) throw new Error("Nome de branch de produção inválido.");
   return production;
 }

@@ -5,16 +5,16 @@
   <title>Consultoria turística online | Gio de Foz</title>
   <meta name="description" content="Planeje sua viagem a Foz em uma videochamada individual de até 1 hora. Consulte o contrato e os horários com Gio.">
   <link rel="stylesheet" href="/style.css"><script defer src="/languages.js"></script><script defer src="/contratar/consultoria.js"></script>
-</head>
+<script defer src="/pagamento/checkout.js"></script></head>
 <body class="offer-page"><main class="offer-wrap">
   <a class="offer-back" href="/#servicos">← Serviços</a>
   <div class="offer-layout"><div class="offer-copy">
     <p class="kicker">Gio de Foz</p><h1>Consultoria turística online</h1>
     <p class="offer-description">A consultoria é uma videochamada individual de até 1 hora para planejar sua viagem a Foz do Iguaçu.</p>
     <div class="offer-summary">
-      <p class="offer-total"><span>Valor do serviço</span> <strong>R$ 299</strong></p>
+      <p class="offer-total"><span>Valor do serviço</span> <span class="gdf-money" data-gdf-no-translate><span>US$ 53,94</span><span>R$ 299,00</span></span></p>
       <p>Consulte o contrato e os horários com Gio antes de pagar.</p>
-      <a class="btn dark" href="https://wa.me/5545999896000?text=Ol%C3%A1%2C%20Gio%21%20Quero%20conhecer%20o%20contrato%20e%20os%20hor%C3%A1rios%20da%20consultoria%20online%20de%20R%24%20299.">Pedir o contrato pelo WhatsApp</a>
+      <a class="btn dark" href="https://wa.me/5545999896000?text=Ol%C3%A1%2C%20Gio%21%20Quero%20conhecer%20o%20contrato%20e%20os%20hor%C3%A1rios%20da%20consultoria%20online.">Pedir o contrato pelo WhatsApp</a>
     </div>
     <section id="consultation-online" hidden aria-labelledby="contract-heading">
       <h2 id="contract-heading">Contrato e pagamento</h2>
@@ -23,14 +23,20 @@
         <label>Nome completo<input name="nome" autocomplete="name" required maxlength="150"></label>
         <label>E-mail<input type="email" name="email" autocomplete="email" required maxlength="180"></label>
         <label>WhatsApp com DDD e país<input type="tel" name="whatsapp" autocomplete="tel" required maxlength="30"></label>
-        <label class="agree"><input type="checkbox" name="aceite" required><span>Li e aceito o contrato da consultoria e o valor de R$ 299.</span></label>
+        <label class="agree"><input type="checkbox" name="aceite" required><span>Li e aceito o contrato e o preço apresentados.</span></label>
         <p class="note">Os dados identificam seu aceite e permitem que Gio entre em contato sobre a consultoria.</p>
         <button class="btn dark" type="submit">Registrar aceite</button>
       </form>
       <p role="status" id="contract-status"></p>
       <div id="contract-next" hidden>
         <p>Sua referência de aceite <strong id="contract-reference"></strong></p>
-        <a class="btn dark" id="consultation-pay">Pagar pela Kiwify</a>
+        <form class="offer-summary gdf-checkout" data-product="consultoria" action="/pagamento/" method="get">
+ <p class="offer-total"><span>Valor do serviço</span> <span class="gdf-money" data-gdf-no-translate><span>US$ 53,94</span><span>R$ 299,00</span></span></p>
+ <label class="region"><span>País da sua conta PayPal</span><select name="region" required><option value="" selected disabled>—</option><option value="international">Outro país</option><option value="br">Brasil</option></select></label>
+ <p class="due" aria-live="polite" hidden><span>Moeda de cobrança</span> <strong data-total></strong></p>
+ <label><input type="checkbox" name="consent" required> <span>Aceito o preço e as condições deste serviço.</span></label>
+ <input type="hidden" name="produto" value="consultoria"><button class="btn dark" type="submit" disabled>Continuar no PayPal</button>
+ <p class="note" role="status" data-status></p><noscript><a href="https://wa.me/5545999896000">Falar com a GDF</a></noscript></form>
         <a id="consultation-receipt" download>Baixar comprovante do aceite</a>
       </div>
     </section>

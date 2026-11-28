@@ -1,14 +1,16 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Roteiro personalizado em PDF | Gio de Foz</title><meta name="description" content="Selecione seus passeios e receba um planejamento conforme seu tempo, interesses e perfil.">
-<link rel="stylesheet" href="/style.css"><script defer src="/languages.js"></script></head>
+<link rel="stylesheet" href="/style.css"><script defer src="/languages.js"></script><script defer src="/pagamento/checkout.js"></script></head>
 <body class="offer-page"><main class="offer-wrap"><a class="offer-back" href="/#servicos">← Serviços</a>
 <div class="offer-layout"><div class="offer-copy">
 <p class="kicker">Gio de Foz</p><h1>Roteiro personalizado em PDF</h1><p class="offer-description">Selecione seus passeios e receba um planejamento conforme seu tempo, interesses e perfil.</p>
-<form action="https://pay.kiwify.com.br/tIoMAyL" method="get" class="offer-summary">
-<p class="offer-total"><span>Valor do serviço</span> <strong>R$ 50</strong></p>
-<label><input type="checkbox" required> <span>Li e aceito o escopo e o preço deste serviço.</span></label>
-<button class="btn dark" type="submit">Continuar para a Kiwify</button>
-<p class="note">O valor no site é em reais. Confira a moeda, o total e as formas de pagamento na Kiwify antes de confirmar.</p></form>
+<form class="offer-summary gdf-checkout" data-product="roteiro" action="/pagamento/" method="get">
+ <p class="offer-total"><span>Valor do serviço</span> <span class="gdf-money" data-gdf-no-translate><span>US$ 9,02</span><span>R$ 50,00</span></span></p>
+ <label class="region"><span>País da sua conta PayPal</span><select name="region" required><option value="" selected disabled>—</option><option value="international">Outro país</option><option value="br">Brasil</option></select></label>
+ <p class="due" aria-live="polite" hidden><span>Moeda de cobrança</span> <strong data-total></strong></p>
+ <label><input type="checkbox" name="consent" required> <span>Aceito o preço e as condições deste serviço.</span></label>
+ <input type="hidden" name="produto" value="roteiro"><button class="btn dark" type="submit" disabled>Continuar no PayPal</button>
+ <p class="note" role="status" data-status></p><noscript><a href="https://wa.me/5545999896000">Falar com a GDF</a></noscript></form>
 <a class="offer-contact" href="https://wa.me/5545999896000">Tirar uma dúvida com Gio</a>
 </div><img class="offer-img" src="/assets/p-92c5c292b9f093.jpg" alt="" width="480" height="570"></div></main></body></html>

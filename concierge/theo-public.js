@@ -26,14 +26,17 @@ const locales = {
   es:['¡Hola! Soy Theo. Puedo ayudarte a elegir paseos en Foz, combinar ambos lados de las Cataratas o armar un plan para hoy. ¿Qué tienes en mente?','Pregunta sobre Foz…','Enviar','Pensando en tu pregunta…','Falló la conexión. Intenta enviarlo otra vez.','Itinerario de 2 días','¿Qué hacer si llueve?','¿Cómo llego a las Cataratas?','Hablar con Gio por WhatsApp ↗']
 };
 const language = () => (document.documentElement.lang || 'pt').slice(0,2);
-const words = () => locales[language()] || locales.pt;
+const words = () => locales[language()] || locales.pt.map(v=>window.GDFLocale?.tr(v)||v);
 const welcome = say(words()[0]);
 const prompts = document.createElement('div'); prompts.className='theo-links';messages.append(prompts);
 let displayedLanguage;
 function translate(){
   if(displayedLanguage===language())return;
   displayedLanguage=language();
-  const w=words();welcome.textContent=w[0]; input.placeholder=w[1];send.textContent=w[2];handoff.textContent=w[8];
+  const w=words(),t=s=>window.GDFLocale?.tr(s)||s;
+  panel.setAttribute('aria-label',t('Chat com Theo'));close.setAttribute('aria-label',t('Fechar conversa'));launch.setAttribute('aria-label',t('Conversar com Theo, concierge Gio de Foz'));
+  panel.querySelector('small').textContent=t('Assistente pessoal do Gio de Foz');input.setAttribute('aria-label',t('Sua mensagem'));
+  welcome.textContent=w[0]; input.placeholder=w[1];send.textContent=w[2];handoff.textContent=w[8];
   prompts.replaceChildren();
   for(const question of w.slice(5,8)){
     const button=document.createElement('button');button.type='button';button.textContent=question;
@@ -50,7 +53,7 @@ function toggle(open){
 }
 launch.onclick=()=>toggle(!panel.classList.contains('open'));close.onclick=()=>toggle(false);
 panel.addEventListener('keydown',e=>{if(e.key==='Escape')toggle(false)});
-const offers=new Set(['/#servicos','/contratar/','/contratar/roteiro.html','/contratar/assessoria.html','/contratar/grupos.html','/contratar/documentos.html','/contratar/momentos.html']);
+const offers=new Set(['/#servicos','/contratar/app.html','/contratar/','/contratar/roteiro.html','/contratar/assessoria.html','/contratar/grupos.html','/contratar/documentos.html','/contratar/momentos.html']);
 function addLinks(data){
  const row=document.createElement('div');row.className='theo-links';
  for(const source of (Array.isArray(data.sources)?data.sources:[]).slice(0,3)){

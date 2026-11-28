@@ -26,7 +26,7 @@ export function validate(d,service){const out={};const text=(k,max,required=fals
 export function message(o,d){return ['Gio de Foz | Minha seleção','Serviço: '+SERVICES[o.service],'Pedido confirmado: '+o.ref,'Nome: '+d.nome,'WhatsApp: '+d.whatsapp,'E-mail: '+d.email,...(d.chegada?['Chegada: '+d.chegada,'Saída: '+d.saida,'Adultos: '+d.adultos,'Crianças: '+d.criancas,'Idades: '+(d.idades.join(', ')||'Não se aplica'),'Acessibilidade: '+(d.acessibilidade||'Não informado')]:[]),'Preferências e observações: '+(d.preferencias||'Não informado')].join('\n');}
 async function body(req){if(Number(req.headers.get('Content-Length')||0)>20000)fail(413,'Dados excedem o limite.');const raw=await req.text();if(raw.length>20000)fail(413,'Dados excedem o limite.');try{return JSON.parse(raw)}catch{fail(400,'Dados inválidos.')}}
 const contractPath = '/contratar/contrato-vigente.pdf';
-const consultationCheckout = 'https://pay.kiwify.com.br/JLvxrCd';
+const consultationCheckout = '/contratar/';
 
 async function currentContract(req, env) {
   if (!env.DB || !env.DATA_PEPPER || env.DATA_PEPPER.length < 32 || !env.ASSETS) return null;
@@ -57,14 +57,14 @@ async function consulta(req, env) {
       typeof nome !== 'string' || !nome.trim() || nome.length > 150 ||
       typeof email !== 'string' || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 180 ||
       typeof whatsapp !== 'string' || !/^\+?[\d ()-]{8,30}$/.test(whatsapp) || whatsapp.replace(/\D/g,'').length < 10 ||
-      !['pt','en','es'].includes(idioma)) return json({error:'Confira seus dados e o aceite.'},400);
+      !['pt','en','es','gn','de','fr','it','zh','ja','ko'].includes(idioma)) return json({error:'Confira seus dados e o aceite.'},400);
 
   const pdf = await env.ASSETS.fetch(new Request(new URL(contract.pdf, req.url)));
   if (!pdf.ok || hex(await crypto.subtle.digest('SHA-256', await pdf.arrayBuffer())) !== contract.sha256) {
     return json({error:'O documento não pôde ser confirmado. Fale com Gio.'},503);
   }
   const receipt = {referencia, nome:nome.trim(), email:email.trim().toLowerCase(), whatsapp:whatsapp.trim(),
-    idioma, versao:contract.versao, sha256:contract.sha256, aceite:true, valor_brl:299, recebido_em:new Date().toISOString()};
+    idioma, versao:contract.versao, sha256:contract.sha256, aceite:true, valor_brl:299,valor_usd:53.94, recebido_em:new Date().toISOString()};
   await env.DB.prepare('INSERT OR IGNORE INTO acceptances(reference,data,received) VALUES(?,?,?)')
     .bind(referencia, JSON.stringify(receipt), Date.now()).run();
   const row = await env.DB.prepare('SELECT data FROM acceptances WHERE reference=?').bind(referencia).first();
@@ -169,7 +169,7 @@ function languageFor(q,locale){
 }
 function isGreeting(q){return /^(?:oi+|ola+|opa|bom dia|boa tarde|boa noite|tudo bem|oi tudo bem|hola|buen[oa]s(?: dias| tardes| noches)?|hi|hello|hey|good (?:morning|afternoon|evening))(?:[ ,!?.]*(?:theo|tudo bem|how are you|que tal))?[ !?.]*$/.test(q)}
 function chooseService(q){return services.find(s=>new RegExp('\\b(?:'+s[1]+')').test(q))}
-function offerFor(s,i){return s?{label:s[2+i]+' · R$ '+s[5],url:s[0]?'/contratar/'+s[0]+'.html':'/contratar/'}:null}
+function offerFor(s,i){return s?{label:s[2+i]+' · '+({50:'US$ 9.02 / R$ 50',199:'US$ 35.90 / R$ 199',299:'US$ 53.94 / R$ 299'})[s[5]],url:s[0]?'/contratar/'+s[0]+'.html':'/contratar/'}:null}
 function tourPlan(q,i){
  const n = /\b(?:1|um|un|one) (?:dia|day)/.test(q)?1:/\b(?:2|dois|dos|two) (?:dia|day)/.test(q)?2:3;
  const days = [
@@ -198,7 +198,7 @@ function directIntent(q,lang,history) {
  const fare=/\b(quanto|custa|preco|price|cost|precio|cuesta|tarifa|valor|ingressos?|tickets?|entradas?|horarios?|abre|fecha|abert[oa]|que horas|opening|schedule|abierto|cierra|disponibilidade|availability|hoy|lotado)\b/.test(q);
  const safety=/\b(emergencia|emergency|urgencia|socorro|assaltad[oa]|acidente|ferid[oa]|injured)\b/.test(q);
  if(safety)return {reply:reply(pick('Se houver perigo imediato no Brasil, procure o atendimento de emergência local. Para eu indicar o serviço adequado, você está no Brasil, na Argentina ou no Paraguai?','If you are in immediate danger, contact local emergency services. Are you in Brazil, Argentina or Paraguay so I can point you to the appropriate service?','Si hay peligro inmediato, busca el servicio de emergencias local. ¿Estás en Brasil, Argentina o Paraguay?')),direct:true};
- if(serviceQuestion) return reply(pick('O Gio monta roteiros em PDF (R$ 50), faz consultoria online de até uma hora (R$ 299) e oferece assessoria durante a viagem (R$ 199). Também há planejamento de grupos, momentos especiais e orientação de documentos. Você quer decidir o que visitar ou ter apoio durante a estada?','Gio offers a custom PDF itinerary (R$ 50), an online consultation of up to an hour (R$ 299) and support during your trip (R$ 199), plus help with groups, special occasions and travel documents. Which part would you like help planning?','Gio ofrece itinerarios en PDF (R$ 50), consultoría en línea de hasta una hora (R$ 299), asistencia durante el viaje (R$ 199) y orientación para grupos, ocasiones especiales y documentos. ¿Qué parte del viaje te gustaría planear?'),{offer:{label:pick('Explorar os serviços','Explore services','Explorar los servicios'),url:'/#servicos'}});
+ if(serviceQuestion) return reply(pick('O Gio monta roteiros em PDF (US$ 9.02 / R$ 50), faz consultoria online de até uma hora (US$ 53.94 / R$ 299) e oferece assessoria durante a viagem (US$ 35.90 / R$ 199). Também há planejamento de grupos, momentos especiais e orientação de documentos. Você quer decidir o que visitar ou ter apoio durante a estada?','Gio offers a custom PDF itinerary (US$ 9.02 / R$ 50), an online consultation of up to an hour (US$ 53.94 / R$ 299) and support during your trip (US$ 35.90 / R$ 199), plus help with groups, special occasions and travel documents. Which part would you like help planning?','Gio ofrece itinerarios en PDF (US$ 9.02 / R$ 50), consultoría en línea de hasta una hora (US$ 53.94 / R$ 299), asistencia durante el viaje (US$ 35.90 / R$ 199) y orientación para grupos, ocasiones especiales y documentos. ¿Qué parte del viaje te gustaría planear?'),{offer:{label:pick('Explorar os serviços','Explore services','Explorar los servicios'),url:'/#servicos'}});
  if(/\b(agora|hoje|amanha|tempo|previsao|weather|forecast|temperatura|pronostico|clima)\b/.test(q) && /\b(temperatura|graus|chove|chover|chuva|rain|weather|forecast|previsao|clima|lluvia|llover|frio|calor)\b/.test(q) && !/\b(fazer|passeio|visitar|to do|hacer|tour|activity)\b/.test(q)){
    return reply(pick('Para saber se vai chover na hora do passeio, consulte a previsão do INMET para Foz do Iguaçu. Se a janela estiver instável, deixe o Museu de Cera como plano coberto e as vistas panorâmicas para a abertura do tempo.','Check the INMET forecast for Foz do Iguaçu for rain near your visit. On an unsettled day, keep the Wax Museum as an indoor option and save panoramic views for a clearer spell.','Consulta el pronóstico del INMET para Foz do Iguaçu para ver si lloverá durante tu visita. Si está inestable, deja el Museo de Cera como opción cubierta.'),{sources:[{label:'INMET',url:weather}]});
  }
@@ -209,7 +209,7 @@ function directIntent(q,lang,history) {
  if(fare && selected.length && !(svc && /\b(roteiro em pdf|consultoria|assessoria|grupo do gio)\b/.test(q)))return reply(pick('Para conferir o valor, o horário e as vagas da sua data, abra a página oficial abaixo.','For the price, opening times and slots on your date, use the official page below.','Para consultar el precio, el horario y los cupos de tu fecha, abre la página oficial de abajo.')+' '+selected[0].tips[i],{sources});
  if((svc && (explicitPurchase||fare)) || (explicitPurchase&&!selected.length)){
    const service=svc||chooseService(norm(last?.content))||services[5];
-   if(service[0]==='roteiro')return reply(pick('O roteiro em PDF custa R$ 50. O Gio organiza os passeios no seu ritmo e na ordem que faz sentido para a sua estada. Você pode ver o que recebe e escolher se quer seguir.','The custom PDF itinerary is R$ 50. Gio groups visits by area and fits them to your pace, so you know what to do each day.','El itinerario en PDF cuesta R$ 50. Gio agrupa las visitas por zona y las adapta a tu ritmo para que sepas qué hacer cada día.'),{offer:offerFor(service,i)});
+   if(service[0]==='roteiro')return reply(pick('O roteiro em PDF custa US$ 9.02 / R$ 50. O Gio organiza os passeios no seu ritmo e na ordem que faz sentido para a sua estada. Você pode ver o que recebe e escolher se quer seguir.','The custom PDF itinerary is US$ 9.02 / R$ 50. Gio groups visits by area and fits them to your pace, so you know what to do each day.','El itinerario en PDF cuesta US$ 9.02 / R$ 50. Gio agrupa las visitas por zona y las adapta a tu ritmo para que sepas qué hacer cada día.'),{offer:offerFor(service,i)});
    return reply(pick('A página do Gio explica o que está incluído e o valor antes do pagamento.','Gio’s service page explains what is included and the price before payment.','La página de Gio explica lo que incluye el servicio y el precio antes de pagar.'),{offer:offerFor(service,i)});
  }
  const ranged=/\b[4-9] (?:dias?|days?)\b/.test(q);
@@ -259,6 +259,7 @@ function canGenerate(req){
  modelWindows.set(ip,count+1);
  return true;
 }
+const internationalTheo={"de": {"fallback": "Wähle ein Erlebnis aus oder frage Gio nach deiner Reise.", "app": "AEB-Reiseführer", "contact": "GDF kontaktieren"}, "en": {"fallback": "Choose an experience or ask Gio about your trip.", "app": "AEB Traveler Guide", "contact": "Contact GDF"}, "es": {"fallback": "Elige una experiencia o pregúntale a Gio sobre tu viaje.", "app": "Guía del Viajero AEB", "contact": "Hablar con GDF"}, "fr": {"fallback": "Choisissez une expérience ou posez à Gio une question sur votre voyage.", "app": "Guide du voyageur AEB", "contact": "Contacter GDF"}, "gn": {"fallback": "Eiporavo peteĩ tembiasarã térã eporandu Giópe nde viáhe rehe.", "app": "AEB viáhe kundahára", "contact": "Añe'ẽ GDF ndive"}, "it": {"fallback": "Scegli un’esperienza o chiedi a Gio informazioni sul tuo viaggio.", "app": "Guida del viaggiatore AEB", "contact": "Contatta GDF"}, "ja": {"fallback": "体験を選ぶか、旅行についてGioに相談してください。", "app": "AEBトラベルガイド", "contact": "GDFに連絡"}, "ko": {"fallback": "체험을 선택하거나 여행에 관해 Gio에게 문의하세요.", "app": "AEB 여행 가이드", "contact": "GDF에 문의"}, "zh": {"fallback": "请选择一项体验，或向Gio咨询你的行程。", "app": "AEB 旅行指南", "contact": "联系 GDF"}};
 async function answerVisitor(req,env){
  if(req.method!=='POST')return json({error:'Use POST.'},405);
  const origin=req.headers.get('Origin');
@@ -267,7 +268,24 @@ async function answerVisitor(req,env){
  const question=typeof raw?.question==='string'?raw.question.trim():'';
  if(!question||question.length>900)return json({error:'Use uma pergunta de até 900 caracteres.'},400);
  const history=(Array.isArray(raw.history)?raw.history:[]).slice(-6).filter(h=>h&&['user','assistant'].includes(h.role)&&typeof h.content==='string').map(h=>({role:h.role,content:h.content.slice(0,600),offer:typeof h.offer==='string'?h.offer.slice(0,90):null}));
+ const requested=String(raw.locale||'pt').split('-')[0];
+ const labels=internationalTheo[requested];
+ if(!['pt','en','es'].includes(requested)&&labels){
+   const fallback={answer:labels.fallback,offer:{url:'/contratar/app.html',label:labels.app+' · US$ 99 / R$ 548,76'},sources:[],needsHuman:false,mode:'local'};
+   if(env.AI&&canGenerate(req)){
+     try{
+       const result=await env.AI.run(env.THEO_AI_MODEL||'@cf/meta/llama-3.3-70b-instruct-fp8-fast',{messages:[{role:'system',content:'You are Theo, concierge of Gio de Foz. Answer in this language: '+({gn:'Paraguayan Guarani',de:'German',fr:'French',it:'Italian',zh:'Simplified Chinese',ja:'Japanese',ko:'Korean'})[requested]+'. Answer the actual question about Foz in a few sentences. Verified GDF prices in USD / BRL: AEB 99 / 548.76; online consultation 53.94 / 299; five-day support 35.90 / 199; PDF itinerary, group planning, occasions or document guide 9.02 / 50. Domestic PayPal accounts pay BRL. Do not claim a payment, booking or real-time safety information. Do not invent external prices or links.'},...history.map(({role,content})=>({role,content})),{role:'user',content:question}],max_tokens:350,temperature:.45});
+       if(result?.response?.trim())return json({...fallback,answer:result.response.trim().slice(0,3400),offer:null,mode:'workers-ai'});
+     }catch{}
+   }
+   return json(fallback);
+ }
  const q=norm(question),lang=languageFor(q,String(raw.locale||'pt')),intent=directIntent(q,lang,history);
+ if(/\b(aeb|aplicativo|aplicacion|travel app|guia de bolso|app do viajante)\b/.test(q)){
+   const answer=({pt:'O Guia do Viajante AEB custa US$ 99 (R$ 548,76) em pagamento único. Inclui mapas, passeios, transportes e orientações de segurança para os três lados da fronteira.',en:'The AEB Traveler Guide is US$99 (R$548.76), paid once. It includes maps, experiences, transport and safety information for all three sides of the border.',es:'La guía AEB cuesta US$ 99 (R$ 548,76) en un pago único. Incluye mapas, paseos, transporte e información de seguridad para los tres lados de la frontera.'})[lang];
+   return json({answer,offer:{url:'/contratar/app.html',label:'Gio de Foz · AEB'},needsHuman:false,sources:[],mode:'local'});
+ }
+
  if(!intent.reply)return json(intent);
  if(intent.direct)return json(intent.reply);
  const fallback=intent.reply;
@@ -292,7 +310,50 @@ async function answerVisitor(req,env){
  return json(fallback);
 }
 
+
+const paypalOrigin='https://gdf-guia-de-bolso-aeb.giovanilb1308.chatgpt.site';
+async function paypalApi(op,payload,req){
+ const headers={'Content-Type':'application/json',Origin:'https://giodefoz.com.br'};
+ if(op==='webhook')for(const key of ['auth-algo','cert-url','transmission-id','transmission-sig','transmission-time']){
+   const val=req.headers.get('paypal-'+key);if(val)headers['paypal-'+key]=val;
+ }
+ const response=await fetch(paypalOrigin+'/api/paypal/'+op,{method:payload==null?'GET':'POST',headers,
+   body:payload==null?undefined:JSON.stringify(payload),redirect:'error',signal:AbortSignal.timeout(28000)});
+ return new Response(response.body,{status:response.status,headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer'}});
+}
+const ppTicket=req=>(req.headers.get('Cookie')||'').match(/(?:^|;\s*)__Host-gdf-pp=([A-Z0-9]+\.\d+\.[a-f0-9]{64})(?:;|$)/)?.[1];
+
 export default {async fetch(req,env){const url=new URL(req.url);try{
+
+ if(url.pathname==='/gestao/paypal')return Response.redirect(paypalOrigin+'/gestao/paypal',302);
+ if(url.pathname.startsWith('/api/paypal/')){
+   const op=url.pathname.slice(12);
+   if(!['config','create','confirm','webhook'].includes(op))return json({error:'missing'},404);
+   if(req.method!==(op==='config'?'GET':'POST'))return json({error:'method'},405);
+   if(['create','confirm'].includes(op)&&req.headers.get('Origin')!==url.origin)return json({error:'origin'},403);
+   return await paypalApi(op,op==='config'?null:await body(req),req);
+ }
+ if(url.pathname==='/api/consultoria/conferir'&&req.method==='POST'){
+   const b=await body(req);if(!/^GDF-[a-f0-9-]{36}$/.test(b.reference||'')||!env.DB)return json({valid:false});
+   const c=await currentContract(req,env);if(!c)return json({valid:false});
+   const row=await env.DB.prepare('SELECT data FROM acceptances WHERE reference=?').bind(b.reference).first();
+   const d=row?JSON.parse(row.data):null;return json({valid:d?.aceite===true&&d.sha256===c.sha256&&d.versao===c.versao&&d.valor_usd===53.94});
+ }
+ if(url.pathname==='/api/order/verify'&&req.method==='POST'&&req.headers.get('Origin')===url.origin){
+   const b=await body(req.clone());if(typeof b.pedido==='string'&&/^PP-/i.test(b.pedido.trim())){
+     const response=await paypalApi('verify',{pedido:b.pedido.trim().toUpperCase(),email:b.email},req);
+     if(!response.ok)return json({error:'Não foi possível confirmar o pagamento. Fale com a GDF com a referência do pedido.'},response.status);
+     const {ticket,...order}=await response.json();return json(order,200,{'Set-Cookie':'__Host-gdf-pp='+ticket+'; Path=/; Max-Age=1800; HttpOnly; Secure; SameSite=Strict'});
+   }
+ }
+ if(ppTicket(req)&&((url.pathname==='/api/order/session'&&req.method==='GET')||(url.pathname==='/api/selection'&&req.method==='POST'))){
+   const ticket=ppTicket(req),res=await paypalApi('service-session',{ticket},req);if(!res.ok)return json({error:'Não foi possível confirmar o pagamento. Fale com a GDF com a referência do pedido.'},403);
+   const o=await res.json();if(req.method==='GET')return json(o);
+   if(req.headers.get('Origin')!==url.origin)return json({error:'Origem inválida.'},403);
+   const d=validate(await body(req),o.service),saved=await paypalApi('service-save',{ticket,data:d},req);
+   if(!saved.ok)return json({error:'Não foi possível confirmar o pedido.'},503);
+   const result=await saved.json();return json({url:'https://wa.me/5545999896000?text='+encodeURIComponent(message(o,result.data)),notice:'Confira sua mensagem'});
+ }
  if(url.pathname==='/invite'||url.pathname.startsWith('/invite/')){
    if(req.method!=='GET'&&req.method!=='HEAD')return new Response('Method not allowed',{status:405,headers:{Allow:'GET, HEAD'}});
    const root=url.pathname==='/invite'||url.pathname==='/invite/';

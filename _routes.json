@@ -10,7 +10,8 @@
     "/.github*",
     "/database*",
     "/scripts*",
-    "/wrangler*"
+    "/wrangler*",
+    "/gestao/paypal"
   ],
   "exclude": []
 }

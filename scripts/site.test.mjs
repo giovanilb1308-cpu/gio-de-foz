@@ -108,7 +108,7 @@ test("contrato final com aceite libera o checkout e devolve o mesmo recibo na re
   const response = await postAcceptance(env);
   assert.equal(response.status,200);
   const first = await response.json();
-  assert.equal(first.checkout,"https://pay.kiwify.com.br/JLvxrCd");
+  assert.equal(first.checkout,"/contratar/");
   assert.equal(first.recibo.email,"exemplo@example.invalid");
   assert.equal(first.recibo.sha256,hash);
   assert.equal(first.recibo.referencia,acceptance.referencia);

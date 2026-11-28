@@ -8,7 +8,7 @@
   let sending = false;
   let receiptUrl;
   function language() { return document.documentElement.lang.split('-')[0]; }
-  function message(pt, en, es) { return ({pt,en,es})[language()] || pt; }
+  function message(pt, en, es) { return window.GDFLocale?.tr(pt) || ({pt,en,es})[language()] || pt; }
   async function openContract() {
     const details = await fetch('/api/consultoria/contrato', {cache:'no-store'});
     if (!details.ok) return;
@@ -39,13 +39,13 @@
           sha256:contract.sha256, referencia:reference, idioma:language()})});
       if (!response.ok) throw new Error('acceptance');
       const result = await response.json();
-      if (result.recibo?.referencia !== reference || result.checkout !== 'https://pay.kiwify.com.br/JLvxrCd') throw new Error('receipt');
+      if (result.recibo?.referencia !== reference || result.checkout !== '/contratar/') throw new Error('receipt');
       document.querySelector('#contract-reference').textContent = reference;
       const link = document.querySelector('#consultation-receipt');
       receiptUrl = URL.createObjectURL(new Blob([JSON.stringify(result.recibo,null,2)],{type:'application/json'}));
       link.href = receiptUrl;
       link.download = reference + '.json';
-      document.querySelector('#consultation-pay').href = result.checkout;
+      document.querySelector('[data-product="consultoria"]').dataset.acceptance = reference;
       document.querySelector('#contract-next').hidden = false;
       form.hidden = true;
       status.textContent = message('Aceite registrado.','Acceptance recorded.','Aceptación registrada.');

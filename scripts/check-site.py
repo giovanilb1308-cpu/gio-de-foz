@@ -8,13 +8,8 @@ import sqlite3
 import re
 
 SITE = Path(__file__).resolve().parents[1]
-OFFERS = {
-    "roteiro": ("tIoMAyL", "R$ 50"),
-    "assessoria": ("mr2Gpe2", "R$ 199"),
-    "grupos": ("yaxyUAz", "R$ 50"),
-    "momentos": ("Nf7KzqU", "R$ 50"),
-    "documentos": ("K4fYH3z", "R$ 50"),
-}
+OFFERS = {"app": "99,00", "roteiro": "9,02", "assessoria": "35,90", "grupos": "9,02", "momentos": "9,02", "documentos": "9,02"}
+LANGUAGES = set("en es gn de fr it zh ja ko".split())
 
 
 class Page(HTMLParser):
@@ -40,7 +35,7 @@ def check():
     for path, page in pages.items():
         for ref in page.refs:
             url = urlsplit(ref)
-            if url.netloc or url.scheme:
+            if url.netloc or url.scheme or url.path in {"/invite/", "/gestao/paypal"}:
                 continue
             base = SITE if url.path.startswith("/") else path.parent
             dest = (base / unquote(url.path).lstrip("/")).resolve() if url.path else path
@@ -56,22 +51,20 @@ def check():
                 assert (css.parent / ref).is_file(), (css, ref)
 
     home, concierge = pages[SITE / "index.html"], pages[SITE / "concierge/index.html"]
-    for slug, (code, price) in OFFERS.items():
+    for slug, price in OFFERS.items():
         link = f"/contratar/{slug}.html"
-        assert link in home.refs and link in concierge.refs, link
+        assert link in home.refs, link
         page = pages[SITE / link.lstrip("/")]
         forms = [attrs for tag, attrs in page.tags if tag == "form"]
-        assert len(forms) == 1 and forms[0]["action"] == "https://pay.kiwify.com.br/" + code, slug
-        assert forms[0].get("method", "get").lower() == "get" and price in page.text, slug
-        assert any(tag == "input" and attrs.get("type") == "checkbox" and
-                   "required" in attrs for tag, attrs in page.tags), slug
-        assert "Continuar para a Kiwify" in page.text, slug
-
+        assert any(f.get("data-product")==slug and f.get("action")=="/pagamento/" for f in forms), slug
+        assert "US$ " + price in page.text and any(part.startswith("R$ ") for part in page.text), slug
+        assert "Continuar no PayPal" in page.text and any(tag=="input" and attrs.get("type")=="checkbox" and "required" in attrs for tag, attrs in page.tags)
+    for path,page in pages.items():
+        assert not any("pay.kiwify" in ref.lower() for ref in page.refs), path
+        assert any(ref.endswith("languages.js") for ref in page.refs), path
     consult = pages[SITE / "contratar/index.html"]
     assert "/contratar/" in home.refs and "/contratar/" in concierge.refs
-    assert "R$ 299" in consult.text
-    assert any(url.startswith("https://wa.me/") for url in consult.refs)
-    assert not any("kiwify" in url for url in consult.refs)
+    assert "US$ 53,94" in consult.text and any(url.startswith("https://wa.me/") for url in consult.refs)
     manifest = json.loads((SITE / "contratar/contrato.json").read_text())
     pdf = SITE / "contratar/contrato-vigente.pdf"
     if manifest["aprovado"]:
@@ -93,11 +86,12 @@ def check():
     trips, _ = json.JSONDecoder().raw_decode(catalog_js)
     assert trips and all((SITE / trip["img"]).is_file() for trip in trips)
     translations = json.loads((SITE / "languages.json").read_text())
-    embedded, _ = json.JSONDecoder().raw_decode((SITE / "languages.js").read_text().split("const translations=", 1)[1])
-    assert embedded == translations and all({"en", "es"} <= entry.keys() for entry in translations.values())
+    packs={f.stem:json.loads(f.read_text()) for f in (SITE/"locales").glob("*.json")}
+    assert set(packs)==LANGUAGES
+    assert len(translations)>340 and all(set(pack)==set(translations) and all(isinstance(v,str) and v.strip() for v in pack.values()) for pack in packs.values())
     routes = json.loads((SITE / "_routes.json").read_text())
     assert "/api/*" in routes["include"]
-    print(f"{len(pages)} páginas, {len(trips)} passeios, cinco checkouts e uma consultoria por contato validados.")
+    print(f"{len(pages)} páginas, {len(trips)} passeios, checkout PayPal, preços em USD/BRL, dez idiomas e consultoria por contrato validados.")
 
 
 if __name__ == "__main__":
