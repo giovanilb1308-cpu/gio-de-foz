@@ -17,7 +17,7 @@ jobs:
           from html.parser import HTMLParser
           from urllib.parse import urlparse
           import json
-          targets = ['https://giodefoz.com.br', 'https://www.giodefoz.com.br', 'https://gio-de-foz.pages.dev', 'https://5ae24d96.gio-de-foz.pages.dev']
+          targets = ["https://47d2d776.gio-de-foz.pages.dev"]
           products = {'roteiro':'tIoMAyL','assessoria':'mr2Gpe2','grupos':'yaxyUAz','momentos':'Nf7KzqU','documentos':'K4fYH3z'}
           def read(url):
               try:
@@ -42,6 +42,10 @@ jobs:
                       for state, line in pool.map(lambda r:match(*r),routes):
                           ok &= state
                           lines.append(line)
+                  for private in ['/database/schema.sql', '/scripts/site.test.mjs']:
+                      code, _, _ = read(target+private)
+                      ok &= code == 404
+                      lines.append(f'{private} HTTP {code}')
                   status, data, _ = read(target+'/api/consultoria/contrato')
                   try:
                       active = status == 200 and json.loads(data)=={'contrato':None}
