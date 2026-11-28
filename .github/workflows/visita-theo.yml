@@ -12,7 +12,7 @@ jobs:
         run: |
           python3 - <<'PY'
           import json, urllib.request as http, urllib.error, concurrent.futures
-          site = 'https://7dec2931.gio-de-foz.pages.dev'
+          site = 'https://giodefoz.com.br'
           panel = 'https://gdf-connect.pages.dev'
           headers={'User-Agent':'Mozilla/5.0 (compatible; GioSiteCheck/1.0)','Accept':'application/json'}
           def call(host,path,data=None):
@@ -59,4 +59,42 @@ jobs:
           for host in [site]:
               status,body=call(host,'/api/theo/status');print('Compatibilidade de publicação',host,status,body[:150])
           assert all(r[1] for r in results)
+          PY
+
+      - name: Testar o chat em tela de celular
+        run: |
+          python3 -m pip -q install selenium==4.29.0
+          python3 - <<'PY'
+          from selenium import webdriver
+          from selenium.webdriver.chrome.options import Options
+          from selenium.webdriver.common.by import By
+          from selenium.webdriver.support.ui import WebDriverWait
+          opts=Options()
+          opts.add_argument('--headless=new')
+          opts.add_argument('--window-size=390,844')
+          opts.add_argument('--disable-dev-shm-usage')
+          driver=webdriver.Chrome(options=opts)
+          try:
+              driver.execute_cdp_cmd('Emulation.setDeviceMetricsOverride',{'width':390,'height':844,'deviceScaleFactor':2,'mobile':True})
+              driver.get('https://giodefoz.com.br')
+              wait=WebDriverWait(driver,20)
+              launch=wait.until(lambda d:d.find_element(By.ID,'gdf-theo-launch'))
+              launch.click()
+              assert driver.find_element(By.ID,'gdf-theo-panel').is_displayed()
+              assert not driver.find_element(By.ID,'gdf-theo-wa').is_displayed()
+              def ask(question):
+                  entry=driver.find_element(By.ID,'gdf-theo-input')
+                  entry.send_keys(question)
+                  driver.find_element(By.ID,'gdf-theo-send').click()
+                  wait.until(lambda d:d.find_element(By.ID,'gdf-theo-send').is_enabled())
+              ask('Oi')
+              assert 'Oi! Eu sou o Theo' in driver.find_element(By.ID,'gdf-theo-messages').text
+              assert not driver.find_element(By.ID,'gdf-theo-wa').is_displayed()
+              ask('Quero contratar o roteiro em PDF')
+              link=wait.until(lambda d:d.find_element(By.CSS_SELECTOR,'#gdf-theo-messages .theo-offer'))
+              assert link.is_displayed() and link.get_attribute('href').endswith('/contratar/roteiro.html')
+              size=driver.execute_script("const r=document.getElementById('gdf-theo-panel').getBoundingClientRect();return [r.left,r.right,r.bottom,innerWidth,innerHeight]")
+              assert size[0]>=0 and size[1]<=size[3]+1 and size[2]<=size[4]+1
+              print('390 × 844: saudação, WhatsApp oculto e oferta de R$ 50 validados.')
+          finally: driver.quit()
           PY
