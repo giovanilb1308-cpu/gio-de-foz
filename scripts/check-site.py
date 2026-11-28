@@ -1,0 +1,88 @@
+"""Check visitor-facing paths and the five enabled checkout offers using local files."""
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import unquote, urlsplit
+import json
+import re
+
+SITE = Path(__file__).resolve().parents[1] / "site"
+OFFERS = {
+    "roteiro": ("tIoMAyL", "R$ 50"),
+    "assessoria": ("mr2Gpe2", "R$ 199"),
+    "grupos": ("yaxyUAz", "R$ 50"),
+    "momentos": ("Nf7KzqU", "R$ 50"),
+    "documentos": ("K4fYH3z", "R$ 50"),
+}
+
+
+class Page(HTMLParser):
+    def __init__(self, path):
+        super().__init__()
+        self.refs, self.tags, self.text, self.ids = [], [], [], set()
+        self.feed(path.read_text())
+        self.close()
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        self.tags.append((tag, attrs))
+        if "id" in attrs:
+            self.ids.add(attrs["id"])
+        self.refs.extend(attrs[k] for k in ("href", "src", "action") if attrs.get(k))
+
+    def handle_data(self, data):
+        self.text.append(data.strip())
+
+
+def check():
+    pages = {path: Page(path) for path in SITE.rglob("*.html")}
+    for path, page in pages.items():
+        for ref in page.refs:
+            url = urlsplit(ref)
+            if url.netloc or url.scheme:
+                continue
+            base = SITE if url.path.startswith("/") else path.parent
+            dest = (base / unquote(url.path).lstrip("/")).resolve() if url.path else path
+            if dest.is_dir():
+                dest /= "index.html"
+            assert dest.is_relative_to(SITE) and dest.is_file(), (path, ref)
+            if url.fragment and dest in pages:
+                assert unquote(url.fragment) in pages[dest].ids, (path, ref)
+    for css in SITE.rglob("*.css"):
+        for raw in re.findall(r"url\(([^)]+)\)", css.read_text()):
+            ref = raw.strip("'\x22 ")
+            if not urlsplit(ref).scheme:
+                assert (css.parent / ref).is_file(), (css, ref)
+
+    home, concierge = pages[SITE / "index.html"], pages[SITE / "concierge/index.html"]
+    for slug, (code, price) in OFFERS.items():
+        link = f"/contratar/{slug}.html"
+        assert link in home.refs and link in concierge.refs, link
+        page = pages[SITE / link.lstrip("/")]
+        forms = [attrs for tag, attrs in page.tags if tag == "form"]
+        assert len(forms) == 1 and forms[0]["action"] == "https://pay.kiwify.com.br/" + code, slug
+        assert forms[0].get("method", "get").lower() == "get" and price in page.text, slug
+        assert any(tag == "input" and attrs.get("type") == "checkbox" and
+                   "required" in attrs for tag, attrs in page.tags), slug
+        assert "Continuar para a Kiwify" in page.text, slug
+
+    consult = pages[SITE / "contratar/index.html"]
+    assert "/contratar/" in home.refs and "/contratar/" in concierge.refs
+    assert "R$ 299" in consult.text
+    assert any(url.startswith("https://wa.me/") for url in consult.refs)
+    assert not any("kiwify" in url for url in consult.refs)
+    for path in pages:
+        assert "[PREENCHER]" not in path.read_text(), path
+
+    catalog_js = (SITE / "passeios/data.js").read_text().split("const data=", 1)[1]
+    trips, _ = json.JSONDecoder().raw_decode(catalog_js)
+    assert trips and all((SITE / trip["img"]).is_file() for trip in trips)
+    translations = json.loads((SITE / "languages.json").read_text())
+    embedded, _ = json.JSONDecoder().raw_decode((SITE / "languages.js").read_text().split("const translations=", 1)[1])
+    assert embedded == translations and all({"en", "es"} <= entry.keys() for entry in translations.values())
+    routes = json.loads((SITE / "_routes.json").read_text())
+    assert "/api/*" in routes["include"]
+    print(f"{len(pages)} páginas, {len(trips)} passeios, cinco checkouts e uma consultoria por contato validados.")
+
+
+if __name__ == "__main__":
+    check()
