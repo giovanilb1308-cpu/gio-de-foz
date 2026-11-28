@@ -1,5 +1,3 @@
-const KNOWLEDGE=[{"id":"identidade","categoria":"institucional","perguntas":["Quem é Gio de Foz?","Vocês são agência?"],"resposta_base":"Gio de Foz é uma pessoa: um concierge pessoal com experiência no turismo de Foz do Iguaçu. Theo é seu assistente pessoal. Não se apresentar como agência.","revisao":"2026-11-14","status":"aprovado"},{"id":"servicos","categoria":"comercial","perguntas":["Quais serviços o Gio oferece?"],"resposta_base":"Consultoria personalizada, roteiros, assessoria durante a viagem, apoio a grupos e excursões, momentos especiais e orientações sobre documentação de viagem. Escopo, condições e valores devem ser confirmados antes de contratar.","revisao":"2026-11-14","status":"validar_precos"},{"id":"cataratas","categoria":"passeios","perguntas":["Vale a pena conhecer as Cataratas?","O que fazer em Foz?"],"resposta_base":"As Cataratas do Iguaçu são uma das principais experiências da região. A escolha de passeios e a ordem das visitas devem considerar tempo disponível, perfil do grupo e condições do dia. Não inventar preços, horários ou disponibilidade.","revisao":"2026-11-14","status":"base"},{"id":"paraguai","categoria":"compras","perguntas":["Como são as compras no Paraguai?","Onde comprar em Ciudad del Este?"],"resposta_base":"Ciudad del Este é um destino procurado para compras. Orientar sobre planejamento, comparação de preços, procedência, documentação e regras alfandegárias; não afirmar cotas, tributos, preços ou horário de lojas sem fonte atualizada.","revisao":"2026-11-14","status":"base"},{"id":"clima","categoria":"tempo","perguntas":["Como está o clima em Foz?","Vai chover amanhã?"],"resposta_base":"Para clima atual e previsão, consultar serviço meteorológico em tempo real. Se indisponível, declarar que não foi possível verificar a previsão e oferecer orientação geral de preparação sem inventar temperaturas ou probabilidades.","revisao":"2026-11-14","status":"requer_integracao"}];
-
 // Cloudflare Pages advanced mode. This file runs ONLY on the server.
 const enc=new TextEncoder(),API='https://public-api.kiwify.com';
 const SERVICES={tIoMAyL:'Roteiro personalizado em PDF',JLvxrCd:'Consultoria turística online',mr2Gpe2:'Assessoria durante a viagem',yaxyUAz:'Grupos e excursões',Nf7KzqU:'Momentos especiais em hotéis',K4fYH3z:'Documentos para Argentina e Paraguai'};
@@ -78,37 +76,210 @@ async function consulta(req, env) {
   return json({recibo:saved, checkout:consultationCheckout});
 }
 
+const destination = 'https://www.destino.foz.br/';
+const park = 'https://cataratasdoiguacu.com.br/ajuda-e-cuidados/informacoes-gerais/';
+const birds = 'https://www.parquedasaves.com.br/';
+const itaipu = 'https://turismoitaipu.com.br/';
+const landmark = 'https://marcodastresfronteiras.com.br/';
+const argentina = 'https://www.argentina.gob.ar/parquesnacionales/nea/parque-nacional-iguazu';
+const transit = 'https://www.destino.foz.br/gestao/ofertatur/transporte-publico.html';
+const police = 'https://www.gov.br/pf/pt-br/assuntos/passaporte/suporte/duvidas_/inicio/mercosul';
+const customs = 'https://www.gov.br/receitafederal/pt-br/assuntos/aduana-e-comercio-exterior/viagens-internacionais/guia-do-viajante/entrada-no-brasil/bens-do-viajante';
+const city = 'https://www.ibge.gov.br/cidades-e-estados/pr/foz-do-iguacu';
+const weather = 'https://portal.inmet.gov.br/';
+const museum = 'https://www.destino.foz.br/gestao/atrativo/dreams-park-show-museu-de-cera/';
+const topics = [
+  ['cataratas|quedas|waterfalls?|falls|cataracts?|cascadas|saltos',park,'Cataratas do Iguaçu',
+   'No lado brasileiro, o ônibus interno leva do Centro de Visitantes à trilha com vista panorâmica das quedas. Para ver as Cataratas por outro ângulo, reserve um dia separado para os circuitos argentinos.',
+   'On the Brazilian side, the park bus takes you from the visitor centre to the panoramic falls trail. Give the Argentine circuits a separate day to see the falls from a different angle.',
+   'Del lado brasileño, el autobús del parque une el centro de visitantes con el sendero panorámico. Dedica otro día a los circuitos argentinos para ver los saltos desde otra perspectiva.'],
+  ['parque das aves|passar|aves|birds?|p[aá]jaros',birds,'Parque das Aves',
+   'O Parque das Aves aproxima você da Mata Atlântica e do trabalho de conservação das aves. Fica perto da entrada brasileira das Cataratas: é uma boa dupla para o mesmo dia, deixando uma pausa entre as visitas.',
+   'Parque das Aves introduces you to Atlantic Forest birds and conservation. It is near the Brazilian falls entrance, so you can pair the visits with a break in between.',
+   'El Parque das Aves te acerca a las aves del Bosque Atlántico y su conservación. Está cerca de la entrada brasileña de las Cataratas; puedes combinar las visitas con una pausa.'],
+  ['itaipu|usina|hidreletrica|hydropower|dam|represa',itaipu,'Turismo Itaipu',
+   'Em Itaipu, o passeio panorâmico privilegia a vista externa da barragem. Se o que te interessa é a engenharia por dentro, procure o circuito especial e confira as condições para a idade do seu grupo.',
+   'At Itaipu, the panoramic tour focuses on the outside of the dam. For engineering and interior spaces, look at the special circuit and check age requirements for your party.',
+   'En Itaipú, el paseo panorámico se centra en el exterior de la represa. Para conocer la ingeniería por dentro, consulta el circuito especial y las condiciones de edad.'],
+  ['marco|tres fronteiras|three borders|tres fronteras|encontro dos rios|rios parana|iguacu e parana',landmark,'Marco das Três Fronteiras',
+   'Do Marco brasileiro, você vê onde o rio Iguaçu encontra o Paraná e avista Argentina e Paraguai. Chegar antes do entardecer permite acompanhar a mudança da luz. Consulte a programação para escolher o dia.',
+   'From the Brazilian landmark you can see where the Iguaçu meets the Paraná, with Argentina and Paraguay in sight. Arriving before dusk gives you time to watch the light change.',
+   'Desde el Marco brasileño se ve la confluencia del Iguazú y el Paraná, con Argentina y Paraguay enfrente. Llegar antes del atardecer permite disfrutar el cambio de luz.'],
+  ['lado argentino|lado argentino|argentin[ea]|iguazu|garganta do diabo|garganta del diablo|devil.s throat',argentina,'Parque Nacional Iguazú',
+   'O lado argentino tem circuitos de passarelas com perspectivas diferentes das quedas. Separe um dia para cruzar a fronteira e caminhar sem pressa. O parque informa quais circuitos estão abertos.',
+   'The Argentine park has boardwalk circuits with different views of the falls. Allow a separate day for the crossing and the walks. Check the park for current circuit openings.',
+   'El parque argentino ofrece circuitos de pasarelas con distintas vistas de los saltos. Reserva un día para el cruce y los senderos. El parque informa qué circuitos están habilitados.'],
+  ['onibus|bus(es)?|transporte|aeroporto|airport|aeropuerto|colectivo|locomocao|deslocamento',transit,'Transporte público de Foz',
+   'A linha 120 atende o eixo do aeroporto, Parque das Aves e entrada brasileira das Cataratas. Itaipu e Marco ficam em outros eixos. De onde você vai sair e para onde quer ir?',
+   'Bus 120 serves the airport, Parque das Aves and the Brazilian falls entrance. Itaipu and the Three Borders Landmark are on different routes. Where are you starting and where do you want to go?',
+   'La línea 120 pasa por el aeropuerto, Parque das Aves y la entrada brasileña de Cataratas. Itaipú y el Marco están en otros recorridos. ¿Desde dónde sales y adónde quieres ir?'],
+  ['chuva|chovendo|rain(y|ing)?|lluvia|llueve',museum,'Museu de Cera · Turismo de Foz',
+   'Com chuva, o Museu de Cera é uma opção coberta na Avenida das Cataratas. Eu guardaria a visita panorâmica para a melhor janela do dia e evitaria trocar ingressos antes de consultar as condições do atrativo.',
+   'For a rainy day, the Wax Museum on Avenida das Cataratas is an indoor option. Save the panoramic views for a clearer spell and check ticket conditions before switching plans.',
+   'Con lluvia, el Museo de Cera en la Avenida das Cataratas es una opción cubierta. Guarda los miradores para una mejor ventana y revisa las condiciones antes de cambiar las entradas.'],
+  ['criancas?|filhos?|bebe|kids?|children|family|familia|ninos?|peques',birds,'Parque das Aves',
+   'Com crianças, eu começaria pelo Parque das Aves, faria uma pausa para almoço e deixaria apenas mais uma visita curta no mesmo dia. Que idade elas têm? Isso muda bastante o ritmo ideal.',
+   'With children, I would start at Parque das Aves, pause for lunch and plan just one more short stop. How old are they? That makes a real difference to the pace.',
+   'Con niños empezaría por el Parque das Aves, haría una pausa para almorzar y dejaría solo otra visita corta. ¿Qué edades tienen? Eso cambia bastante el ritmo.'],
+  ['cadeira de rodas|mobilidade|acessib|wheelchair|accessib|silla de ruedas|accesib',park,'Acessibilidade · Cataratas',
+   'Para planejar com mobilidade reduzida, confira com o atrativo o acesso ao embarque, os desníveis e o trecho de passarela que deseja fazer. Qual atração você tem em mente e prefere um trajeto mais curto ou sem escadas?',
+   'For reduced mobility, check boarding access, gradients and the specific boardwalk with the attraction. Which place are you considering, and do you need a short route or step-free access?',
+   'Para movilidad reducida, comprueba el acceso al embarque, los desniveles y la pasarela concreta con el atractivo. ¿Qué lugar te interesa y necesitas un recorrido corto o sin escaleras?'],
+  ['paragua[yi]|ciudad del este|compras|shopping across',customs,'Receita Federal · Guia do viajante',
+   'Ciudad del Este fica do outro lado da Ponte da Amizade. Para planejar compras, compare a procedência, guarde os comprovantes e consulte a Receita antes de voltar ao Brasil. Vale separar esse passeio do dia das Cataratas.',
+   'Ciudad del Este is across the Friendship Bridge. Check provenance, keep receipts and consult Brazilian customs before returning. Set aside a different day from the falls.',
+   'Ciudad del Este está al otro lado del Puente de la Amistad. Compara la procedencia, guarda las facturas y consulta la aduana antes de regresar a Brasil. Conviene separarlo del día de Cataratas.'],
+  ['comer|comida|gastronom|restaurante?s?|jantar|dinner|food|eat|cenar|cena',destination,'Turismo de Foz',
+   'Para provar sabores da fronteira, eu procuraria peixe de rio, como surubim, ou uma refeição árabe em Foz. Para escolher melhor, você prefere almoço perto de um passeio ou um jantar que seja o programa da noite?',
+   'For a taste of the border region, consider river fish such as surubim or an Arab meal in Foz. Would you prefer lunch near an attraction or a dinner that is the evening’s main event?',
+   'Para probar sabores de frontera, buscaría pescado de río como el surubí o una comida árabe en Foz. ¿Prefieres almorzar cerca de una visita o hacer de la cena el plan de la noche?'],
+  ['hosped|ficar|bairro|hote[il]|hotels?|lodging|stay|aloj|albergar',destination,'Turismo de Foz',
+   'Para uma primeira estada, compare o Centro, prático para sair a pé para comer, com o eixo da Avenida das Cataratas, conveniente para quem prioriza o parque e o aeroporto. Você vai estar de carro?',
+   'For a first stay, compare downtown for dining on foot with Avenida das Cataratas for access to the park and airport. Will you have a car?',
+   'Para una primera estadía, compara el centro, práctico para salir a comer a pie, con la Avenida das Cataratas, conveniente para el parque y el aeropuerto. ¿Tendrás auto?'],
+  ['historia|history|municipio|populacao|habitantes|population|poblacion|habitants|geografia',city,'IBGE · Foz do Iguaçu',
+   'Foz do Iguaçu fica no oeste do Paraná, junto a Puerto Iguazú, na Argentina, e Ciudad del Este, no Paraguai. O perfil do IBGE reúne os dados do município com o ano de referência.',
+   'Foz do Iguaçu is in western Paraná, beside Puerto Iguazú in Argentina and Ciudad del Este in Paraguay. The IBGE city profile lists municipal figures and their reference years.',
+   'Foz do Iguaçu está en el oeste de Paraná, junto a Puerto Iguazú y Ciudad del Este. El perfil del IBGE presenta las cifras del municipio y su año de referencia.'],
+  ['gratis|gratuit|free|barato|budget|econom|sin gastar',destination,'Turismo de Foz',
+   'Para economizar, reserve uma manhã para caminhar pelo centro e conhecer o entorno da Catedral São João Batista. Combine atrativos da mesma região para reduzir o gasto com deslocamentos. Quer priorizar natureza ou cultura?',
+   'For a low-cost morning, walk downtown around São João Batista Cathedral. Group nearby attractions to spend less on transport. Would you rather focus on nature or culture?',
+   'Para gastar menos, dedica una mañana a caminar por el centro y el entorno de la Catedral São João Batista. Agrupa visitas cercanas para ahorrar en transporte. ¿Prefieres naturaleza o cultura?']
+];
+const norm = value => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const topicRules = topics.map(([pattern,url,label,...tips])=>({match:new RegExp('\\b(?:'+pattern+')','i'),url,label,tips}));
+const services = [
+  ['grupos','grupo|excurs|group','Planejar meu grupo','Plan my group visit','Planear mi grupo',50],
+  ['momentos','romant|surpresa|especial|aniversario|proposal|birthday|anniversary|sorpresa','Planejar um momento especial','Plan a special occasion','Planear una ocasión especial',50],
+  ['documentos','document|passaport|passport|aduana|alfandega','Conhecer o guia de documentos','See the travel document guide','Ver la guía de documentos',50],
+  ['assessoria','assessoria|durante a viagem|apoio durante|during my trip|durante el viaje','Ter apoio durante a viagem','Get support during my trip','Recibir apoyo durante el viaje',199],
+  ['','consultoria|videochamada|consultation|videollamada','Conversar sobre a consultoria','Ask about a consultation','Consultar por la asesoría',299],
+  ['roteiro','roteiro|itiner|planej|plan(ear|ejar|ning)?|[1-7] (dias?|days?)|pdf','Conhecer o roteiro personalizado','See the personalized itinerary','Ver el itinerario personalizado',50]
+];
+const languageIndex = {pt:0,en:1,es:2};
+function languageFor(q,locale){
+ if (/\b(hola|buenos|buenas|quiero|quisiera|cuanto|puedo|donde|tengo|llueve|viajar con ninos|que hacer)\b/.test(q)) return 'es';
+ if (/\b(hello|hi|hey|what|which|where|how|can i|should|could|i have|i want|tell me|good morning)\b/.test(q)) return 'en';
+ if (/\b(oi|ola|voce|quero|gostaria|quanto|tenho|qual|criancas|passeio|bom dia)\b/.test(q)) return 'pt';
+ return locale?.split('-')[0] in languageIndex ? locale.split('-')[0] : 'pt';
+}
+function isGreeting(q){return /^(?:oi+|ola+|opa|bom dia|boa tarde|boa noite|tudo bem|oi tudo bem|hola|buen[oa]s(?: dias| tardes| noches)?|hi|hello|hey|good (?:morning|afternoon|evening))(?:[ ,!?.]*(?:theo|tudo bem|how are you|que tal))?[ !?.]*$/.test(q)}
+function chooseService(q){return services.find(s=>new RegExp('\\b(?:'+s[1]+')').test(q))}
+function offerFor(s,i){return s?{label:s[2+i]+' · R$ '+s[5],url:s[0]?'/contratar/'+s[0]+'.html':'/contratar/'}:null}
+function tourPlan(q,i){
+ const n = /\b(?:1|um|un|one) (?:dia|day)/.test(q)?1:/\b(?:2|dois|dos|two) (?:dia|day)/.test(q)?2:3;
+ const days = [
+ ['Dia 1: Cataratas brasileiras pela manhã. Se tiver disposição, encaixe o Parque das Aves na mesma região depois do almoço.','Day 1: Brazilian falls in the morning. If you have the energy, visit nearby Parque das Aves after lunch.','Día 1: Cataratas brasileñas por la mañana. Si tienes energía, visita el cercano Parque das Aves después de almorzar.'],
+ ['Dia 2: Itaipu pela manhã e Marco das Três Fronteiras ao entardecer, deixando tempo para atravessar a cidade.','Day 2: Itaipu in the morning and the Three Borders Landmark near sunset, allowing time to cross the city.','Día 2: Itaipú por la mañana y el Marco de las Tres Fronteras al atardecer, con margen para cruzar la ciudad.'],
+ ['Dia 3: Reserve o dia para os circuitos argentinos, contando o tempo de fronteira.','Day 3: Leave the day for the Argentine circuits, including border time.','Día 3: Reserva el día para los circuitos argentinos, contando el cruce de frontera.']
+ ];
+ return days.slice(0,n).map(d=>d[i]).join('\n');
+}
+function directIntent(q,lang,history) {
+ const i=languageIndex[lang], pick=(...items)=>items[i];
+ const clean = {answer:'',needsHuman:false,mode:'guide',sources:[],offer:null};
+ const reply=(answer,extra={})=>({...clean,answer,...extra});
+ if(isGreeting(q)) return reply(pick('Oi! Eu sou o Theo. Se fosse sua primeira manhã em Foz, você preferiria ver as Cataratas, conhecer Itaipu ou descobrir onde comer bem?','Hi! I’m Theo. For your first morning in Foz, would you rather see the falls, explore Itaipu or find somewhere good to eat?','¡Hola! Soy Theo. Para tu primera mañana en Foz, ¿preferirías conocer las Cataratas, visitar Itaipú o descubrir dónde comer rico?'));
+ if(/^(obrigad[oa]|valeu|thanks|thank you|gracias)[!. ]*$/.test(q)) return reply(pick('De nada! Aproveite Foz. Se mudar algum plano, estou por aqui.','My pleasure! Enjoy Foz. If your plans change, I’m here.','¡Con gusto! Disfruta de Foz. Si cambian tus planes, aquí estoy.'));
+ if(/\b(?:falar|conversar|hablar|talk|speak|contact|chamar)\b.{0,28}\b(?:gio|pessoa|humano|person|human|persona|anfitriao)\b|\b(?:quero|preciso de) (?:um )?atendente\b/.test(q)) return reply(pick('Claro. Você pode abrir o WhatsApp do Gio e enviar sua mensagem por lá.','Of course. Open Gio’s WhatsApp and send your message there.','Claro. Puedes abrir el WhatsApp de Gio y enviarle tu mensaje.'),{needsHuman:true,mode:'contact'});
+ const last = [...history].reverse().find(h=>h.role==='user'&&!isGreeting(norm(h.content)));
+ const follow = /^(?:e |and |y |quanto|que horas|how much|cuanto|e se|what about|com criancas|with kids|con ninos|quero sim|sim|yes|si\b)/.test(q);
+ const focus = follow && last ? q+' '+norm(last.content) : q;
+ const topicMatch=topicRules.filter(t=>t.match.test(q));
+ if(!topicMatch.length&&focus!==q)topicMatch.push(...topicRules.filter(t=>t.match.test(focus)));
+ const selected=topicMatch.slice(0,2), sources=selected.map(({url,label})=>({url,label}));
+ const declines=/\b(nao (?:quero|pretendo) (?:comprar|pagar|contratar)|sem (?:comprar|pagar)|no quiero (comprar|pagar)|not buying|no paid|free advice)\b/.test(q);
+ const svc=declines?null:chooseService(q), explicitPurchase=!declines&&/\b(contratar|comprar|pagar|checkout|book|buy|purchase|contratarlo|adquirir)\b/.test(q);
+ const serviceQuestion=/\b(servicos?|services?|servicios?|o que o gio oferece)\b/.test(q);
+ const fare=/\b(quanto|custa|preco|price|cost|precio|cuesta|tarifa|valor|ingressos?|tickets?|entradas?|horarios?|abre|fecha|abert[oa]|que horas|opening|schedule|abierto|cierra|disponibilidade|availability|hoy|lotado)\b/.test(q);
+ const safety=/\b(emergencia|emergency|urgencia|socorro|assaltad[oa]|acidente|ferid[oa]|injured)\b/.test(q);
+ if(safety)return {reply:reply(pick('Se houver perigo imediato no Brasil, procure o atendimento de emergência local. Para eu indicar o serviço adequado, você está no Brasil, na Argentina ou no Paraguai?','If you are in immediate danger, contact local emergency services. Are you in Brazil, Argentina or Paraguay so I can point you to the appropriate service?','Si hay peligro inmediato, busca el servicio de emergencias local. ¿Estás en Brasil, Argentina o Paraguay?')),direct:true};
+ if(serviceQuestion) return reply(pick('O Gio monta roteiros em PDF (R$ 50), faz consultoria online de até uma hora (R$ 299) e oferece assessoria durante a viagem (R$ 199). Também há planejamento de grupos, momentos especiais e orientação de documentos. Você quer decidir o que visitar ou ter apoio durante a estada?','Gio offers a custom PDF itinerary (R$ 50), an online consultation of up to an hour (R$ 299) and support during your trip (R$ 199), plus help with groups, special occasions and travel documents. Which part would you like help planning?','Gio ofrece itinerarios en PDF (R$ 50), consultoría en línea de hasta una hora (R$ 299), asistencia durante el viaje (R$ 199) y orientación para grupos, ocasiones especiales y documentos. ¿Qué parte del viaje te gustaría planear?'),{offer:{label:pick('Explorar os serviços','Explore services','Explorar los servicios'),url:'/#servicos'}});
+ if(/\b(agora|hoje|amanha|tempo|previsao|weather|forecast|temperatura|pronostico|clima)\b/.test(q) && /\b(temperatura|graus|chove|chover|chuva|rain|weather|forecast|previsao|clima|lluvia|llover|frio|calor)\b/.test(q) && !/\b(fazer|passeio|visitar|to do|hacer|tour|activity)\b/.test(q)){
+   return reply(pick('Para saber se vai chover na hora do passeio, consulte a previsão do INMET para Foz do Iguaçu. Se a janela estiver instável, deixe o Museu de Cera como plano coberto e as vistas panorâmicas para a abertura do tempo.','Check the INMET forecast for Foz do Iguaçu for rain near your visit. On an unsettled day, keep the Wax Museum as an indoor option and save panoramic views for a clearer spell.','Consulta el pronóstico del INMET para Foz do Iguaçu para ver si lloverá durante tu visita. Si está inestable, deja el Museo de Cera como opción cubierta.'),{sources:[{label:'INMET',url:weather}]});
+ }
+ if(/\b(cnh|rg|passaport|passport|document|menor de idade|aduana|alfandega|cota|customs)\b/.test(q)||/\b(documentos|documents)\b/.test(q)){
+   const tax=/\b(aduana|alfandega|cota|customs)\b/.test(q);
+   return reply(tax?pick('Na volta ao Brasil, a Receita Federal distingue bagagem pessoal de compras sujeitas a declaração. Consulte a regra aplicável ao seu tipo de travessia antes de comprar.','Before returning to Brazil, check the customs rules for your type of crossing and keep your receipts.','Antes de volver a Brasil, consulta las reglas aduaneras para tu tipo de cruce y guarda las facturas.'):pick('Para turismo no Mercosul, a Polícia Federal orienta brasileiros a levar passaporte ou identidade física válida com foto que permita a identificação. A CNH não substitui o documento de viagem. Para menores ou outras nacionalidades, confira as exigências específicas antes da saída.','For Brazilian tourists travelling within Mercosur, the Federal Police advises carrying a passport or valid physical ID with an identifiable photo. Other nationalities and minors have specific requirements.','Para turistas brasileños en el Mercosur, la Policía Federal indica pasaporte o documento de identidad físico válido con foto identificable. Para menores y otras nacionalidades hay requisitos específicos.'),{sources:[{url:tax?customs:police,label:tax?'Receita Federal':'Polícia Federal'}],offer:explicitPurchase?offerFor(services[2],i):null});
+ }
+ if(fare && selected.length && !(svc && /\b(roteiro em pdf|consultoria|assessoria|grupo do gio)\b/.test(q)))return reply(pick('Para conferir o valor, o horário e as vagas da sua data, abra a página oficial abaixo.','For the price, opening times and slots on your date, use the official page below.','Para consultar el precio, el horario y los cupos de tu fecha, abre la página oficial de abajo.')+' '+selected[0].tips[i],{sources});
+ if(svc && (explicitPurchase||fare) || explicitPurchase&&!selected.length){
+   const service=svc||chooseService(norm(last?.content))||services[5];
+   return reply(pick('A página do Gio explica o que está incluído e o valor antes do pagamento.','Gio’s service page explains what is included and the price before payment.','La página de Gio explica lo que incluye el servicio y el precio antes de pagar.'),{offer:offerFor(service,i)});
+ }
+ const ranged=/\b[4-9] (?:dias?|days?)\b/.test(q);
+ const plan=/\b(roteiro|itiner\w*|(?:[1-9]|um|dois|tres|two|three|dos) (?:dias?|days?)|primera vez|first visit|primeira vez)\b/.test(q);
+ const relevantOffer=svc||((plan||/\b(personaliz|sob medida)\w*/.test(q))?services[5]:null);
+ const offer=offerFor(relevantOffer,i);
+ const previousSuggestion=[...history].reverse().find(h=>h.role==='assistant');
+ const freshOffer=declines||previousSuggestion?.offer===offer?.url&&!explicitPurchase?null:offer;
+ let answer=selected.map(t=>t.tips[i]).join('\n\n');
+ if(plan)answer=tourPlan(q,i)+(ranged?'\n'+pick('Nos dias seguintes, alterne uma visita cultural com uma manhã livre ou compras em Ciudad del Este. Qual será a data da viagem?','For the remaining days, alternate a cultural visit with a free morning or shopping in Ciudad del Este. When are you travelling?','Para los demás días, alterna una visita cultural con una mañana libre o compras en Ciudad del Este. ¿Cuándo viajas?'):'');
+ if(!answer)answer=pick('Quero acertar na indicação. Você tem o nome do lugar ou pode me contar o que gostaria de fazer em Foz? Posso cruzar isso com o tempo disponível e a região da sua estada.','Could you share the name of the place or what you would like to do in Foz? I can help fit it to the time you have and the area where you are staying.','¿Tienes el nombre del lugar o me cuentas qué te gustaría hacer en Foz? Puedo ayudarte a encajarlo con tu tiempo y la zona donde te alojas.');
+ return {research:!plan&&!explicitPurchase&&!selected.length,reply:reply(answer,{sources:plan?[{label:'Cataratas do Iguaçu',url:park},...sources.filter(s=>s.url!==park)].slice(0,3):sources,offer:freshOffer}),direct:false,context:selected.map(t=>t.tips[i]).join(' ')};
+}
+
+async function lookupFoz(question,lang){
+ const normalized=norm(question);
+ if (/@|https?:|\b\d{6,}\b/.test(normalized))return null;
+ const stop=new Set('a o as os os de da do das dos e em que quais qual como por porque sobre quem foi tem sua seu com para uma um me fale mais foz iguacu fox iguazu what which where when who why how is are of the a to in about tell me please que como quien donde cual los las una del por para'.split(' '));
+ const terms=normalized.match(/[a-z]{3,}/g)?.filter(w=>!stop.has(w)).slice(0,7);
+ if(!terms?.length)return null;
+ const api=new URL('https://'+lang+'.wikipedia.org/w/api.php');
+ api.search=new URLSearchParams({action:'query',generator:'search',gsrsearch:terms.join(' ')+' Foz Iguaçu',gsrlimit:'4',prop:'extracts|info',exintro:'1',explaintext:'1',exsentences:'3',inprop:'url',format:'json',formatversion:'2',redirects:'1'}).toString();
+ try{
+  const r=await fetch(api,{headers:{'User-Agent':'GioDeFozConcierge/1.0 (https://giodefoz.com.br/; contato@giodefoz.com.br)'},cf:{cacheTtl:3600,cacheEverything:true},signal:AbortSignal.timeout(2200)});
+  if(!r.ok)return null;
+  const data=await r.json();const pages=(data.query?.pages||[]).sort((a,b)=>a.index-b.index);
+  for(const page of pages){
+   const extract=(page.extract||'').split(/(?<=[.!?])\s+/)[0].slice(0,550);
+   const content=norm(page.title+' '+extract),hit=terms.filter(x=>content.includes(x)).length;
+   if(!extract||hit<Math.min(2,terms.length)||!/(iguacu|iguazu|iguassu|itaipu|parana|ciudad del este|triple frontera)/.test(content))continue;
+   const url=new URL(page.fullurl);if(url.hostname!==lang+'.wikipedia.org')continue;
+   const prefix={pt:'Encontrei esta referência sobre ',en:'Here is a reference on ',es:'Encontré esta referencia sobre '}[lang];
+   return {answer:prefix+page.title+':\n“'+extract+'”',sources:[{label:'Wikipedia · '+page.title,url:url.href},{label:'CC BY-SA 4.0',url:'https://creativecommons.org/licenses/by-sa/4.0/'}],mode:'research',needsHuman:false,offer:null};
+  }
+ }catch{}
+ return null;
+}
+
+async function answerVisitor(req,env){
+ if(req.method!=='POST')return json({error:'Use POST.'},405);
+ const origin=req.headers.get('Origin');
+ if(origin && origin!==new URL(req.url).origin)return json({error:'Origem inválida.'},403);
+ const raw=await body(req);
+ const question=typeof raw?.question==='string'?raw.question.trim():'';
+ if(!question||question.length>900)return json({error:'Use uma pergunta de até 900 caracteres.'},400);
+ const history=(Array.isArray(raw.history)?raw.history:[]).slice(-6).filter(h=>h&&['user','assistant'].includes(h.role)&&typeof h.content==='string').map(h=>({role:h.role,content:h.content.slice(0,600),offer:typeof h.offer==='string'?h.offer.slice(0,90):null}));
+ const q=norm(question),lang=languageFor(q,String(raw.locale||'pt')),intent=directIntent(q,lang,history);
+ if(!intent.reply)return json(intent);
+ if(intent.direct)return json(intent.reply);
+ const fallback=intent.reply;
+ const style='You are Theo, the local travel concierge of Gio de Foz. Answer the actual question about Foz do Iguaçu, its geography, history, food, culture, neighbourhoods, practical travel and the two neighbouring countries. Answer in '+lang+'. Use conversation history for follow-ups. Give useful concrete suggestions first, with one optional question. If asked for N days, cover exactly N. If the visitor asks for free advice, give it freely. When useful, describe the benefit of the matching service in one sentence; the interface adds its verified link. Never repeat a sales pitch or claim scarcity, bookings, messages or guarantees. Do not invent current weather, schedules, legal rules, prices, stock, addresses or links. Do not output URLs; verified sources and offers appear separately. Be candid when a fact is uncertain. No private or institutional data. Answer in 2–6 short sentences or a brief day-by-day plan.';
+ const reference=(intent.context||'')+' '+(fallback.offer?'Optional public service: '+fallback.offer.label:'');
+ const messages=[{role:'system',content:style+' Verified local notes: '+reference},...history.map(({role,content})=>({role,content})),{role:'user',content:question}];
+ if(env.AI && typeof env.AI.run==='function'){
+   try{
+     const out=await env.AI.run(env.THEO_AI_MODEL||'@cf/meta/llama-3.3-70b-instruct-fp8-fast',{messages,max_tokens:430,temperature:0.45});
+     if(typeof out?.response==='string'&&out.response.trim())return json({...fallback,answer:out.response.trim().slice(0,3400),mode:'workers-ai'});
+   }catch{}
+ }
+ try{
+   const upstream=await fetch('https://gdf-connect.pages.dev/api/theo-public-chat',{method:'POST',headers:{'Content-Type':'application/json',Origin:'https://giodefoz.com.br'},body:JSON.stringify({question,history:history.map(({role,content})=>({role,content})),locale:lang}),signal:AbortSignal.timeout(13000)});
+   if(upstream.ok){
+     const data=await upstream.json();
+     if(typeof data.answer==='string'&&data.answer.trim()&&['workers-ai','groq','gemini'].includes(data.mode))return json({...fallback,answer:data.answer.trim().slice(0,3400),mode:data.mode});
+   }
+ }catch{}
+ if(intent.research){const found=await lookupFoz(question,lang);if(found)return json(found)}
+ return json(fallback);
+}
+
 export default {async fetch(req,env){const url=new URL(req.url);try{
  const internal = ['/README.md', '/DEPLOY.md', '/.github', '/database', '/scripts'];
  if (internal.some(path => url.pathname === path || url.pathname.startsWith(path + '/'))) return new Response('Not found', {status:404});
  if(!url.pathname.startsWith('/api/')){if(/\/(?:setup|schema|wrangler)|\.sql$|^\/_worker/.test(url.pathname))return new Response('Not found',{status:404});const res=await env.ASSETS.fetch(req);const headers=new Headers(res.headers);headers.set('Referrer-Policy','no-referrer');headers.set('X-Content-Type-Options','nosniff');headers.set('Permissions-Policy','camera=(), microphone=(), geolocation=()');if(url.pathname.startsWith('/minha-selecao'))headers.set('Cache-Control','no-store');return new Response(res.body,{status:res.status,headers});}
- // Public concierge route is separate from the paid post-purchase workflow.
- if(url.pathname==='/api/theo-public-chat'){
-  if(req.method!=='POST')return json({error:'Método não permitido; envie uma mensagem pelo chat.'},405);
-  const origin=req.headers.get('Origin');
-  if(origin && origin!==url.origin)return json({error:'Origem não autorizada.'},403);
-  const length=Number(req.headers.get('Content-Length')||0);
-  if(length>10000)return json({error:'Mensagem muito grande.'},413);
-  const raw=await req.text();if(raw.length>10000)return json({error:'Mensagem muito grande.'},413);
-  let payload;try{payload=JSON.parse(raw)}catch{return json({error:'Mensagem inválida.'},400)}
-  const question=String(payload.question||payload.message||'').trim();
-  if(!question||question.length>900)return json({error:'Escreva uma mensagem de até 900 caracteres.'},400);
-  const history=Array.isArray(payload.history)?payload.history.slice(-6).filter(m=>m&&['user','assistant'].includes(m.role)&&typeof m.content==='string').map(m=>({role:m.role,content:m.content.slice(0,500)})):[];
-  // Use Cloudflare Workers AI only. No Gemini, OpenAI API or admin panel dependency.
-  const approved=KNOWLEDGE.filter(x=>x.status==='aprovado');
-  const terms=question.toLocaleLowerCase('pt-BR').normalize('NFD').replace(/[\u0300-\u036f]/g,'').split(/[^a-z0-9]+/).filter(x=>x.length>3);
-  const ranked=approved.map(x=>{const text=(x.categoria+' '+(x.perguntas||[]).join(' ')+' '+x.resposta_base).toLocaleLowerCase('pt-BR').normalize('NFD').replace(/[\u0300-\u036f]/g,'');return {x,score:terms.reduce((a,t)=>a+(text.includes(t)?1:0),0)}}).filter(y=>y.score>0).sort((a,b)=>b.score-a.score).slice(0,4).map(y=>y.x);
-  const handoff='Para garantir uma orientação precisa e personalizada, prefiro que o Gio confirme esse detalhe com você. Devido à grande procura, o retorno pode levar um pouco mais de tempo, mas sua mensagem receberá a devida atenção.';
-  if(!env.AI || typeof env.AI.run!=='function')return json({answer:handoff,needsHuman:true,reason:'AI_BINDING_MISSING'},200);
-  const context=`Você é Theo, assistente pessoal do Gio de Foz, concierge de turismo em Foz do Iguaçu. Responda naturalmente, com elegância, cordialidade e objetividade. Não diga ser agência. Use "estada". NÃO invente preços, horários, disponibilidade, regras de fronteira ou promessas. Mantenha o atendimento restrito à marca Gio de Foz. Não solicite dados sensíveis. Só use os registros APROVADOS a seguir como fatos específicos da marca; registros não encontrados não são confiáveis. Se a pergunta exigir informação atual, confirmação comercial, reserva, valores, documentação ou se a base não cobrir a pergunta, responda com uma frase breve, gentil, sem inventar, e inclua exatamente [ENCAMINHAR_GIO] ao final. Nunca afirme que o WhatsApp foi contatado. Informações aprovadas: ${JSON.stringify(ranked).slice(0,5500)}. Se não houver registros pertinentes, encaminhe.`;
-  let response;
-  try {response=await env.AI.run(env.THEO_AI_MODEL||'@cf/meta/llama-3.1-8b-instruct',{messages:[{role:'system',content:context},...history.map(m=>({role:m.role,content:m.content})),{role:'user',content:question}],max_tokens:400,temperature:0.25});}
-  catch(e){return json({answer:handoff,needsHuman:true,reason:'AI_UNAVAILABLE'},200)}
-  const output=typeof response?.response==='string'?response.response:'';
-  const needsHuman=output.includes('[ENCAMINHAR_GIO]')||!output.trim()||ranked.length===0;
-  const cleaned=output.replace(/\[ENCAMINHAR_GIO\]/g,'').trim();
-  return json({answer:(cleaned||handoff).slice(0,3500),needsHuman},200);
- }
+ if(url.pathname==='/api/theo-public-chat')return await answerVisitor(req,env);
  if(url.pathname==='/api/acceptance'||url.pathname==='/api/consultoria/contrato')return await consulta(req,env);
  if(!env.DB)fail(503,'Atendimento pós-compra ainda em configuração. Fale com Gio pelo contato comercial.');
  if(['/api/kiwify/webhook','/api/kiwify/test-webhook'].includes(url.pathname)&&req.method==='POST'){
