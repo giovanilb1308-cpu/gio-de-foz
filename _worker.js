@@ -244,6 +244,17 @@ async function lookupFoz(question,lang){
  return null;
 }
 
+// Keep short bursts from consuming model capacity; the curated guide stays available.
+const modelWindows=new Map();
+function canGenerate(req){
+ const windowId=Math.floor(Date.now()/600000);
+ if(modelWindows.get('window')!==windowId){modelWindows.clear();modelWindows.set('window',windowId)}
+ const ip='visitor:'+(req.headers.get('CF-Connecting-IP')||'unknown');
+ const count=modelWindows.get(ip)||0;
+ if(count>=12||modelWindows.size>=5000)return false;
+ modelWindows.set(ip,count+1);
+ return true;
+}
 async function answerVisitor(req,env){
  if(req.method!=='POST')return json({error:'Use POST.'},405);
  const origin=req.headers.get('Origin');
@@ -258,6 +269,7 @@ async function answerVisitor(req,env){
  const fallback=intent.reply;
  const style='You are Theo, the local travel concierge of Gio de Foz. Answer the actual question about Foz do Iguaçu, its geography, history, food, culture, neighbourhoods, practical travel and the two neighbouring countries. Answer in '+lang+'. Use conversation history for follow-ups. Give useful concrete suggestions first, with one optional question. If asked for N days, cover exactly N. If the visitor asks for free advice, give it freely. When useful, describe the benefit of the matching service in one sentence; the interface adds its verified link. Never repeat a sales pitch or claim scarcity, bookings, messages or guarantees. Do not invent current weather, schedules, legal rules, prices, stock, addresses or links. Do not output URLs; verified sources and offers appear separately. Be candid when a fact is uncertain. No private or institutional data. Answer in 2–6 short sentences or a brief day-by-day plan.';
  const reference=(intent.context||'')+' '+(fallback.offer?'Optional public service: '+fallback.offer.label:'');
+ if(!canGenerate(req))return json(fallback);
  const messages=[{role:'system',content:style+' Verified local notes: '+reference},...history.map(({role,content})=>({role,content})),{role:'user',content:question}];
  if(env.AI && typeof env.AI.run==='function'){
    try{
@@ -281,9 +293,7 @@ export default {async fetch(req,env){const url=new URL(req.url);try{
  if (internal.some(path => url.pathname === path || url.pathname.startsWith(path + '/'))) return new Response('Not found', {status:404});
  if(!url.pathname.startsWith('/api/')){if(/\/(?:setup|schema|wrangler)|\.sql$|^\/_worker/.test(url.pathname))return new Response('Not found',{status:404});const res=await env.ASSETS.fetch(req);const headers=new Headers(res.headers);headers.set('Referrer-Policy','no-referrer');headers.set('X-Content-Type-Options','nosniff');headers.set('Permissions-Policy','camera=(), microphone=(), geolocation=()');if(url.pathname.startsWith('/minha-selecao'))headers.set('Cache-Control','no-store');return new Response(res.body,{status:res.status,headers});}
  if(url.pathname==='/api/theo/status' && req.method==='GET'){
-  const platform=new Set(['ASSETS','AI','CF_PAGES','CF_PAGES_URL','CF_PAGES_BRANCH','CF_PAGES_COMMIT_SHA']);
-  const fields=Object.getOwnPropertyNames(env);
-  return json({guide:true,model:typeof env.AI?.run==='function',standalone:fields.includes('ASSETS')&&fields.every(k=>platform.has(k))});
+  return json({guide:true,model:typeof env.AI?.run==='function'});
  }
  if(url.pathname==='/api/theo-public-chat')return await answerVisitor(req,env);
  if(url.pathname==='/api/acceptance'||url.pathname==='/api/consultoria/contrato')return await consulta(req,env);
