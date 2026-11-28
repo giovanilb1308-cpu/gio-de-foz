@@ -1,15 +1,5 @@
-# Gio de Foz — THEO Concierge
+# Gio de Foz
 
-Repositório do site público, separado do painel administrativo `gdf-connect`.
+Site do concierge de Foz do Iguaçu, com catálogo de passeios, serviços em português, inglês e espanhol e atendimento antes e depois da compra.
 
-## Situação
-
-O site atual está hospedado no Cloudflare Pages (`gio-de-foz`). A integração GitHub → Cloudflare ainda precisa ser configurada e validada. Não publicar diretamente em produção sem testar a versão prévia.
-
-## Segurança
-
-Não publicar tokens, chaves, informações privadas da GDF, dados de hóspedes ou dados internos do Recanto Cataratas. Este repositório está público.
-
-## Próximos passos
-
-Validar os arquivos do site, corrigir a implantação do THEO v4, testar o binding Workers AI `AI` e só então habilitar o deploy automatizado.
+As páginas e o Worker da Cloudflare ficam em `site/`. A configuração de publicação e as verificações estão em [DEPLOY.md](DEPLOY.md).
