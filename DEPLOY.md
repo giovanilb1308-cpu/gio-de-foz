@@ -11,7 +11,7 @@ A rotina não altera DNS, segredos, produtos da Kiwify nem o banco de dados. O W
 
 ## Consultoria individual
 
-A oferta de R$ 299 encaminha o visitante para solicitar o contrato e os horários diretamente a Gio. O material disponível continha uma minuta com dados do prestador em aberto. Para reativar o pagamento automático, usar o documento final autorizado, atualizar a versão e o hash do PDF no aceite e validar o registro antes de liberar o link. Os outros cinco serviços passam pelo aceite de escopo e preço em suas páginas e seguem para os checkouts correspondentes.
+A oferta de R$ 299 encaminha o visitante para solicitar o contrato e os horários diretamente a Gio. O material disponível continha uma minuta com dados do prestador em aberto. Para reativar o pagamento automático, inclua o PDF final aprovado em `site/contratar/contrato-vigente.pdf` e registre a versão, o SHA-256 exato e `"aprovado": true` em `site/contratar/contrato.json`. A página confere o PDF e o Worker registra o aceite antes de liberar o checkout e o recibo. O esquema idempotente usado pelo Worker está em `database/schema.sql`, fora da pasta pública. Valide o fluxo na prévia. Os outros cinco serviços passam pelo aceite de escopo e preço em suas páginas e seguem para os checkouts correspondentes.
 
 ## Verificação local
 

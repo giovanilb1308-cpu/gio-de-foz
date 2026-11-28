@@ -4,7 +4,7 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Consultoria turística online | Gio de Foz</title>
   <meta name="description" content="Planeje sua viagem a Foz em uma videochamada individual de até 1 hora. Consulte o contrato e os horários com Gio.">
-  <link rel="stylesheet" href="/style.css"><script defer src="/languages.js"></script>
+  <link rel="stylesheet" href="/style.css"><script defer src="/languages.js"></script><script defer src="/contratar/consultoria.js"></script>
 </head>
 <body class="offer-page"><main class="offer-wrap">
   <a class="offer-back" href="/#servicos">← Serviços</a>
@@ -16,6 +16,24 @@
       <p>Consulte o contrato e os horários com Gio antes de pagar.</p>
       <a class="btn dark" href="https://wa.me/5545999896000?text=Ol%C3%A1%2C%20Gio%21%20Quero%20conhecer%20o%20contrato%20e%20os%20hor%C3%A1rios%20da%20consultoria%20online%20de%20R%24%20299.">Pedir o contrato pelo WhatsApp</a>
     </div>
+    <section id="consultation-online" hidden aria-labelledby="contract-heading">
+      <h2 id="contract-heading">Contrato e pagamento</h2>
+      <p><a id="contract-file" target="_blank" rel="noopener">Ler o contrato em PDF</a> · <span id="contract-version"></span></p>
+      <form id="contract-form">
+        <label>Nome completo<input name="nome" autocomplete="name" required maxlength="150"></label>
+        <label>E-mail<input type="email" name="email" autocomplete="email" required maxlength="180"></label>
+        <label>WhatsApp com DDD e país<input type="tel" name="whatsapp" autocomplete="tel" required maxlength="30"></label>
+        <label class="agree"><input type="checkbox" name="aceite" required><span>Li e aceito o contrato da consultoria e o valor de R$ 299.</span></label>
+        <p class="note">Os dados identificam seu aceite e permitem que Gio entre em contato sobre a consultoria.</p>
+        <button class="btn dark" type="submit">Registrar aceite</button>
+      </form>
+      <p role="status" id="contract-status"></p>
+      <div id="contract-next" hidden>
+        <p>Sua referência de aceite <strong id="contract-reference"></strong></p>
+        <a class="btn dark" id="consultation-pay">Pagar pela Kiwify</a>
+        <a id="consultation-receipt" download>Baixar comprovante do aceite</a>
+      </div>
+    </section>
     <a class="offer-contact" href="mailto:contato@giodefoz.com.br?subject=Consultoria%20tur%C3%ADstica">Pedir por e-mail</a>
   </div><img class="offer-img" src="/assets/p-312ada328be153.jpg" alt="" width="480" height="570"></div>
 </main></body></html>

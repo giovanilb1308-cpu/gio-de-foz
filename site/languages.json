@@ -1212,8 +1212,8 @@
     "es": "Nombre completo"
   },
   "WhatsApp com DDD e país": {
-    "en": "WhatsApp with country and area code",
-    "es": "WhatsApp con código de país y área"
+    "en": "WhatsApp with area and country codes",
+    "es": "WhatsApp con código de área y país"
   },
   "E-mail para contato": {
     "en": "Contact email",
@@ -1394,5 +1394,41 @@
   "Página não encontrada | Gio de Foz": {
     "en": "Page not found | Gio de Foz",
     "es": "Página no encontrada | Gio de Foz"
+  },
+  "Contrato e pagamento": {
+    "en": "Contract and payment",
+    "es": "Contrato y pago"
+  },
+  "Ler o contrato em PDF": {
+    "en": "Read the contract PDF",
+    "es": "Leer el contrato en PDF"
+  },
+  "E-mail": {
+    "en": "Email",
+    "es": "Correo electrónico"
+  },
+  "Li e aceito o contrato da consultoria e o valor de R$ 299.": {
+    "en": "I have read and accept the consultation contract and the R$ 299 price.",
+    "es": "He leído y acepto el contrato de la consultoría y el precio de R$ 299."
+  },
+  "Os dados identificam seu aceite e permitem que Gio entre em contato sobre a consultoria.": {
+    "en": "Your details identify your acceptance and allow Gio to contact you about the consultation.",
+    "es": "Tus datos identifican tu aceptación y permiten que Gio te contacte sobre la consultoría."
+  },
+  "Registrar aceite": {
+    "en": "Record acceptance",
+    "es": "Registrar aceptación"
+  },
+  "Sua referência de aceite": {
+    "en": "Your acceptance reference",
+    "es": "Tu referencia de aceptación"
+  },
+  "Pagar pela Kiwify": {
+    "en": "Pay through Kiwify",
+    "es": "Pagar a través de Kiwify"
+  },
+  "Baixar comprovante do aceite": {
+    "en": "Download acceptance receipt",
+    "es": "Descargar comprobante de aceptación"
   }
 }

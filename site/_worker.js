@@ -27,6 +27,57 @@ export function validate(d,service){const out={};const text=(k,max,required=fals
  if(d.confirmacao!==true||d.privacidade!==true)fail(400,'Confirme os dados e o aviso de privacidade.');return out;}
 export function message(o,d){return ['Gio de Foz | Minha seleção','Serviço: '+SERVICES[o.service],'Pedido confirmado: '+o.ref,'Nome: '+d.nome,'WhatsApp: '+d.whatsapp,'E-mail: '+d.email,...(d.chegada?['Chegada: '+d.chegada,'Saída: '+d.saida,'Adultos: '+d.adultos,'Crianças: '+d.criancas,'Idades: '+(d.idades.join(', ')||'Não se aplica'),'Acessibilidade: '+(d.acessibilidade||'Não informado')]:[]),'Preferências e observações: '+(d.preferencias||'Não informado')].join('\n');}
 async function body(req){if(Number(req.headers.get('Content-Length')||0)>20000)fail(413,'Dados excedem o limite.');const raw=await req.text();if(raw.length>20000)fail(413,'Dados excedem o limite.');try{return JSON.parse(raw)}catch{fail(400,'Dados inválidos.')}}
+const contractPath = '/contratar/contrato-vigente.pdf';
+const consultationCheckout = 'https://pay.kiwify.com.br/JLvxrCd';
+
+async function currentContract(req, env) {
+  if (!env.DB || !env.DATA_PEPPER || env.DATA_PEPPER.length < 32 || !env.ASSETS) return null;
+  const response = await env.ASSETS.fetch(new Request(new URL('/contratar/contrato.json', req.url)));
+  if (!response.ok) return null;
+  const contract = await response.json();
+  if (contract.aprovado !== true || typeof contract.versao !== 'string' ||
+      !contract.versao.trim() || contract.versao.length > 60 ||
+      !/^[a-f0-9]{64}$/.test(contract.sha256 || '')) return null;
+  return { versao: contract.versao, sha256: contract.sha256, pdf: contractPath };
+}
+
+async function consulta(req, env) {
+  const isDetails = new URL(req.url).pathname === '/api/consultoria/contrato';
+  if (req.method !== (isDetails ? 'GET' : 'POST')) return json({error:'Método inválido.'}, 405);
+  if (!isDetails && req.headers.get('Origin') !== new URL(req.url).origin) return json({error:'Origem inválida.'},403);
+  const contract = await currentContract(req, env);
+  if (isDetails) return json({contrato: contract});
+  if (!contract) return json({error:'Consulte o contrato atual com Gio antes de pagar.'}, 503);
+
+  await rate(req, env, 10, 'consultoria');
+  const fields = await body(req);
+  if (!fields || fields.versao !== contract.versao || fields.sha256 !== contract.sha256) {
+    return json({error:'O contrato foi atualizado. Reabra a página para consultar a versão vigente.'},409);
+  }
+  const {referencia, aceite, nome, email, whatsapp, idioma} = fields;
+  if (aceite !== true || !/^GDF-[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(referencia || '') ||
+      typeof nome !== 'string' || !nome.trim() || nome.length > 150 ||
+      typeof email !== 'string' || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 180 ||
+      typeof whatsapp !== 'string' || !/^\+?[\d ()-]{8,30}$/.test(whatsapp) || whatsapp.replace(/\D/g,'').length < 10 ||
+      !['pt','en','es'].includes(idioma)) return json({error:'Confira seus dados e o aceite.'},400);
+
+  const pdf = await env.ASSETS.fetch(new Request(new URL(contract.pdf, req.url)));
+  if (!pdf.ok || hex(await crypto.subtle.digest('SHA-256', await pdf.arrayBuffer())) !== contract.sha256) {
+    return json({error:'O documento não pôde ser confirmado. Fale com Gio.'},503);
+  }
+  const receipt = {referencia, nome:nome.trim(), email:email.trim().toLowerCase(), whatsapp:whatsapp.trim(),
+    idioma, versao:contract.versao, sha256:contract.sha256, aceite:true, valor_brl:299, recebido_em:new Date().toISOString()};
+  await env.DB.prepare('INSERT OR IGNORE INTO acceptances(reference,data,received) VALUES(?,?,?)')
+    .bind(referencia, JSON.stringify(receipt), Date.now()).run();
+  const row = await env.DB.prepare('SELECT data FROM acceptances WHERE reference=?').bind(referencia).first();
+  if (!row) return json({error:'Não foi possível confirmar o registro do aceite.'},503);
+  const saved = JSON.parse(row.data);
+  for (const field of ['nome','email','whatsapp','versao','sha256','aceite','idioma']) {
+    if (saved[field] !== receipt[field]) return json({error:'Os dados desta referência já foram registrados.'},409);
+  }
+  return json({recibo:saved, checkout:consultationCheckout});
+}
+
 export default {async fetch(req,env){const url=new URL(req.url);try{
  if(!url.pathname.startsWith('/api/')){if(/\/(?:setup|schema|wrangler)|\.sql$|^\/_worker/.test(url.pathname))return new Response('Not found',{status:404});const res=await env.ASSETS.fetch(req);const headers=new Headers(res.headers);headers.set('Referrer-Policy','no-referrer');headers.set('X-Content-Type-Options','nosniff');headers.set('Permissions-Policy','camera=(), microphone=(), geolocation=()');if(url.pathname.startsWith('/minha-selecao'))headers.set('Cache-Control','no-store');return new Response(res.body,{status:res.status,headers});}
  // Public concierge route is separate from the paid post-purchase workflow.
@@ -56,7 +107,7 @@ export default {async fetch(req,env){const url=new URL(req.url);try{
   const cleaned=output.replace(/\[ENCAMINHAR_GIO\]/g,'').trim();
   return json({answer:(cleaned||handoff).slice(0,3500),needsHuman},200);
  }
- if(url.pathname==='/api/acceptance')return json({error:'Consulte o contrato atual com Gio antes de pagar.'},503);
+ if(url.pathname==='/api/acceptance'||url.pathname==='/api/consultoria/contrato')return await consulta(req,env);
  if(!env.DB)fail(503,'Atendimento pós-compra ainda em configuração. Fale com Gio pelo contato comercial.');
  if(['/api/kiwify/webhook','/api/kiwify/test-webhook'].includes(url.pathname)&&req.method==='POST'){
  const raw=await req.arrayBuffer();if(raw.byteLength>100000)fail(413,'Payload excessivo.');if(!await validSignature(raw,url.searchParams.get('signature'),env.KIWIFY_WEBHOOK_TOKEN))fail(401,'Assinatura inválida.');if(url.pathname==='/api/kiwify/test-webhook'){if(env.ALLOW_WEBHOOK_TEST!=='true')fail(404,'Indisponível.');return json({signature_verified:true,stored:false,payment_unlocked:false});}let e;try{e=JSON.parse(new TextDecoder().decode(raw))}catch{fail(400,'JSON inválido.');}

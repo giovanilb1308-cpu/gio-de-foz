@@ -1,7 +1,7 @@
 name: Site Gio de Foz
 on:
   pull_request:
-    paths: ['site/**', 'scripts/**', '.github/workflows/pages.yml']
+    paths: ['site/**', 'scripts/**', 'database/**', '.github/workflows/pages.yml']
   workflow_dispatch:
     inputs:
       target:

@@ -3,6 +3,8 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 import json
+import hashlib
+import sqlite3
 import re
 
 SITE = Path(__file__).resolve().parents[1] / "site"
@@ -70,6 +72,20 @@ def check():
     assert "R$ 299" in consult.text
     assert any(url.startswith("https://wa.me/") for url in consult.refs)
     assert not any("kiwify" in url for url in consult.refs)
+    manifest = json.loads((SITE / "contratar/contrato.json").read_text())
+    pdf = SITE / "contratar/contrato-vigente.pdf"
+    if manifest["aprovado"]:
+        assert manifest["versao"].strip() and pdf.is_file()
+        assert pdf.read_bytes().startswith(b"%PDF-")
+        assert hashlib.sha256(pdf.read_bytes()).hexdigest() == manifest["sha256"]
+    else:
+        assert not pdf.exists(), "Publique apenas o PDF final aprovado."
+    schema = (SITE.parent / "database/schema.sql").read_text()
+    with sqlite3.connect(":memory:") as db:
+        db.executescript(schema)
+        db.executescript(schema)
+        tables = {row[0] for row in db.execute("select name from sqlite_master where type='table'")}
+        assert {"orders", "events", "limits", "sessions", "submissions", "acceptances"} <= tables
     for path in pages:
         assert "[PREENCHER]" not in path.read_text(), path
 

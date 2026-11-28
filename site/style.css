@@ -25,3 +25,10 @@
 .section.wrap{padding-inline:20px}.section{padding-block:48px}.feature-grid{grid-template-columns:1fr}.feature-grid img{height:230px}
 .card img{height:160px}.offer-layout{grid-template-columns:1fr;margin-top:24px}.offer-img{display:none}.offer-wrap{padding-bottom:40px}
 .nav{gap:13px}.hero .btn{width:auto;padding-inline:16px}.hero-actions{gap:10px}}
+#consultation-online {margin-block: 2rem; padding-block: 1.5rem; border-block: 1px solid #cfdbd2;}
+#contract-form:not([hidden]) {display: grid; gap: .8rem;}
+#contract-form label {display: grid; gap: .3rem;}
+#contract-form input:not([type="checkbox"]) {width: 100%; padding: .65rem; border: 1px solid #8eaaa2; border-radius: 5px;}
+#contract-form label.agree {grid-template-columns: auto 1fr; align-items: start;}
+#contract-form .agree input {width: 1.1rem; height: 1.1rem; margin-top: .25rem;}
+#contract-next a {display: inline-block; margin: .3rem .5rem .3rem 0;}
