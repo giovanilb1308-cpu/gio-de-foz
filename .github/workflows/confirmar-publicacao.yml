@@ -17,7 +17,7 @@ jobs:
           from html.parser import HTMLParser
           from urllib.parse import urlparse
           import json
-          targets = ["https://47d2d776.gio-de-foz.pages.dev"]
+          targets = ["https://giodefoz.com.br","https://www.giodefoz.com.br","https://gio-de-foz.pages.dev","https://612e3ea3.gio-de-foz.pages.dev"]
           products = {'roteiro':'tIoMAyL','assessoria':'mr2Gpe2','grupos':'yaxyUAz','momentos':'Nf7KzqU','documentos':'K4fYH3z'}
           def read(url):
               try:
