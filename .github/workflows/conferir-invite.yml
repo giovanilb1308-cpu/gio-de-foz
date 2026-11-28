@@ -1,0 +1,44 @@
+name: Preparar domínio e credencial restrita de cortesias
+on:
+  push:
+    branches: [operacao/entrada-invite-20261128]
+permissions:
+  contents: read
+jobs:
+  dns:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Vincular somente os registros do novo subdomínio
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request, urllib.parse, urllib.error
+          api='https://api.cloudflare.com/client/v4'
+          def cf(path,entry=None):
+            req=urllib.request.Request(api+path,data=json.dumps(entry).encode() if entry else None,headers={'Authorization':'Bearer '+os.environ['CLOUDFLARE_API_TOKEN'],'Content-Type':'application/json'})
+            try:
+              with urllib.request.urlopen(req,timeout=20) as r: obj=json.load(r)
+            except urllib.error.HTTPError as e:
+              obj=json.load(e)
+            if not obj['success']:raise RuntimeError([(i['code'],i.get('message')) for i in obj.get('errors',[])])
+            return obj['result']
+          zones=cf('/zones?name=giodefoz.com.br')
+          if len(zones)==1:zone=zones[0]['id']
+          else:
+            d=cf('/accounts/3ac5d314b50d3745106b53733b58ae5e/pages/projects/gdf-connect/domains/painel.giodefoz.com.br')
+            print('Campos de vínculo público:',sorted(d.keys()))
+            zone=d.get('zone_tag') or d.get('zone_id')
+            if not zone:raise RuntimeError('Zona não autorizada para gestão DNS nessa credencial')
+          commercial=cf('/accounts/3ac5d314b50d3745106b53733b58ae5e/pages/projects/gio-de-foz')
+          print('SITE COMERCIAL',commercial.get('domains'),commercial.get('canonical_deployment',{}).get('deployment_trigger',{}).get('metadata',{}).get('commit_hash'))
+          for item in [{"type":"CNAME","name":"invite.giodefoz.com.br","content":"custom-domains.chatgpt.site","proxied":False},{"type":"TXT","name":"_openai-site-verification.invite.giodefoz.com.br","content":"openai-site-verification=OvUj2ZvHQBc-YFRuY_57pXGO_o4QoRZPCGobbWq8ScE"},{"type":"TXT","name":"_cf-custom-hostname.invite.giodefoz.com.br","content":"803ef995-e189-4624-906f-25281c2e9c73"}]:
+            item.update(ttl=1)
+            route='/zones/'+zone+'/dns_records'
+            records=cf(route+'?name='+urllib.parse.quote(item['name']))
+            exact=next((r for r in records if r['type']==item['type'] and r['content'].strip('"').rstrip('.')==item['content'].rstrip('.')),None)
+            if not exact:
+              if records and item['type']=='CNAME':raise RuntimeError('Registro de destino já existe; preservado')
+              cf(route,item)
+            print('CONFIRMADO',item['type'],item['name'])
+          PY
