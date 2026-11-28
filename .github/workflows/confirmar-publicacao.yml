@@ -1,0 +1,63 @@
+name: Conferir a publicação Gio de Foz
+on:
+  push:
+    branches: [validacao/publicacao-197517a]
+permissions: {}
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - name: Conferir os caminhos públicos desta publicação
+        run: |
+          python3 - <<'PY'
+          from concurrent.futures import ThreadPoolExecutor
+          import urllib.request as http
+          import urllib.error as errors
+          from html.parser import HTMLParser
+          from urllib.parse import urlparse
+          import json
+          targets = ['https://giodefoz.com.br', 'https://www.giodefoz.com.br', 'https://gio-de-foz.pages.dev', 'https://5ae24d96.gio-de-foz.pages.dev']
+          products = {'roteiro':'tIoMAyL','assessoria':'mr2Gpe2','grupos':'yaxyUAz','momentos':'Nf7KzqU','documentos':'K4fYH3z'}
+          def read(url):
+              try:
+                  req = http.Request(url, headers={'User-Agent':'Gio-de-Foz-Publication-Check/1.0'})
+                  with http.urlopen(req,timeout=12) as r:
+                      return (r.status, r.read(600000).decode('utf-8','replace'), urlparse(r.geturl()).hostname)
+              except errors.HTTPError as error:
+                  return (error.code,'',urlparse(error.geturl()).hostname)
+              except (OSError,ValueError) as error:
+                  return (0,'',str(error)[:150])
+          def audit(target):
+              def match(path, *markers):
+                  status, body, host = read(target+path)
+                  success = status==200 and all(marker in body for marker in markers)
+                  return success, f'{path} HTTP {status}: ' + ('OK' if success else f'conteúdo não confirmado ({host})')
+              ok, result = match('/', 'Gio de Foz', '/contratar/roteiro.html','/contratar/assessoria.html')
+              lines = [result]
+              if ok:
+                  routes = [('/contratar/'+s+'.html', 'https://pay.kiwify.com.br/'+code,'required') for s,code in products.items()]
+                  routes += [('/contratar/','contract-form','wa.me/'),('/concierge/','/contratar/documentos.html'),('/style.css','offer-layout'),('/contratar/contrato.json','aprovado')]
+                  with ThreadPoolExecutor(max_workers=5) as pool:
+                      for state, line in pool.map(lambda r:match(*r),routes):
+                          ok &= state
+                          lines.append(line)
+                  status, data, _ = read(target+'/api/consultoria/contrato')
+                  try:
+                      active = status == 200 and json.loads(data)=={'contrato':None}
+                  except ValueError:
+                      active = False
+                  ok &= active
+                  lines.append(f'/api/consultoria/contrato HTTP {status}: '+ ('OK' if active else 'resposta divergente'))
+              else:
+                  for path in ['/site/', '/contratar/roteiro.html','/site/contratar/roteiro.html']:
+                      lines.append(match(path, 'Gio de Foz')[1])
+              return target, ok, lines
+          with ThreadPoolExecutor(max_workers=len(targets)) as pool:
+              results = list(pool.map(audit,targets))
+          for target,passed,lines in results:
+              print(target, 'VALIDADO' if passed else 'NÃO CONFIRMADO')
+              for line in lines:
+                  print('   ',line)
+          raise SystemExit(0 if results[0][1] else 1)
+          PY
