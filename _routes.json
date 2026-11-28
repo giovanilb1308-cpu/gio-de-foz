@@ -2,6 +2,8 @@
   "version": 1,
   "include": [
     "/api/*",
+    "/invite",
+    "/invite/*",
     "/minha-selecao/*",
     "/README.md",
     "/DEPLOY.md",
