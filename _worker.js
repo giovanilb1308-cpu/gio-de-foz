@@ -293,6 +293,18 @@ async function answerVisitor(req,env){
 }
 
 export default {async fetch(req,env){const url=new URL(req.url);try{
+ if(url.pathname==='/invite'||url.pathname.startsWith('/invite/')){
+   if(req.method!=='GET'&&req.method!=='HEAD')return new Response('Method not allowed',{status:405,headers:{Allow:'GET, HEAD'}});
+   const root=url.pathname==='/invite'||url.pathname==='/invite/';
+   const gift=/^\/invite\/(00|0[1-9]|10|c[0-9a-f]{32})\/([0-9a-f]{64})\/?$/.exec(url.pathname);
+   if(!root&&!gift)return new Response('Convite inválido',{status:404,headers:{'Cache-Control':'no-store'}});
+   const target=new URL('https://gdf-guia-de-bolso-aeb.giovanilb1308.chatgpt.site/');
+   if(gift)target.pathname='/i/'+gift[1]+'/'+gift[2]+'/';
+   const language=url.searchParams.get('lang');
+   if(['pt','es','en','gn','de','fr','zh','it','ja','ko'].includes(language))target.searchParams.set('lang',language);
+   return new Response(null,{status:302,headers:{'Location':target.href,'Cache-Control':'private, no-store','Referrer-Policy':'no-referrer','X-Robots-Tag':'noindex, nofollow, noarchive'}});
+ }
+
  const internal = ['/README.md', '/DEPLOY.md', '/.github', '/database', '/scripts'];
  if (internal.some(path => url.pathname === path || url.pathname.startsWith(path + '/'))) return new Response('Not found', {status:404});
  if(!url.pathname.startsWith('/api/')){if(/\/(?:setup|schema|wrangler)|\.sql$|^\/_worker/.test(url.pathname))return new Response('Not found',{status:404});const res=await env.ASSETS.fetch(req);const headers=new Headers(res.headers);headers.set('Referrer-Policy','no-referrer');headers.set('X-Content-Type-Options','nosniff');headers.set('Permissions-Policy','camera=(), microphone=(), geolocation=()');if(url.pathname.startsWith('/minha-selecao'))headers.set('Cache-Control','no-store');return new Response(res.body,{status:res.status,headers});}
