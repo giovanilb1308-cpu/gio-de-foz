@@ -50,5 +50,7 @@ jobs:
           print('Provedor público disponível',code,text[:470])
           code,text=call(site,'/api/order/session')
           print('Estado público do atendimento pós-compra',code,text[:150])
+          for host in [site,'https://637f18f7.gio-de-foz.pages.dev']:
+              status,body=call(host,'/api/theo/status');print('Compatibilidade de publicação',host,status,body[:150])
           assert all(r[1] for r in results)
           PY
