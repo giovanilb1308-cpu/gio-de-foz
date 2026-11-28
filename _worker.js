@@ -203,8 +203,9 @@ function directIntent(q,lang,history) {
    return reply(tax?pick('Na volta ao Brasil, a Receita Federal distingue bagagem pessoal de compras sujeitas a declaração. Consulte a regra aplicável ao seu tipo de travessia antes de comprar.','Before returning to Brazil, check the customs rules for your type of crossing and keep your receipts.','Antes de volver a Brasil, consulta las reglas aduaneras para tu tipo de cruce y guarda las facturas.'):pick('Para turismo no Mercosul, a Polícia Federal orienta brasileiros a levar passaporte ou identidade física válida com foto que permita a identificação. A CNH não substitui o documento de viagem. Para menores ou outras nacionalidades, confira as exigências específicas antes da saída.','For Brazilian tourists travelling within Mercosur, the Federal Police advises carrying a passport or valid physical ID with an identifiable photo. Other nationalities and minors have specific requirements.','Para turistas brasileños en el Mercosur, la Policía Federal indica pasaporte o documento de identidad físico válido con foto identificable. Para menores y otras nacionalidades hay requisitos específicos.'),{sources:[{url:tax?customs:police,label:tax?'Receita Federal':'Polícia Federal'}],offer:explicitPurchase?offerFor(services[2],i):null});
  }
  if(fare && selected.length && !(svc && /\b(roteiro em pdf|consultoria|assessoria|grupo do gio)\b/.test(q)))return reply(pick('Para conferir o valor, o horário e as vagas da sua data, abra a página oficial abaixo.','For the price, opening times and slots on your date, use the official page below.','Para consultar el precio, el horario y los cupos de tu fecha, abre la página oficial de abajo.')+' '+selected[0].tips[i],{sources});
- if(svc && (explicitPurchase||fare) || explicitPurchase&&!selected.length){
+ if((svc && (explicitPurchase||fare)) || (explicitPurchase&&!selected.length)){
    const service=svc||chooseService(norm(last?.content))||services[5];
+   if(service[0]==='roteiro')return reply(pick('O roteiro em PDF custa R$ 50. O Gio organiza os passeios no seu ritmo e na ordem que faz sentido para a sua estada. Você pode ver o que recebe e escolher se quer seguir.','The custom PDF itinerary is R$ 50. Gio groups visits by area and fits them to your pace, so you know what to do each day.','El itinerario en PDF cuesta R$ 50. Gio agrupa las visitas por zona y las adapta a tu ritmo para que sepas qué hacer cada día.'),{offer:offerFor(service,i)});
    return reply(pick('A página do Gio explica o que está incluído e o valor antes do pagamento.','Gio’s service page explains what is included and the price before payment.','La página de Gio explica lo que incluye el servicio y el precio antes de pagar.'),{offer:offerFor(service,i)});
  }
  const ranged=/\b[4-9] (?:dias?|days?)\b/.test(q);
@@ -279,6 +280,11 @@ export default {async fetch(req,env){const url=new URL(req.url);try{
  const internal = ['/README.md', '/DEPLOY.md', '/.github', '/database', '/scripts'];
  if (internal.some(path => url.pathname === path || url.pathname.startsWith(path + '/'))) return new Response('Not found', {status:404});
  if(!url.pathname.startsWith('/api/')){if(/\/(?:setup|schema|wrangler)|\.sql$|^\/_worker/.test(url.pathname))return new Response('Not found',{status:404});const res=await env.ASSETS.fetch(req);const headers=new Headers(res.headers);headers.set('Referrer-Policy','no-referrer');headers.set('X-Content-Type-Options','nosniff');headers.set('Permissions-Policy','camera=(), microphone=(), geolocation=()');if(url.pathname.startsWith('/minha-selecao'))headers.set('Cache-Control','no-store');return new Response(res.body,{status:res.status,headers});}
+ if(url.pathname==='/api/theo/status' && req.method==='GET'){
+  const platform=new Set(['ASSETS','AI','CF_PAGES','CF_PAGES_URL','CF_PAGES_BRANCH','CF_PAGES_COMMIT_SHA']);
+  const fields=Object.getOwnPropertyNames(env);
+  return json({guide:true,model:typeof env.AI?.run==='function',standalone:fields.includes('ASSETS')&&fields.every(k=>platform.has(k))});
+ }
  if(url.pathname==='/api/theo-public-chat')return await answerVisitor(req,env);
  if(url.pathname==='/api/acceptance'||url.pathname==='/api/consultoria/contrato')return await consulta(req,env);
  if(!env.DB)fail(503,'Atendimento pós-compra ainda em configuração. Fale com Gio pelo contato comercial.');
