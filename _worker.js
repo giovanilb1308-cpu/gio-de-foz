@@ -312,17 +312,6 @@ async function answerVisitor(req,env){
 
 
 const paypalOrigin='https://gdf-guia-de-bolso-aeb.giovanilb1308.chatgpt.site';
-async function paypalApi(op,payload,req){
- const headers={'Content-Type':'application/json',Origin:'https://giodefoz.com.br'};
- if(op==='webhook')for(const key of ['auth-algo','cert-url','transmission-id','transmission-sig','transmission-time']){
-   const val=req.headers.get('paypal-'+key);if(val)headers['paypal-'+key]=val;
- }
- const response=await fetch(paypalOrigin+'/api/paypal/'+op,{method:payload==null?'GET':'POST',headers,
-   body:payload==null?undefined:JSON.stringify(payload),redirect:'error',signal:AbortSignal.timeout(28000)});
- return new Response(response.body,{status:response.status,headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer'}});
-}
-const ppTicket=req=>(req.headers.get('Cookie')||'').match(/(?:^|;\s*)__Host-gdf-pp=([A-Z0-9]+\.\d+\.[a-f0-9]{64})(?:;|$)/)?.[1];
-
 export default {async fetch(req,env){const url=new URL(req.url);try{
 
  if(url.pathname==='/gestao/paypal')return Response.redirect(paypalOrigin+'/gestao/paypal',302);
@@ -331,28 +320,13 @@ export default {async fetch(req,env){const url=new URL(req.url);try{
    if(!['config','create','confirm','webhook'].includes(op))return json({error:'missing'},404);
    if(req.method!==(op==='config'?'GET':'POST'))return json({error:'method'},405);
    if(['create','confirm'].includes(op)&&req.headers.get('Origin')!==url.origin)return json({error:'origin'},403);
-   return await paypalApi(op,op==='config'?null:await body(req),req);
+   return new Response(null,{status:307,headers:{Location:paypalOrigin+'/api/paypal/'+op,'Cache-Control':'private, no-store','Referrer-Policy':'no-referrer'}});
  }
  if(url.pathname==='/api/consultoria/conferir'&&req.method==='POST'){
    const b=await body(req);if(!/^GDF-[a-f0-9-]{36}$/.test(b.reference||'')||!env.DB)return json({valid:false});
    const c=await currentContract(req,env);if(!c)return json({valid:false});
    const row=await env.DB.prepare('SELECT data FROM acceptances WHERE reference=?').bind(b.reference).first();
    const d=row?JSON.parse(row.data):null;return json({valid:d?.aceite===true&&d.sha256===c.sha256&&d.versao===c.versao&&d.valor_usd===53.94});
- }
- if(url.pathname==='/api/order/verify'&&req.method==='POST'&&req.headers.get('Origin')===url.origin){
-   const b=await body(req.clone());if(typeof b.pedido==='string'&&/^PP-/i.test(b.pedido.trim())){
-     const response=await paypalApi('verify',{pedido:b.pedido.trim().toUpperCase(),email:b.email},req);
-     if(!response.ok)return json({error:'Não foi possível confirmar o pagamento. Fale com a GDF com a referência do pedido.'},response.status);
-     const {ticket,...order}=await response.json();return json(order,200,{'Set-Cookie':'__Host-gdf-pp='+ticket+'; Path=/; Max-Age=1800; HttpOnly; Secure; SameSite=Strict'});
-   }
- }
- if(ppTicket(req)&&((url.pathname==='/api/order/session'&&req.method==='GET')||(url.pathname==='/api/selection'&&req.method==='POST'))){
-   const ticket=ppTicket(req),res=await paypalApi('service-session',{ticket},req);if(!res.ok)return json({error:'Não foi possível confirmar o pagamento. Fale com a GDF com a referência do pedido.'},403);
-   const o=await res.json();if(req.method==='GET')return json(o);
-   if(req.headers.get('Origin')!==url.origin)return json({error:'Origem inválida.'},403);
-   const d=validate(await body(req),o.service),saved=await paypalApi('service-save',{ticket,data:d},req);
-   if(!saved.ok)return json({error:'Não foi possível confirmar o pedido.'},503);
-   const result=await saved.json();return json({url:'https://wa.me/5545999896000?text='+encodeURIComponent(message(o,result.data)),notice:'Confira sua mensagem'});
  }
  if(url.pathname==='/invite'||url.pathname.startsWith('/invite/')){
    if(req.method!=='GET'&&req.method!=='HEAD')return new Response('Method not allowed',{status:405,headers:{Allow:'GET, HEAD'}});

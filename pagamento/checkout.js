@@ -1,11 +1,11 @@
 (() => {
  'use strict';
- const checkout='/api/paypal/',wa='https://wa.me/5545999896000';
+ const checkout='https://gdf-guia-de-bolso-aeb.giovanilb1308.chatgpt.site/api/paypal/',wa='https://wa.me/5545999896000';
  const products={app:[99,548.76],roteiro:[9.02,50],assessoria:[35.90,199],consultoria:[53.94,299],grupos:[9.02,50],momentos:[9.02,50],documentos:[9.02,50]};
  const tr=s=>window.GDFLocale?.tr(s)||s;
  function safeStorage(op,k,v){try{return op==='set'?sessionStorage.setItem(k,v):sessionStorage.getItem(k)}catch{return null}}
  async function api(op,body){
-   const opts={cache:'no-store',credentials:'same-origin'};
+   const opts={cache:'no-store',credentials:'omit'};
    if(body)Object.assign(opts,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
    const r=await fetch(checkout+op,opts);const data=await r.json();
    if(!r.ok)throw Error(data.error||'unavailable');return data;
