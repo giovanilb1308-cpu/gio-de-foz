@@ -312,7 +312,94 @@ async function answerVisitor(req,env){
 
 
 const paypalOrigin='https://gdf-guia-de-bolso-aeb.giovanilb1308.chatgpt.site';
+const bookHeaders = {
+  'Cache-Control': 'private, no-store, max-age=0',
+  'Referrer-Policy': 'no-referrer',
+  'X-Content-Type-Options': 'nosniff',
+  'X-Frame-Options': 'SAMEORIGIN',
+  'X-Robots-Tag': 'noindex, nofollow, noarchive',
+};
+
+function bookError(status, error, extraHeaders = {}) {
+  return new Response(JSON.stringify({ error }), {
+    status,
+    headers: { ...bookHeaders, 'Content-Type': 'application/json; charset=utf-8', ...extraHeaders },
+  });
+}
+
+async function readBookPayload(req) {
+  const limit = 16 * 1024;
+  const length = req.headers.get('Content-Length');
+  if (length !== null && (!/^\d+$/.test(length) || Number(length) > limit)) return null;
+  if (!req.body) return new Uint8Array(0);
+  const reader = req.body.getReader();
+  const payload = new Uint8Array(limit);
+  let used = 0;
+  try {
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) return payload.subarray(0, used);
+      if (value.byteLength > limit - used) {
+        reader.cancel().catch(() => {});
+        return null;
+      }
+      payload.set(value, used);
+      used += value.byteLength;
+    }
+  } finally {
+    reader.releaseLock();
+  }
+}
+
+async function serveBook(req, url) {
+  const isPage = /^\/livro\/[0-9a-f]{32}\.html$/.test(url.pathname);
+  const isScript = url.pathname === '/livro/device.js';
+  const isApi = /^\/livro\/api\/(status|challenge|open|checkout)$/.test(url.pathname);
+  if (!isPage && !isScript && !isApi) return bookError(404, 'not_found');
+  const methods = isApi ? ['POST'] : ['GET', 'HEAD'];
+  if (!methods.includes(req.method)) return bookError(405, 'method', { Allow: methods.join(', ') });
+
+  const target = new URL(url.pathname, paypalOrigin);
+  const language = url.searchParams.get('lang');
+  if (['pt', 'es', 'en', 'gn', 'de', 'fr', 'zh', 'it', 'ja', 'ko'].includes(language)) {
+    target.searchParams.set('lang', language);
+  }
+  const headers = new Headers({ Accept: isApi ? 'application/json' : isPage ? 'text/html' : '*/*' });
+  const options = { method: req.method, headers, redirect: 'manual', cache: 'no-store', signal: req.signal };
+  if (isApi) {
+    if (req.headers.get('Origin') !== url.origin) return bookError(403, 'origin');
+    const contentType = (req.headers.get('Content-Type') || '').split(';')[0].trim().toLowerCase();
+    if (contentType !== 'application/json') return bookError(415, 'content_type');
+    try {
+      options.body = await readBookPayload(req);
+    } catch {
+      return bookError(400, 'invalid_body');
+    }
+    if (options.body === null) return bookError(413, 'payload_too_large');
+    headers.set('Content-Type', 'application/json');
+    headers.set('Origin', target.origin);
+  }
+
+  try {
+    const upstream = await fetch(target.href, options);
+    if (upstream.status >= 300 && upstream.status < 400) {
+      upstream.body?.cancel().catch(() => {});
+      return bookError(502, 'book_unavailable');
+    }
+    const responseHeaders = new Headers(bookHeaders);
+    for (const name of ['Content-Type', 'Content-Security-Policy', 'Retry-After']) {
+      if (upstream.headers.has(name)) responseHeaders.set(name, upstream.headers.get(name));
+    }
+    return new Response(req.method === 'HEAD' ? null : upstream.body, {
+      status: upstream.status, headers: responseHeaders,
+    });
+  } catch {
+    return bookError(502, 'book_unavailable');
+  }
+}
+
 export default {async fetch(req,env){const url=new URL(req.url);try{
+ if(url.pathname==='/livro'||url.pathname.startsWith('/livro/'))return serveBook(req,url);
 
  if(url.pathname==='/gestao/paypal')return Response.redirect(paypalOrigin+'/gestao/paypal',302);
  if(url.pathname.startsWith('/api/paypal/')){

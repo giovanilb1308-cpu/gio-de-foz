@@ -2,6 +2,8 @@
   "version": 1,
   "include": [
     "/api/*",
+    "/livro",
+    "/livro/*",
     "/invite",
     "/invite/*",
     "/minha-selecao/*",
