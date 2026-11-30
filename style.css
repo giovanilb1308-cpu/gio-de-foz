@@ -38,3 +38,8 @@
 .hero-price{display:flex;align-items:baseline;gap:.8em;flex-wrap:wrap;color:#ffedb9;margin-top:1em;font-size:clamp(21px,3vw,30px)}.hero-price small{font:15px system-ui;color:white}
 .region{display:grid;gap:6px;margin:1em 0}.region select{width:100%;padding:10px;border:1px solid #aebeb3;border-radius:7px;background:white;color:#10332f}
 .gdf-checkout button:disabled{opacity:.58;cursor:default}.offer-summary [hidden],[data-status]:empty{display:none}.due{color:#254e46}.offer-total .gdf-money{font-size:clamp(18px,2.5vw,25px)}.offer-wrap .offer-back{display:inline-block}.hero .hero-actions{justify-content:flex-start}.app-offer .offer-img{object-position:55% 50%}
+
+.book-feature{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center;gap:clamp(24px,6vw,72px)}
+.book-feature img{display:block;width:100%;height:auto;border-radius:8px}
+.book-feature .price{margin:1rem 0 1.5rem}
+@media(max-width:720px){.book-feature{grid-template-columns:1fr}}
