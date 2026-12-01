@@ -154,3 +154,35 @@ test('responde perguntas abertas com modelo e conserva links fora do texto',asyn
   const result=await (await worker.fetch(visitor('Como funciona a geração em Itaipu?'),env)).json();
   assert.equal(result.mode,'workers-ai');assert.ok(messages.at(-1).content.includes('Itaipu'));assert.equal(result.needsHuman,false);
 });
+
+test("a vitrine encaminha apenas as ofertas internacionais configuradas", async t => {
+  t.mock.method(globalThis, "fetch", async () => Response.json({ready:false}));
+  const origin = 'https://giodefoz.com.br';
+  const hosted = 'https://buy.stripe.com/ExampleFixture1234';
+  const env = { STRIPE_APP_PUBLIC_PAYMENT_LINK: hosted };
+  function edgeRequest(path, country, options) {
+    const request = new Request(origin + path, options);
+    Object.defineProperty(request, 'cf', { value: { country } });
+    return request;
+  }
+  async function submit(country, sku = 'app', consent = 'yes', from = origin) {
+    return worker.fetch(edgeRequest('/api/stripe/checkout/' + sku, country, {
+      method: 'POST', headers: { Origin: from }, body: new URLSearchParams({ consent })
+    }), env);
+  }
+  const offers = await worker.fetch(edgeRequest('/api/stripe/ofertas', 'AR'), env);
+  assert.deepEqual(await offers.json(), { international: true, available: { app: true, livro: false } });
+  const us = await submit('US');
+  assert.equal(us.status, 303);
+  assert.equal(us.headers.get('Location'), hosted);
+  for (const country of ['BR', 'XX', 'T1', undefined]) {
+    const response = await submit(country);
+    assert.equal(new URL(response.headers.get('Location')).origin, origin);
+  }
+  assert.equal((await submit('AR', 'livro')).status, 404);
+  assert.equal((await submit('US', 'app', 'no')).status, 400);
+  assert.equal((await submit('US', 'app', 'yes', 'https://other.example')).status, 403);
+  assert.equal((await submit('US', 'appgdf')).status, 404);
+  env.STRIPE_APP_PUBLIC_PAYMENT_LINK = 'https://buy.stripe.com.other.example/ExampleFixture1234';
+  assert.equal(new URL((await submit('AR')).headers.get('Location')).origin, origin);
+});

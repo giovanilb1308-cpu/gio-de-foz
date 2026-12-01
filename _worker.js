@@ -398,7 +398,54 @@ async function serveBook(req, url) {
   }
 }
 
+const stripeOffers = new Map([
+  ['app', { binding: 'STRIPE_APP_PUBLIC_PAYMENT_LINK', back: '/contratar/app.html' }],
+]);
+
+function paymentLink(env, offer) {
+  const value = env[offer.binding];
+  if (typeof value !== 'string' || !/^https:\/\/buy\.stripe\.com\/[a-zA-Z0-9]{8,128}$/.test(value)) return null;
+  return value;
+}
+
+async function stripeStorefront(request, env, url) {
+  // Location is edge-provided. A missing country must never open sales in Brazil.
+  const country = request.cf?.country;
+  const international = typeof country === 'string' && /^[A-Z]{2}$/.test(country)
+    && !['BR', 'XX', 'T1'].includes(country);
+  const headers = { 'Cache-Control': 'private, no-store', 'Referrer-Policy': 'no-referrer' };
+  if (url.pathname === '/api/stripe/ofertas' && request.method === 'GET') {
+    const available = Object.fromEntries([...stripeOffers].map(([name, offer]) =>
+      [name, international && Boolean(paymentLink(env, offer))]));
+    available.livro = false;
+    if (international) {
+      try {
+        const response = await fetch('https://painel.giodefoz.com.br/api/stripe/livraria', {
+          headers: { Accept: 'application/json' }, redirect: 'error', cache: 'no-store', signal: AbortSignal.timeout(3000)
+        });
+        available.livro = response.ok && (await response.json()).ready === true;
+      } catch { /* The book contact link remains available. */ }
+    }
+    return Response.json({ international, available }, { headers });
+  }
+  const offer = stripeOffers.get(url.pathname.match(/^\/api\/stripe\/checkout\/([a-z]+)$/)?.[1]);
+  if (!offer) return new Response(null, { status: 404, headers });
+  if (request.method !== 'POST') return new Response(null, { status: 405, headers: { ...headers, Allow: 'POST' } });
+  if (request.headers.get('Origin') !== url.origin) return new Response(null, { status: 403, headers });
+  const contentType = request.headers.get('Content-Type')?.split(';')[0];
+  if (contentType !== 'application/x-www-form-urlencoded') return new Response(null, { status: 415, headers });
+  const payload = await readBookPayload(request);
+  if (!payload) return new Response(null, { status: 413, headers });
+  const form = new URLSearchParams(new TextDecoder().decode(payload));
+  if (form.get('consent') !== 'yes') return new Response(null, { status: 400, headers });
+  const back = new URL(offer.back, url.origin);
+  back.searchParams.set('pagamento', 'indisponivel');
+  const destination = international && paymentLink(env, offer);
+  return new Response(null, { status: 303, headers: { ...headers, Location: destination || back.href } });
+}
+
 export default {async fetch(req,env){const url=new URL(req.url);try{
+ if(url.pathname.startsWith('/api/stripe/'))return await stripeStorefront(req,env,url);
  if(url.pathname==='/livro'||url.pathname.startsWith('/livro/'))return serveBook(req,url);
 
  if(url.pathname==='/gestao/paypal')return Response.redirect(paypalOrigin+'/gestao/paypal',302);

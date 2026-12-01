@@ -484,5 +484,7 @@
  "Gio de Foz": "Gio de Foz",
  "Livro digital": "전자책",
  "Um olhar sobre a pedra, a mata e a água do Iguaçu.": "이구아수의 바위와 숲, 물을 들여다봅니다.",
- "Consultar o livro pelo WhatsApp": "WhatsApp으로 책 문의하기"
+ "Consultar o livro pelo WhatsApp": "WhatsApp으로 책 문의하기",
+ "Continuar na Stripe": "Stripe 결제로 이동",
+ "Pagamento online disponível apenas para compras fora do Brasil.": "온라인 결제는 브라질 외 지역에서 구매할 때만 이용할 수 있습니다."
 }
