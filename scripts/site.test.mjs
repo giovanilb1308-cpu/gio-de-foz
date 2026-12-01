@@ -156,7 +156,7 @@ test('responde perguntas abertas com modelo e conserva links fora do texto',asyn
 });
 
 test("a vitrine encaminha apenas as ofertas internacionais configuradas", async t => {
-  t.mock.method(globalThis, "fetch", async () => Response.json({ready:false}));
+  t.mock.method(globalThis, "fetch", async target => Response.json({ ready:String(target).endsWith("/api/stripe/app-config") }));
   const origin = 'https://giodefoz.com.br';
   const hosted = 'https://buy.stripe.com/ExampleFixture1234';
   const env = { STRIPE_APP_PUBLIC_PAYMENT_LINK: hosted };
@@ -185,4 +185,23 @@ test("a vitrine encaminha apenas as ofertas internacionais configuradas", async 
   assert.equal((await submit('US', 'appgdf')).status, 404);
   env.STRIPE_APP_PUBLIC_PAYMENT_LINK = 'https://buy.stripe.com.other.example/ExampleFixture1234';
   assert.equal(new URL((await submit('AR')).headers.get('Location')).origin, origin);
+});
+
+test("o retorno consulta a entrega pelo identificador da sessão e mantém o acesso privado", async t => {
+  const paths=[];
+  t.mock.method(globalThis, 'fetch', async (input,options) => {
+    const target=new URL(input);
+    paths.push(target);
+    assert.equal(options.redirect,'error');
+    return Response.json({state:'pending'},{status:202});
+  });
+  const base='https://giodefoz.com.br';
+  const good=await worker.fetch(new Request(base+'/api/stripe/instalar?session_id=cs_live_ExampleFixture123'),{});
+  assert.equal(good.status,202);
+  assert.equal(good.headers.get('Cache-Control'),'private, no-store');
+  assert.equal(paths[0].pathname,'/api/stripe/instalar');
+  assert.equal((await worker.fetch(new Request(base+'/api/stripe/instalar?session_id=no'),{})).status,400);
+  assert.equal((await worker.fetch(new Request(base+'/api/stripe/app-webhook',{method:'POST',body:'{}'}),{})).status,400);
+  const personal=await worker.fetch(new Request(base+'/invite/p'+'e'.repeat(32)+'/'+'a'.repeat(64)+'/'),{});
+  assert.equal(personal.status,302);
 });

@@ -408,7 +408,43 @@ function paymentLink(env, offer) {
   return value;
 }
 
+async function appDelivery(request, url) {
+  const route = url.pathname;
+  const read = route === '/api/stripe/instalar';
+  const method = read ? 'GET' : 'POST';
+  const headers = { 'Cache-Control': 'private, no-store', 'Referrer-Policy': 'no-referrer' };
+  if (request.method !== method) return new Response(null, { status: 405, headers: { ...headers, Allow: method } });
+  const target = new URL(route, paypalOrigin);
+  const options = { method, headers: { Accept:'application/json' }, cache:'no-store', redirect:'error', signal:request.signal };
+  if (read) {
+    const id = url.searchParams.get('session_id') || '';
+    if (!/^cs_live_[A-Za-z0-9]{8,220}$/.test(id)) return new Response(null,{status:400,headers});
+    target.searchParams.set('session_id',id);
+  } else {
+    const signature = request.headers.get('Stripe-Signature');
+    if (!signature) return new Response(null,{status:400,headers});
+    options.headers['Stripe-Signature'] = signature;
+    options.headers['Content-Type'] = 'application/json';
+    options.body = request.body;
+    options.duplex = 'half';
+  }
+  try {
+    const upstream=await fetch(target,options);
+    return new Response(upstream.body,{status:upstream.status,headers:{...headers, 'Content-Type':'application/json'}});
+  } catch { return new Response(null,{status:503,headers}); }
+}
+
+async function appDeliveryReady() {
+  try {
+    const response=await fetch(new URL('/api/stripe/app-config',paypalOrigin), {
+      cache:'no-store',redirect:'error',signal:AbortSignal.timeout(3000)
+    });
+    return response.ok && (await response.json()).ready===true;
+  } catch { return false; }
+}
+
 async function stripeStorefront(request, env, url) {
+  if (['/api/stripe/app-webhook','/api/stripe/instalar'].includes(url.pathname)) return appDelivery(request,url);
   // Location is edge-provided. A missing country must never open sales in Brazil.
   const country = request.cf?.country;
   const international = typeof country === 'string' && /^[A-Z]{2}$/.test(country)
@@ -417,6 +453,7 @@ async function stripeStorefront(request, env, url) {
   if (url.pathname === '/api/stripe/ofertas' && request.method === 'GET') {
     const available = Object.fromEntries([...stripeOffers].map(([name, offer]) =>
       [name, international && Boolean(paymentLink(env, offer))]));
+    if (available.app) available.app = await appDeliveryReady();
     available.livro = false;
     if (international) {
       try {
@@ -440,8 +477,9 @@ async function stripeStorefront(request, env, url) {
   if (form.get('consent') !== 'yes') return new Response(null, { status: 400, headers });
   const back = new URL(offer.back, url.origin);
   back.searchParams.set('pagamento', 'indisponivel');
-  const destination = international && paymentLink(env, offer);
-  return new Response(null, { status: 303, headers: { ...headers, Location: destination || back.href } });
+  const link = international && paymentLink(env, offer);
+  const destination = link && await appDeliveryReady() ? link : back.href;
+  return new Response(null, { status: 303, headers: { ...headers, Location: destination } });
 }
 
 export default {async fetch(req,env){const url=new URL(req.url);try{
@@ -465,7 +503,7 @@ export default {async fetch(req,env){const url=new URL(req.url);try{
  if(url.pathname==='/invite'||url.pathname.startsWith('/invite/')){
    if(req.method!=='GET'&&req.method!=='HEAD')return new Response('Method not allowed',{status:405,headers:{Allow:'GET, HEAD'}});
    const root=url.pathname==='/invite'||url.pathname==='/invite/';
-   const gift=/^\/invite\/(00|0[1-9]|10|c[0-9a-f]{32})\/([0-9a-f]{64})\/?$/.exec(url.pathname);
+   const gift=/^\/invite\/(00|0[1-9]|10|[cp][0-9a-f]{32})\/([0-9a-f]{64})\/?$/.exec(url.pathname);
    if(!root&&!gift)return new Response('Convite inválido',{status:404,headers:{'Cache-Control':'no-store'}});
    const target=new URL('https://gdf-guia-de-bolso-aeb.giovanilb1308.chatgpt.site/');
    if(gift)target.pathname='/i/'+gift[1]+'/'+gift[2]+'/';
