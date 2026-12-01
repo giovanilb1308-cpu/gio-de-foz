@@ -7,7 +7,7 @@
 <meta content="Planeje sua viagem para Foz do Iguaçu com roteiros personalizados, passeios e consultoria turística Gio de Foz." name="description">
 <title>Gio de Foz | Roteiros e experiências</title>
 <link href="style.css" rel="stylesheet">
-</head>
+<script defer src="/pagamento/ofertas.js"></script></head>
 <body>
 <header><div class="top">
 <a class="brand" href="#inicio"><img alt="Gio de Foz: logomarca e fotografia" src="assets/logo_gio_de_foz.webp" style="height:58px;width:58px;object-fit:cover;border-radius:50%;vertical-align:middle;margin-right:10px;border:2px solid #d6a75e">Gio <em>de</em> Foz</a><nav aria-label="Navegação principal" class="nav"><a href="/contratar/app.html">App do viajante</a><a href="#livro">Livro digital</a><a href="#servicos">Serviços</a><a href="#roteiro">Passeios</a><a href="#como-funciona">Como funciona</a><a href="#comunidade">Comunidade</a></nav>
@@ -20,6 +20,14 @@
     <h2 id="livro-titulo">Cataratas por Dentro</h2>
     <p>Um olhar sobre a pedra, a mata e a água do Iguaçu.</p>
     <p class="price"><span data-gdf-no-translate>US$ 50</span> <small>Compra única</small></p>
+    <div data-stripe-offer="livro">
+ <form action="https://painel.giodefoz.com.br/api/stripe/livraria" method="post" hidden>
+  <input type="hidden" name="attempt"><input type="hidden" name="lang">
+  <label><input type="checkbox" name="consent" value="yes" required> <span>Aceito o preço e as condições deste serviço.</span></label>
+  <button class="btn dark" type="submit">Continuar na Stripe</button>
+ </form>
+ <p class="note" data-stripe-status role="status">O pagamento online está em configuração. Fale com a GDF antes de pagar.</p>
+</div>
     <a class="btn" href="https://wa.me/5545999896000?text=Cataratas%20por%20Dentro%20%7C%20Gio%20de%20Foz">Consultar o livro pelo WhatsApp</a>
   </div>
 </section>

@@ -5,7 +5,7 @@
   <title>Consultoria turística online | Gio de Foz</title>
   <meta name="description" content="Planeje sua viagem a Foz em uma videochamada individual de até 1 hora. Consulte o contrato e os horários com Gio.">
   <link rel="stylesheet" href="/style.css"><script defer src="/languages.js"></script><script defer src="/contratar/consultoria.js"></script>
-<script defer src="/pagamento/checkout.js"></script></head>
+</head>
 <body class="offer-page"><main class="offer-wrap">
   <a class="offer-back" href="/#servicos">← Serviços</a>
   <div class="offer-layout"><div class="offer-copy">
@@ -30,13 +30,9 @@
       <p role="status" id="contract-status"></p>
       <div id="contract-next" hidden>
         <p>Sua referência de aceite <strong id="contract-reference"></strong></p>
-        <form class="offer-summary gdf-checkout" data-product="consultoria" action="/pagamento/" method="get">
- <p class="offer-total"><span>Valor do serviço</span> <span class="gdf-money" data-gdf-no-translate><span>US$ 53,94</span><span>R$ 299,00</span></span></p>
- <label class="region"><span>País da sua conta PayPal</span><select name="region" required><option value="" selected disabled>—</option><option value="international">Outro país</option><option value="br">Brasil</option></select></label>
- <p class="due" aria-live="polite" hidden><span>Moeda de cobrança</span> <strong data-total></strong></p>
- <label><input type="checkbox" name="consent" required> <span>Aceito o preço e as condições deste serviço.</span></label>
- <input type="hidden" name="produto" value="consultoria"><button class="btn dark" type="submit" disabled>Continuar no PayPal</button>
- <p class="note" role="status" data-status></p><noscript><a href="https://wa.me/5545999896000">Falar com a GDF</a></noscript></form>
+        <div class="offer-summary" data-product="consultoria"><p class="offer-total"><span>Valor do serviço</span> <span class="gdf-money" data-gdf-no-translate><span>US$ 53,94</span><span>R$ 299,00</span></span></p>
+<p class="note">O pagamento online está em configuração. Fale com a GDF antes de pagar.</p>
+<a href="https://wa.me/5545999896000">Falar com a GDF</a></div>
         <a id="consultation-receipt" download>Baixar comprovante do aceite</a>
       </div>
     </section>

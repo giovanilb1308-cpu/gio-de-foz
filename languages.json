@@ -1942,5 +1942,13 @@
  "Consultar o livro pelo WhatsApp": {
   "en": "Ask about the book on WhatsApp",
   "es": "Consultar por el libro en WhatsApp"
+ },
+ "Continuar na Stripe": {
+  "en": "Continue to Stripe",
+  "es": "Continuar a Stripe"
+ },
+ "Pagamento online disponível apenas para compras fora do Brasil.": {
+  "en": "Online payment is available only for purchases outside Brazil.",
+  "es": "El pago en línea está disponible solo para compras fuera de Brasil."
  }
 }

@@ -154,3 +154,54 @@ test('responde perguntas abertas com modelo e conserva links fora do texto',asyn
   const result=await (await worker.fetch(visitor('Como funciona a geração em Itaipu?'),env)).json();
   assert.equal(result.mode,'workers-ai');assert.ok(messages.at(-1).content.includes('Itaipu'));assert.equal(result.needsHuman,false);
 });
+
+test("a vitrine encaminha apenas as ofertas internacionais configuradas", async t => {
+  t.mock.method(globalThis, "fetch", async target => Response.json({ ready:String(target).endsWith("/api/stripe/app-config") }));
+  const origin = 'https://giodefoz.com.br';
+  const hosted = 'https://buy.stripe.com/ExampleFixture1234';
+  const env = { STRIPE_APP_PUBLIC_PAYMENT_LINK: hosted };
+  function edgeRequest(path, country, options) {
+    const request = new Request(origin + path, options);
+    Object.defineProperty(request, 'cf', { value: { country } });
+    return request;
+  }
+  async function submit(country, sku = 'app', consent = 'yes', from = origin) {
+    return worker.fetch(edgeRequest('/api/stripe/checkout/' + sku, country, {
+      method: 'POST', headers: { Origin: from }, body: new URLSearchParams({ consent })
+    }), env);
+  }
+  const offers = await worker.fetch(edgeRequest('/api/stripe/ofertas', 'AR'), env);
+  assert.deepEqual(await offers.json(), { international: true, available: { app: true, livro: false } });
+  const us = await submit('US');
+  assert.equal(us.status, 303);
+  assert.equal(us.headers.get('Location'), hosted);
+  for (const country of ['BR', 'XX', 'T1', undefined]) {
+    const response = await submit(country);
+    assert.equal(new URL(response.headers.get('Location')).origin, origin);
+  }
+  assert.equal((await submit('AR', 'livro')).status, 404);
+  assert.equal((await submit('US', 'app', 'no')).status, 400);
+  assert.equal((await submit('US', 'app', 'yes', 'https://other.example')).status, 403);
+  assert.equal((await submit('US', 'appgdf')).status, 404);
+  env.STRIPE_APP_PUBLIC_PAYMENT_LINK = 'https://buy.stripe.com.other.example/ExampleFixture1234';
+  assert.equal(new URL((await submit('AR')).headers.get('Location')).origin, origin);
+});
+
+test("o retorno consulta a entrega pelo identificador da sessão e mantém o acesso privado", async t => {
+  const paths=[];
+  t.mock.method(globalThis, 'fetch', async (input,options) => {
+    const target=new URL(input);
+    paths.push(target);
+    assert.equal(options.redirect,'error');
+    return Response.json({state:'pending'},{status:202});
+  });
+  const base='https://giodefoz.com.br';
+  const good=await worker.fetch(new Request(base+'/api/stripe/instalar?session_id=cs_live_ExampleFixture123'),{});
+  assert.equal(good.status,202);
+  assert.equal(good.headers.get('Cache-Control'),'private, no-store');
+  assert.equal(paths[0].pathname,'/api/stripe/instalar');
+  assert.equal((await worker.fetch(new Request(base+'/api/stripe/instalar?session_id=no'),{})).status,400);
+  assert.equal((await worker.fetch(new Request(base+'/api/stripe/app-webhook',{method:'POST',body:'{}'}),{})).status,400);
+  const personal=await worker.fetch(new Request(base+'/invite/p'+'e'.repeat(32)+'/'+'a'.repeat(64)+'/'),{});
+  assert.equal(personal.status,302);
+});

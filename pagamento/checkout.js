@@ -1,7 +1,6 @@
 (() => {
  'use strict';
  const checkout='https://gdf-guia-de-bolso-aeb.giovanilb1308.chatgpt.site/api/paypal/',wa='https://wa.me/5545999896000';
- const products={app:[99,548.76],roteiro:[9.02,50],assessoria:[35.90,199],consultoria:[53.94,299],grupos:[9.02,50],momentos:[9.02,50],documentos:[9.02,50]};
  const tr=s=>window.GDFLocale?.tr(s)||s;
  function safeStorage(op,k,v){try{return op==='set'?sessionStorage.setItem(k,v):sessionStorage.getItem(k)}catch{return null}}
  async function api(op,body){
@@ -9,34 +8,6 @@
    if(body)Object.assign(opts,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
    const r=await fetch(checkout+op,opts);const data=await r.json();
    if(!r.ok)throw Error(data.error||'unavailable');return data;
- }
- const blocked='O pagamento online está em configuração. Fale com a GDF antes de pagar.';
- for(const f of document.querySelectorAll('.gdf-checkout')){
-   const p=f.dataset.product,select=f.elements.region,btn=f.querySelector('button'),status=f.querySelector('[data-status]'),amount=f.querySelector('[data-total]');
-   let ready=false,sending=false;
-   function redraw(){
-     const region=select.value,br=region==='br';
-     amount.parentNode.hidden=!region;
-     if(region)amount.textContent=new Intl.NumberFormat(document.documentElement.lang,{style:'currency',currency:br?'BRL':'USD',currencyDisplay:'code'}).format(products[p][br?1:0]);
-     btn.disabled=sending||!ready;
-   }
-   function unavailable(){status.replaceChildren(document.createTextNode(tr(blocked)+' '));const a=document.createElement('a');a.href=wa;a.textContent=tr('Falar com a GDF');status.append(a)}
-   api('config').then(d=>{ready=d.ready===true;if(!ready)unavailable();redraw()}).catch(()=>{unavailable();redraw()});
-   select.onchange=redraw;document.addEventListener('gdf-language',()=>{redraw();if(!ready&&status.textContent)unavailable()});
-   let last;
-   f.onsubmit=async e=>{
-     e.preventDefault();if(!ready||sending||!f.reportValidity())return;
-     const tag='gdf:paypal:'+p+':'+select.value;
-     let attempt=safeStorage('get',tag)||last;
-     if(!attempt||!/^[a-f0-9]{32}$/.test(attempt))attempt=crypto.randomUUID().replaceAll('-','');
-     safeStorage('set',tag,attempt);last=attempt;sending=true;redraw();status.textContent=tr('Aguardando o PayPal');
-     try{
-       const result=await api('create',{product:p,region:select.value,lang:document.documentElement.lang.split('-')[0],consent:f.elements.consent.checked,attempt,acceptance:f.dataset.acceptance});
-       const target=new URL(result.approval);
-       if(target.origin!=='https://www.paypal.com'||target.pathname!=='/checkoutnow')throw Error('invalid');
-       location.assign(target.href);
-     }catch(err){if(['closed','different_order'].includes(err.message)){last=null;safeStorage('set',tag,'')}status.textContent=tr(err.message==='merchant_unconnected'?blocked:'Não foi possível confirmar o pagamento. Fale com a GDF com a referência do pedido.');sending=false;redraw()}
-   };
  }
  const result=document.querySelector('#payment-result');if(!result)return;
  const query=new URLSearchParams(location.search),id=query.get('r'),token=query.get('token');

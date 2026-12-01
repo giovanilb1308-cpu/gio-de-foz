@@ -35,7 +35,7 @@ def check():
     for path, page in pages.items():
         for ref in page.refs:
             url = urlsplit(ref)
-            if url.netloc or url.scheme or url.path in {"/invite/", "/gestao/paypal"}:
+            if url.netloc or url.scheme or url.path in {"/invite/", "/gestao/paypal", "/api/stripe/checkout/app", "/api/stripe/checkout/livro"}:
                 continue
             base = SITE if url.path.startswith("/") else path.parent
             dest = (base / unquote(url.path).lstrip("/")).resolve() if url.path else path
@@ -56,9 +56,15 @@ def check():
         assert link in home.refs, link
         page = pages[SITE / link.lstrip("/")]
         forms = [attrs for tag, attrs in page.tags if tag == "form"]
-        assert any(f.get("data-product")==slug and f.get("action")=="/pagamento/" for f in forms), slug
+        if slug == "app":
+            assert any(f.get("action") == "/api/stripe/checkout/app" and f.get("method") == "post" for f in forms)
+            assert "Continuar na Stripe" in page.text
+            assert any(tag == "input" and attrs.get("name") == "consent" and "required" in attrs for tag, attrs in page.tags)
+        else:
+            assert any(ref.startswith("https://wa.me/") for ref in page.refs)
+        assert "Continuar no PayPal" not in page.text
         assert "US$ " + price in page.text and any(part.startswith("R$ ") for part in page.text), slug
-        assert "Continuar no PayPal" in page.text and any(tag=="input" and attrs.get("type")=="checkbox" and "required" in attrs for tag, attrs in page.tags)
+    assert "https://painel.giodefoz.com.br/api/stripe/livraria" in home.refs
     for path,page in pages.items():
         assert not any("pay.kiwify" in ref.lower() for ref in page.refs), path
         assert any(ref.endswith("languages.js") for ref in page.refs), path
@@ -91,7 +97,7 @@ def check():
     assert len(translations)>340 and all(set(pack)==set(translations) and all(isinstance(v,str) and v.strip() for v in pack.values()) for pack in packs.values())
     routes = json.loads((SITE / "_routes.json").read_text())
     assert "/api/*" in routes["include"]
-    print(f"{len(pages)} páginas, {len(trips)} passeios, checkout PayPal, preços em USD/BRL, dez idiomas e consultoria por contrato validados.")
+    print(f"{len(pages)} páginas, {len(trips)} passeios, ofertas digitais Stripe e pedidos anteriores, preços em USD/BRL, dez idiomas e consultoria por contrato validados.")
 
 
 if __name__ == "__main__":
