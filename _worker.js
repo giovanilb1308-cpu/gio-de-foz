@@ -580,6 +580,7 @@ async function stripeStorefront(request, env, url) {
 
 export default {async fetch(req,env){const url=new URL(req.url);try{
  if(url.pathname==='/pagar/app' || url.pathname==='/api/guia/instalar')return await guidePayment(req,url);
+ if(url.hostname.endsWith('.gio-de-foz.pages.dev') && url.pathname==='/api/guia/diagnostico'){let out=[];for(const path of ['/api/kiwify/config','/health']){try{let v=await fetch(paypalOrigin+path,{headers:{Accept:'application/json'},redirect:'manual'});out.push({path,status:v.status,type:v.headers.get('content-type'),location:v.headers.get('Location')?.split('?')[0],server:v.headers.get('server'),json:v.headers.get('content-type')?.includes('application/json')?Object.keys(await v.json()):null});}catch(e){out.push({path,error:String(e).slice(0,150)})}}return json(out);}
  if(url.pathname==='/api/guia/disponibilidade' && req.method==='GET')return json({ready:await guideDeliveryReady()});
  if (url.pathname.startsWith('/pagar/')) return servicePayment(req, env, url);
  const servicePath = url.pathname.match(/^\/contratar\/(?:([a-z]+?)(?:\.html)?)?\/?$/);
