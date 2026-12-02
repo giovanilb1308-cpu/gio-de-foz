@@ -497,7 +497,7 @@ async function servicePage(request, env) {
   const headers = new Headers(response.headers);
   for (const name of ['ETag','Last-Modified','Content-Length','Content-Encoding']) headers.delete(name);
   headers.set('Cache-Control', 'private, no-store');
-  headers.set('Referrer-Policy', 'no-referrer');
+  headers.set('Referrer-Policy', 'same-origin');
   headers.set('X-Content-Type-Options','nosniff');
   let html = await response.text();
   if (outsideBrazil(request)) {
