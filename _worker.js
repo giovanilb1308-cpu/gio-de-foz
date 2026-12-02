@@ -478,7 +478,6 @@ async function servicePayment(request, env, url) {
   const go = location => new Response(null, { status: 303, headers: { ...headers, Location: location } });
   if (request.method === 'GET' || request.method === 'HEAD') return go(offer.href);
   if (request.method !== 'POST') return new Response(null, { status: 405, headers: { ...headers, Allow: 'GET, HEAD, POST' } });
-  if (!outsideBrazil(request)) return go(offer.href);
   if (request.headers.get('Origin') !== url.origin) return new Response(null, { status: 403, headers });
   if (request.headers.get('Content-Type')?.split(';')[0] !== 'application/x-www-form-urlencoded') {
     return new Response(null, { status: 415, headers });
@@ -499,12 +498,7 @@ async function servicePage(request, env) {
   headers.set('Cache-Control', 'private, no-store');
   headers.set('Referrer-Policy', 'same-origin');
   headers.set('X-Content-Type-Options','nosniff');
-  let html = await response.text();
-  if (outsideBrazil(request)) {
-    html = html.replace('data-service-checkout hidden', 'data-service-checkout')
-      .replace('data-local-payment>', 'data-local-payment hidden>');
-  }
-  return new Response(request.method === 'HEAD' ? null : html, { headers });
+  return new Response(request.method === 'HEAD' ? null : response.body, { headers });
 }
 
 async function stripeStorefront(request, env, url) {
