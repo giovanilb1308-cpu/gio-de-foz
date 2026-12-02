@@ -458,7 +458,7 @@ function guideTicket(request) {
 }
 async function guideDeliveryReady() {
   try {
-    const res=await fetch(new URL('/api/kiwify/config',paypalOrigin),{cache:'no-store',redirect:'error',signal:AbortSignal.timeout(4000)});
+    const res=await fetch(paypalOrigin+'/api/kiwify/config',{headers:{Accept:'application/json'},redirect:'manual'});
     return res.ok && (await res.json()).ready===true;
   } catch { return false; }
 }
@@ -488,7 +488,7 @@ async function guidePayment(request,url) {
   if(!order && !email && !/^[a-f0-9]{64}$/.test(ticket))return json({state:'no_ticket'},400);
   try {
     const data=order||email?{order,email}:{ticket};
-    const res=await fetch(new URL('/api/kiwify/instalar',paypalOrigin),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),cache:'no-store',redirect:'error',signal:AbortSignal.timeout(6000)});
+    const res=await fetch(paypalOrigin+'/api/kiwify/instalar',{method:'POST',headers:{Accept:'application/json','Content-Type':'application/json'},body:JSON.stringify(data),redirect:'manual'});
     return json(await res.json(),res.status,headers);
   } catch {return json({error:'unavailable'},503);}
 }
@@ -580,7 +580,6 @@ async function stripeStorefront(request, env, url) {
 
 export default {async fetch(req,env){const url=new URL(req.url);try{
  if(url.pathname==='/pagar/app' || url.pathname==='/api/guia/instalar')return await guidePayment(req,url);
- if(url.hostname.endsWith('.gio-de-foz.pages.dev') && url.pathname==='/api/guia/diagnostico'){let out=[];for(const path of ['/api/kiwify/config','/health']){try{let v=await fetch(paypalOrigin+path,{headers:{Accept:'application/json'},redirect:'manual'});out.push({path,status:v.status,type:v.headers.get('content-type'),location:v.headers.get('Location')?.split('?')[0],server:v.headers.get('server'),json:v.headers.get('content-type')?.includes('application/json')?Object.keys(await v.json()):null});}catch(e){out.push({path,error:String(e).slice(0,150)})}}return json(out);}
  if(url.pathname==='/api/guia/disponibilidade' && req.method==='GET')return json({ready:await guideDeliveryReady()});
  if (url.pathname.startsWith('/pagar/')) return servicePayment(req, env, url);
  const servicePath = url.pathname.match(/^\/contratar\/(?:([a-z]+?)(?:\.html)?)?\/?$/);
