@@ -38,7 +38,7 @@ def check():
             if url.netloc or url.scheme or url.path in {"/invite/", "/gestao/paypal", "/api/stripe/checkout/app", "/api/stripe/checkout/livro"}:
                 continue
             if url.path.startswith("/pagar/"):
-                assert url.path.split("/")[-1] in (set(OFFERS) - {"app"}) | {"consultoria"}, ref
+                assert url.path.split("/")[-1] in set(OFFERS) | {"consultoria"}, ref
                 continue
             base = SITE if url.path.startswith("/") else path.parent
             dest = (base / unquote(url.path).lstrip("/")).resolve() if url.path else path
@@ -60,14 +60,16 @@ def check():
         page = pages[SITE / link.lstrip("/")]
         forms = [attrs for tag, attrs in page.tags if tag == "form"]
         if slug == "app":
-            assert any(f.get("action") == "/api/stripe/checkout/app" and f.get("method") == "post" for f in forms)
-            assert "Continuar na Stripe" in page.text
+            assert any(f.get("action") == "/pagar/app" and f.get("method") == "post" for f in forms)
+            assert "Ir para o pagamento" in page.text
             assert any(tag == "input" and attrs.get("name") == "consent" and "required" in attrs for tag, attrs in page.tags)
         else:
             assert any(f.get("action") == f"/pagar/{slug}" and f.get("method") == "post" and "hidden" not in f for f in forms)
             assert any(ref.startswith("https://wa.me/") for ref in page.refs)
         assert "Continuar no PayPal" not in page.text
-        assert "US$ " + price in page.text and any(part.startswith("R$ ") for part in page.text), slug
+        assert "US$ " + price in page.text, slug
+        if slug != "app":
+            assert any(part.startswith("R$ ") for part in page.text), slug
     assert "https://painel.giodefoz.com.br/api/stripe/livraria" in home.refs
     for path,page in pages.items():
         assert not any("pay.kiwify" in ref.lower() for ref in page.refs), path

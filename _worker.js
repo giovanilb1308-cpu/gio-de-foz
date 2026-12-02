@@ -452,6 +452,47 @@ const serviceOffers = new Map([
   ['consultoria', 'JLvxrCd'],
 ]);
 
+const guideCookie='__Host-gdf-guia';
+function guideTicket(request) {
+  return (request.headers.get('Cookie')||'').split(';').map(v=>v.trim()).find(v=>v.startsWith(guideCookie+'='))?.slice(guideCookie.length+1)||'';
+}
+async function guideDeliveryReady() {
+  try {
+    const res=await fetch(new URL('/api/kiwify/config',paypalOrigin),{cache:'no-store',redirect:'error',signal:AbortSignal.timeout(4000)});
+    return res.ok && (await res.json()).ready===true;
+  } catch { return false; }
+}
+async function guidePayment(request,url) {
+  const headers={'Cache-Control':'private, no-store','Referrer-Policy':'no-referrer'};
+  const offer=new URL('/contratar/app',url.origin);
+  const language=url.searchParams.get('lang');
+  if(['pt','en','es','de','fr','gn','it','ja','ko','zh'].includes(language))offer.searchParams.set('lang',language);
+  const go=(destination,extra={})=>new Response(null,{status:303,headers:{...headers,...extra,Location:destination}});
+  const checkout=url.pathname==='/pagar/app';
+  if(checkout && ['GET','HEAD'].includes(request.method))return go(offer.href);
+  if(request.method!=='POST')return new Response(null,{status:405,headers:{...headers,Allow:checkout?'GET, HEAD, POST':'POST'}});
+  if(request.headers.get('Origin')!==url.origin)return json({error:'origin'},403);
+  if(request.headers.get('Content-Type')?.split(';')[0]!=='application/x-www-form-urlencoded')return json({error:'type'},415);
+  const raw=await readBookPayload(request);
+  if(!raw)return json({error:'size'},413);
+  const form=new URLSearchParams(new TextDecoder().decode(raw));
+  let ticket=guideTicket(request);
+  if(checkout){
+    if(form.get('consent')!=='yes' || !await guideDeliveryReady())return go(offer.href);
+    if(!/^[a-f0-9]{64}$/.test(ticket))ticket=hex(crypto.getRandomValues(new Uint8Array(32)));
+    const target=new URL('https://pay.kiwify.com/yfpNneu');
+    target.searchParams.set('sck',await digest(ticket));
+    return go(target.href,{'Set-Cookie':guideCookie+'='+ticket+'; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=2592000'});
+  }
+  const order=form.get('order'),email=form.get('email');
+  if(!order && !email && !/^[a-f0-9]{64}$/.test(ticket))return json({state:'no_ticket'},400);
+  try {
+    const data=order||email?{order,email}:{ticket};
+    const res=await fetch(new URL('/api/kiwify/instalar',paypalOrigin),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),cache:'no-store',redirect:'error',signal:AbortSignal.timeout(6000)});
+    return json(await res.json(),res.status,headers);
+  } catch {return json({error:'unavailable'},503);}
+}
+
 function outsideBrazil(request) {
   const country = request.cf?.country;
   return typeof country === 'string' && /^[A-Z]{2}$/.test(country) && !['BR', 'XX', 'T1'].includes(country);
@@ -538,10 +579,12 @@ async function stripeStorefront(request, env, url) {
 }
 
 export default {async fetch(req,env){const url=new URL(req.url);try{
+ if(url.pathname==='/pagar/app' || url.pathname==='/api/guia/instalar')return await guidePayment(req,url);
+ if(url.pathname==='/api/guia/disponibilidade' && req.method==='GET')return json({ready:await guideDeliveryReady()});
  if (url.pathname.startsWith('/pagar/')) return servicePayment(req, env, url);
  const servicePath = url.pathname.match(/^\/contratar\/(?:([a-z]+?)(?:\.html)?)?\/?$/);
  if (servicePath && ['GET', 'HEAD'].includes(req.method) &&
-     (!servicePath[1] || servicePath[1] === 'index' || serviceOffers.has(servicePath[1]))) {
+     (!servicePath[1] || servicePath[1] === 'index' || servicePath[1] === 'app' || serviceOffers.has(servicePath[1]))) {
    return servicePage(req, env);
  }
  if(url.pathname.startsWith('/api/stripe/'))return await stripeStorefront(req,env,url);

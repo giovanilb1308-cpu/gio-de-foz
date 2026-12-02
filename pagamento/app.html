@@ -10,5 +10,9 @@
 <p id="state" role="status">Verificar pagamento</p>
 <button class="btn dark" id="retry" type="button">Verificar pagamento</button>
 <a class="btn dark" hidden id="install">Abrir o aplicativo</a>
+<details id="recover" hidden><summary>Consultar pedido</summary>
+<form id="recover-form"><p><label>E-mail utilizado na compra <input name="email" type="email" required maxlength="254" autocomplete="email"></label></p>
+<p><label>Referência do pedido <input name="order" required minlength="6" maxlength="100"></label></p>
+<button class="btn dark" type="submit">Verificar pagamento</button></form></details>
 <p><a href="https://wa.me/5545999896000">Falar com a GDF</a></p>
 </div></main></body></html>

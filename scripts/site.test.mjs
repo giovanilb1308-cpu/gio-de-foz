@@ -251,3 +251,34 @@ test('as cinco ofertas mostram o formulário no Brasil e no exterior', async () 
     }
   }
 });
+
+test('o Guia liga o pagamento à instalação no mesmo navegador, no Brasil e no exterior',async t=>{
+  const origin='https://giodefoz.com.br';
+  let ready=false,received;
+  t.mock.method(globalThis,'fetch',async(url,options)=>{
+    if(new URL(url).pathname==='/api/kiwify/config')return Response.json({ready});
+    assert.equal(new URL(url).pathname,'/api/kiwify/instalar');
+    received=JSON.parse(options.body);
+    return Response.json({state:'pending'},{status:202});
+  });
+  function submit(path,fields={},cookie='',country='BR'){
+    const r=new Request(origin+path,{method:'POST',headers:{Origin:origin,Cookie:cookie},body:new URLSearchParams(fields)});
+    Object.defineProperty(r,'cf',{value:{country}});return worker.fetch(r,{});
+  }
+  assert.equal((await worker.fetch(new Request(origin+'/pagar/app?lang=es'),{})).headers.get('Location'),origin+'/contratar/app?lang=es');
+  assert.equal(new URL((await submit('/pagar/app',{consent:'yes'})).headers.get('Location')).origin,origin);
+  ready=true;
+  assert.equal(new URL((await submit('/pagar/app')).headers.get('Location')).origin,origin);
+  for(const country of ['BR','US']){
+    const rsp=await submit('/pagar/app',{consent:'yes'},'',country);
+    const cookie=rsp.headers.get('Set-Cookie');
+    const ticket=cookie.match(/__Host-gdf-guia=([a-f0-9]{64});/)[1];
+    const target=new URL(rsp.headers.get('Location'));
+    assert.equal(target.origin+target.pathname,'https://pay.kiwify.com/yfpNneu');
+    assert.equal(target.searchParams.get('sck'),createHash('sha256').update(ticket).digest('hex'));
+    assert.match(cookie,/HttpOnly; Secure; SameSite=Lax/);
+    assert.equal((await submit('/api/guia/instalar',{},cookie.split(';')[0])).status,202);
+    assert.deepEqual(received,{ticket});
+  }
+  assert.equal((await submit('/api/guia/instalar')).status,400);
+});

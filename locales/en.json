@@ -489,5 +489,8 @@
  "Pagamento online disponível apenas para compras fora do Brasil.": "Online payment is available only for purchases outside Brazil.",
  "Ir para o pagamento": "Continue to payment",
  "O preço é definido em reais. O valor em dólares é aproximado. Confira a moeda e o total na Kiwify antes de pagar.": "The price is set in Brazilian reais. The US dollar amount is an estimate. Check the currency and total on Kiwify before paying.",
- "Após pagar, envie o número do pedido pelo WhatsApp da GDF para combinar o atendimento.": "After paying, send your order number to GDF on WhatsApp to arrange your service."
+ "Após pagar, envie o número do pedido pelo WhatsApp da GDF para combinar o atendimento.": "After paying, send your order number to GDF on WhatsApp to arrange your service.",
+ "O preço é US$ 99. Confira o total na sua moeda antes de pagar.": "The price is US$99. Check the total in your currency before paying.",
+ "Já comprei o guia": "I already bought the guide",
+ "Aguardando a confirmação do pagamento.": "Waiting for payment confirmation."
 }
