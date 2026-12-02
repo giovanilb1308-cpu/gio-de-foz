@@ -64,6 +64,11 @@
       span.textContent=new Intl.NumberFormat(document.documentElement.lang,{style:'currency',currency:span.dataset.currency,currencyDisplay:'code'}).format(Number(span.dataset.amount));
     }
     for(const a of document.querySelectorAll('a[href^="/invite/"]')){const dst=new URL(a.href);dst.searchParams.set('lang',language);a.href=dst.pathname+dst.search}
+    for (const link of document.querySelectorAll('a[data-community-link]')) {
+      const destination = new URL(link.href);
+      destination.searchParams.set('lang', language);
+      link.href = destination.href;
+    }
     document.dispatchEvent(new CustomEvent('gdf-language',{detail:language}));
   }
   window.GDFLocale={tr,get language(){return language}};
