@@ -45,7 +45,7 @@
       receiptUrl = URL.createObjectURL(new Blob([JSON.stringify(result.recibo,null,2)],{type:'application/json'}));
       link.href = receiptUrl;
       link.download = reference + '.json';
-      document.querySelector('[data-product="consultoria"]').dataset.acceptance = reference;
+      document.querySelector('#contract-next input[name="reference"]').value = reference;
       document.querySelector('#contract-next').hidden = false;
       form.hidden = true;
       status.textContent = message('Aceite registrado.','Acceptance recorded.','Aceptación registrada.');

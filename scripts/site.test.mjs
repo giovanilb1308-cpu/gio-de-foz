@@ -205,3 +205,45 @@ test("o retorno consulta a entrega pelo identificador da sessão e mantém o ace
   const personal=await worker.fetch(new Request(base+'/invite/p'+'e'.repeat(32)+'/'+'a'.repeat(64)+'/'),{});
   assert.equal(personal.status,302);
 });
+
+test('checkout de cada serviço usa o preço do produto existente e o país da borda', async () => {
+  const origin = 'https://giodefoz.com.br';
+  const destinations = { roteiro:'tIoMAyL', assessoria:'mr2Gpe2', grupos:'yaxyUAz', momentos:'Nf7KzqU', documentos:'K4fYH3z' };
+  function pay(slug, country, fields = { consent:'yes' }, sender = origin) {
+    const req = new Request(origin + '/pagar/' + slug, {
+      method:'POST', headers:{ Origin:sender }, body:new URLSearchParams(fields)
+    });
+    Object.defineProperty(req, 'cf', { value:{ country } });
+    return worker.fetch(req, {});
+  }
+  for (const [slug, code] of Object.entries(destinations)) {
+    const shared = await worker.fetch(new Request(origin + '/pagar/' + slug + '?lang=es'), {});
+    assert.equal(shared.headers.get('Location'), origin + '/contratar/' + slug + '?lang=es');
+    const result = await pay(slug, 'AR');
+    assert.equal(result.status, 303);
+    assert.equal(result.headers.get('Location'), 'https://pay.kiwify.com.br/' + code);
+  }
+  for (const country of ['BR','XX','T1',undefined]) {
+    assert.equal((await pay('roteiro',country)).headers.get('Location'), origin+'/contratar/roteiro');
+  }
+  assert.equal((await pay('roteiro','US',{})).headers.get('Location'), origin+'/contratar/roteiro');
+  assert.equal((await pay('consultoria','UY')).headers.get('Location'), origin+'/contratar/');
+  assert.equal((await pay('outro','US')).status,404);
+  assert.equal((await pay('roteiro','US',{consent:'yes'},'https://outro.example')).status,403);
+});
+
+test('a oferta internacional mostra o botão e o acesso doméstico mostra o contato', async () => {
+  const html=await readFile(new URL('../contratar/roteiro.html', import.meta.url), 'utf8');
+  const env={ASSETS:{fetch:async()=>new Response(html,{headers:{'Content-Type':'text/html',ETag:'old'}})}};
+  for (const country of ['US','BR',undefined]) {
+    const req=new Request('https://giodefoz.com.br/contratar/roteiro');
+    Object.defineProperty(req,'cf',{value:{country}});
+    const response=await worker.fetch(req,env);
+    assert.equal(response.status,200);
+    assert.match(response.headers.get('Cache-Control'),/no-store/);
+    assert.equal(response.headers.has('ETag'),false);
+    const body=await response.text();
+    assert.equal(body.includes('data-service-checkout hidden'),country!=='US');
+    assert.equal(body.includes('data-local-payment hidden'),country==='US');
+  }
+});

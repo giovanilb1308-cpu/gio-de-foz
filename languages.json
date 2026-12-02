@@ -1950,5 +1950,17 @@
  "Pagamento online disponível apenas para compras fora do Brasil.": {
   "en": "Online payment is available only for purchases outside Brazil.",
   "es": "El pago en línea está disponible solo para compras fuera de Brasil."
+ },
+ "Ir para o pagamento": {
+  "en": "Continue to payment",
+  "es": "Ir al pago"
+ },
+ "O preço é definido em reais. O valor em dólares é aproximado. Confira a moeda e o total na Kiwify antes de pagar.": {
+  "en": "The price is set in Brazilian reais. The US dollar amount is an estimate. Check the currency and total on Kiwify before paying.",
+  "es": "El precio se fija en reales brasileños. El importe en dólares es aproximado. Revisa la moneda y el total en Kiwify antes de pagar."
+ },
+ "Após pagar, envie o número do pedido pelo WhatsApp da GDF para combinar o atendimento.": {
+  "en": "After paying, send your order number to GDF on WhatsApp to arrange your service.",
+  "es": "Después de pagar, envía tu número de pedido a GDF por WhatsApp para coordinar el servicio."
  }
 }

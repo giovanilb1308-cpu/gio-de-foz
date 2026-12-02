@@ -486,5 +486,8 @@
  "Um olhar sobre a pedra, a mata e a água do Iguaçu.": "イグアスの岩と森、水を見つめる一冊。",
  "Consultar o livro pelo WhatsApp": "WhatsAppで本について問い合わせる",
  "Continuar na Stripe": "Stripeで支払いに進む",
- "Pagamento online disponível apenas para compras fora do Brasil.": "オンライン決済はブラジル国外からのご購入にのみご利用いただけます。"
+ "Pagamento online disponível apenas para compras fora do Brasil.": "オンライン決済はブラジル国外からのご購入にのみご利用いただけます。",
+ "Ir para o pagamento": "支払いに進む",
+ "O preço é definido em reais. O valor em dólares é aproximado. Confira a moeda e o total na Kiwify antes de pagar.": "料金はブラジルレアル建てです。米ドル表示は目安です。お支払い前に Kiwify で通貨と合計金額をご確認ください。",
+ "Após pagar, envie o número do pedido pelo WhatsApp da GDF para combinar o atendimento.": "お支払い後、WhatsApp で GDF に注文番号をお送りください。サービスの手配をいたします。"
 }

@@ -443,12 +443,73 @@ async function appDeliveryReady() {
   } catch { return false; }
 }
 
+const serviceOffers = new Map([
+  ['roteiro', 'tIoMAyL'],
+  ['assessoria', 'mr2Gpe2'],
+  ['grupos', 'yaxyUAz'],
+  ['momentos', 'Nf7KzqU'],
+  ['documentos', 'K4fYH3z'],
+  ['consultoria', 'JLvxrCd'],
+]);
+
+function outsideBrazil(request) {
+  const country = request.cf?.country;
+  return typeof country === 'string' && /^[A-Z]{2}$/.test(country) && !['BR', 'XX', 'T1'].includes(country);
+}
+
+async function acceptedConsultation(request, env, reference) {
+  if (!/^GDF-[a-f0-9-]{36}$/.test(reference || '') || !env.DB) return false;
+  const contract = await currentContract(request, env);
+  if (!contract) return false;
+  const row = await env.DB.prepare('SELECT data FROM acceptances WHERE reference=?').bind(reference).first();
+  const receipt = row && JSON.parse(row.data);
+  return receipt?.aceite === true && receipt.sha256 === contract.sha256 &&
+    receipt.versao === contract.versao && receipt.valor_usd === 53.94 && receipt.valor_brl === 299;
+}
+
+async function servicePayment(request, env, url) {
+  const slug = url.pathname.match(/^\/pagar\/([a-z]+)\/?$/)?.[1];
+  const code = serviceOffers.get(slug);
+  const headers = { 'Cache-Control': 'private, no-store', 'Referrer-Policy': 'no-referrer' };
+  if (!code) return new Response(null, { status: 404, headers });
+  const offer = new URL(slug === 'consultoria' ? '/contratar/' : '/contratar/' + slug, url.origin);
+  const language = url.searchParams.get('lang');
+  if (language && ['pt','en','es','gn','de','fr','it','zh','ja','ko'].includes(language)) offer.searchParams.set('lang', language);
+  const go = location => new Response(null, { status: 303, headers: { ...headers, Location: location } });
+  if (request.method === 'GET' || request.method === 'HEAD') return go(offer.href);
+  if (request.method !== 'POST') return new Response(null, { status: 405, headers: { ...headers, Allow: 'GET, HEAD, POST' } });
+  if (!outsideBrazil(request)) return go(offer.href);
+  if (request.headers.get('Origin') !== url.origin) return new Response(null, { status: 403, headers });
+  if (request.headers.get('Content-Type')?.split(';')[0] !== 'application/x-www-form-urlencoded') {
+    return new Response(null, { status: 415, headers });
+  }
+  const bytes = await readBookPayload(request);
+  if (!bytes) return new Response(null, { status: 413, headers });
+  const form = new URLSearchParams(new TextDecoder().decode(bytes));
+  if (form.get('consent') !== 'yes') return go(offer.href);
+  if (slug === 'consultoria' && !await acceptedConsultation(request, env, form.get('reference'))) return go(offer.href);
+  return go('https://pay.kiwify.com.br/' + code);
+}
+
+async function servicePage(request, env) {
+  const response = await env.ASSETS.fetch(request);
+  if (response.status !== 200 || !response.headers.get('Content-Type')?.includes('text/html')) return response;
+  const headers = new Headers(response.headers);
+  for (const name of ['ETag','Last-Modified','Content-Length','Content-Encoding']) headers.delete(name);
+  headers.set('Cache-Control', 'private, no-store');
+  headers.set('Referrer-Policy', 'no-referrer');
+  headers.set('X-Content-Type-Options','nosniff');
+  let html = await response.text();
+  if (outsideBrazil(request)) {
+    html = html.replace('data-service-checkout hidden', 'data-service-checkout')
+      .replace('data-local-payment>', 'data-local-payment hidden>');
+  }
+  return new Response(request.method === 'HEAD' ? null : html, { headers });
+}
+
 async function stripeStorefront(request, env, url) {
   if (['/api/stripe/app-webhook','/api/stripe/instalar'].includes(url.pathname)) return appDelivery(request,url);
-  // Location is edge-provided. A missing country must never open sales in Brazil.
-  const country = request.cf?.country;
-  const international = typeof country === 'string' && /^[A-Z]{2}$/.test(country)
-    && !['BR', 'XX', 'T1'].includes(country);
+  const international = outsideBrazil(request);
   const headers = { 'Cache-Control': 'private, no-store', 'Referrer-Policy': 'no-referrer' };
   if (url.pathname === '/api/stripe/ofertas' && request.method === 'GET') {
     const available = Object.fromEntries([...stripeOffers].map(([name, offer]) =>
@@ -483,6 +544,12 @@ async function stripeStorefront(request, env, url) {
 }
 
 export default {async fetch(req,env){const url=new URL(req.url);try{
+ if (url.pathname.startsWith('/pagar/')) return servicePayment(req, env, url);
+ const servicePath = url.pathname.match(/^\/contratar\/(?:([a-z]+?)(?:\.html)?)?\/?$/);
+ if (servicePath && ['GET', 'HEAD'].includes(req.method) &&
+     (!servicePath[1] || servicePath[1] === 'index' || serviceOffers.has(servicePath[1]))) {
+   return servicePage(req, env);
+ }
  if(url.pathname.startsWith('/api/stripe/'))return await stripeStorefront(req,env,url);
  if(url.pathname==='/livro'||url.pathname.startsWith('/livro/'))return serveBook(req,url);
 
@@ -495,10 +562,8 @@ export default {async fetch(req,env){const url=new URL(req.url);try{
    return new Response(null,{status:307,headers:{Location:paypalOrigin+'/api/paypal/'+op,'Cache-Control':'private, no-store','Referrer-Policy':'no-referrer'}});
  }
  if(url.pathname==='/api/consultoria/conferir'&&req.method==='POST'){
-   const b=await body(req);if(!/^GDF-[a-f0-9-]{36}$/.test(b.reference||'')||!env.DB)return json({valid:false});
-   const c=await currentContract(req,env);if(!c)return json({valid:false});
-   const row=await env.DB.prepare('SELECT data FROM acceptances WHERE reference=?').bind(b.reference).first();
-   const d=row?JSON.parse(row.data):null;return json({valid:d?.aceite===true&&d.sha256===c.sha256&&d.versao===c.versao&&d.valor_usd===53.94});
+   const b = await body(req);
+   return json({ valid: await acceptedConsultation(req, env, b.reference) });
  }
  if(url.pathname==='/invite'||url.pathname.startsWith('/invite/')){
    if(req.method!=='GET'&&req.method!=='HEAD')return new Response('Method not allowed',{status:405,headers:{Allow:'GET, HEAD'}});
