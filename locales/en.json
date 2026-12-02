@@ -486,5 +486,8 @@
  "Um olhar sobre a pedra, a mata e a água do Iguaçu.": "A close look at the rock, forest and water of Iguazu.",
  "Consultar o livro pelo WhatsApp": "Ask about the book on WhatsApp",
  "Continuar na Stripe": "Continue to Stripe",
- "Pagamento online disponível apenas para compras fora do Brasil.": "Online payment is available only for purchases outside Brazil."
+ "Pagamento online disponível apenas para compras fora do Brasil.": "Online payment is available only for purchases outside Brazil.",
+ "Ir para o pagamento": "Continue to payment",
+ "O preço é definido em reais. O valor em dólares é aproximado. Confira a moeda e o total na Kiwify antes de pagar.": "The price is set in Brazilian reais. The US dollar amount is an estimate. Check the currency and total on Kiwify before paying.",
+ "Após pagar, envie o número do pedido pelo WhatsApp da GDF para combinar o atendimento.": "After paying, send your order number to GDF on WhatsApp to arrange your service."
 }
