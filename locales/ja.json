@@ -489,5 +489,8 @@
  "Pagamento online disponível apenas para compras fora do Brasil.": "オンライン決済はブラジル国外からのご購入にのみご利用いただけます。",
  "Ir para o pagamento": "支払いに進む",
  "O preço é definido em reais. O valor em dólares é aproximado. Confira a moeda e o total na Kiwify antes de pagar.": "料金はブラジルレアル建てです。米ドル表示は目安です。お支払い前に Kiwify で通貨と合計金額をご確認ください。",
- "Após pagar, envie o número do pedido pelo WhatsApp da GDF para combinar o atendimento.": "お支払い後、WhatsApp で GDF に注文番号をお送りください。サービスの手配をいたします。"
+ "Após pagar, envie o número do pedido pelo WhatsApp da GDF para combinar o atendimento.": "お支払い後、WhatsApp で GDF に注文番号をお送りください。サービスの手配をいたします。",
+ "O preço é US$ 99. Confira o total na sua moeda antes de pagar.": "価格は99米ドルです。支払い前に、ご利用通貨での合計額をご確認ください。",
+ "Já comprei o guia": "ガイドを購入済みの方",
+ "Aguardando a confirmação do pagamento.": "支払いの確定を待っています。"
 }

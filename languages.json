@@ -1962,5 +1962,17 @@
  "Após pagar, envie o número do pedido pelo WhatsApp da GDF para combinar o atendimento.": {
   "en": "After paying, send your order number to GDF on WhatsApp to arrange your service.",
   "es": "Después de pagar, envía tu número de pedido a GDF por WhatsApp para coordinar el servicio."
+ },
+ "O preço é US$ 99. Confira o total na sua moeda antes de pagar.": {
+  "en": "The price is US$99. Check the total in your currency before paying.",
+  "es": "El precio es de US$ 99. Revisa el total en tu moneda antes de pagar."
+ },
+ "Já comprei o guia": {
+  "en": "I already bought the guide",
+  "es": "Ya compré la guía"
+ },
+ "Aguardando a confirmação do pagamento.": {
+  "en": "Waiting for payment confirmation.",
+  "es": "Esperando la confirmación del pago."
  }
 }
