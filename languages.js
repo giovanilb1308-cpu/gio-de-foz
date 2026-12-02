@@ -69,6 +69,20 @@
       destination.searchParams.set('lang', language);
       link.href = destination.href;
     }
+    const roadGuide = document.querySelector('[data-gdf-road-guide]');
+    if (roadGuide) {
+      const guides = {
+        pt: ['/roteiros/foz-sem-carro/', 'Cataratas sem carro em 3 dias'],
+        en: ['/en/iguazu-falls-without-a-car/', 'Iguazu Falls without a car in 3 days'],
+        es: ['/es/cataratas-del-iguazu-sin-auto/', 'Cataratas sin auto en 3 días']
+      };
+      const guideLanguage = guides[language] ? language : 'pt';
+      const [path, label] = guides[guideLanguage];
+      roadGuide.href = path;
+      roadGuide.hreflang = guideLanguage;
+      roadGuide.lang = guideLanguage;
+      if (roadGuide.textContent !== label) roadGuide.textContent = label;
+    }
     document.dispatchEvent(new CustomEvent('gdf-language',{detail:language}));
   }
   window.GDFLocale={tr,get language(){return language}};
