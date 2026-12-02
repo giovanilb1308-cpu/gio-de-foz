@@ -242,6 +242,7 @@ test('a oferta internacional mostra o botão e o acesso doméstico mostra o cont
     assert.equal(response.status,200);
     assert.match(response.headers.get('Cache-Control'),/no-store/);
     assert.equal(response.headers.has('ETag'),false);
+    assert.equal(response.headers.get('Referrer-Policy'),'same-origin');
     const body=await response.text();
     assert.equal(body.includes('data-service-checkout hidden'),country!=='US');
     assert.equal(body.includes('data-local-payment hidden'),country==='US');
