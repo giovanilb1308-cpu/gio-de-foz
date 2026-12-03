@@ -483,6 +483,7 @@ async function guidePayment(request,url) {
     const live=guideOfferLive(),currency=form.get('promoGDF');
     if(live ? !['BRL','USD'].includes(currency) : currency!==null)return go(offer.href);
     const target=new URL(live?(currency==='BRL'?'https://pay.kiwify.com.br/an55njG':'https://pay.kiwify.com/URn9zlV'):'https://pay.kiwify.com/yfpNneu');
+    if(live && currency==='BRL')target.searchParams.set('split','1');
     target.searchParams.set('sck',await digest(ticket));
     return go(target.href,{'Set-Cookie':guideCookie+'='+ticket+'; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=2592000'});
   }
