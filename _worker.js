@@ -271,7 +271,7 @@ async function answerVisitor(req,env){
  const requested=String(raw.locale||'pt').split('-')[0];
  const labels=internationalTheo[requested];
  if(!['pt','en','es'].includes(requested)&&labels){
-   const fallback={answer:labels.fallback,offer:{url:'/contratar/app.html',label:labels.app+' · US$ 99 / R$ 548,76'},sources:[],needsHuman:false,mode:'local'};
+   const fallback={answer:labels.fallback,offer:{url:'/contratar/app.html',label:labels.app+(guideOfferLive()?' · R$ 50 · US$ 10':' · US$ 99 / R$ 548,76')},sources:[],needsHuman:false,mode:'local'};
    if(env.AI&&canGenerate(req)){
      try{
        const result=await env.AI.run(env.THEO_AI_MODEL||'@cf/meta/llama-3.3-70b-instruct-fp8-fast',{messages:[{role:'system',content:'You are Theo, concierge of Gio de Foz. Answer in this language: '+({gn:'Paraguayan Guarani',de:'German',fr:'French',it:'Italian',zh:'Simplified Chinese',ja:'Japanese',ko:'Korean'})[requested]+'. Answer the actual question about Foz in a few sentences. Verified GDF prices in USD / BRL: AEB 99 / 548.76; online consultation 53.94 / 299; five-day support 35.90 / 199; PDF itinerary, group planning, occasions or document guide 9.02 / 50. Domestic PayPal accounts pay BRL. Do not claim a payment, booking or real-time safety information. Do not invent external prices or links.'},...history.map(({role,content})=>({role,content})),{role:'user',content:question}],max_tokens:350,temperature:.45});
@@ -282,7 +282,7 @@ async function answerVisitor(req,env){
  }
  const q=norm(question),lang=languageFor(q,String(raw.locale||'pt')),intent=directIntent(q,lang,history);
  if(/\b(aeb|aplicativo|aplicacion|travel app|guia de bolso|app do viajante)\b/.test(q)){
-   const answer=({pt:'O Guia do Viajante AEB custa US$ 99 (R$ 548,76) em pagamento único. Inclui mapas, passeios, transportes e orientações de segurança para os três lados da fronteira.',en:'The AEB Traveler Guide is US$99 (R$548.76), paid once. It includes maps, experiences, transport and safety information for all three sides of the border.',es:'La guía AEB cuesta US$ 99 (R$ 548,76) en un pago único. Incluye mapas, paseos, transporte e información de seguridad para los tres lados de la frontera.'})[lang];
+   const answer=({pt:'O Guia do Viajante AEB custa US$ 99 (R$ 548,76) em pagamento único. Inclui mapas, passeios, transportes e orientações de segurança para os três lados da fronteira.',en:'The AEB Traveler Guide is US$99 (R$548.76), paid once. It includes maps, experiences, transport and safety information for all three sides of the border.',es:'La guía AEB cuesta US$ 99 (R$ 548,76) en un pago único. Incluye mapas, paseos, transporte e información de seguridad para los tres lados de la frontera.'})[lang].replace(/US\$ ?99 \(R\$ ?548[.,]76\)/,m=>guideOfferLive()?'R$ 50 · US$ 10':m);
    return json({answer,offer:{url:'/contratar/app.html',label:'Gio de Foz · AEB'},needsHuman:false,sources:[],mode:'local'});
  }
 
@@ -480,7 +480,9 @@ async function guidePayment(request,url) {
   if(checkout){
     if(form.get('consent')!=='yes' || !await guideDeliveryReady())return go(offer.href);
     if(!/^[a-f0-9]{64}$/.test(ticket))ticket=hex(crypto.getRandomValues(new Uint8Array(32)));
-    const target=new URL('https://pay.kiwify.com/yfpNneu');
+    const live=guideOfferLive(),currency=form.get('promoGDF');
+    if(live ? !['BRL','USD'].includes(currency) : currency!==null)return go(offer.href);
+    const target=new URL(live?(currency==='BRL'?'https://pay.kiwify.com.br/an55njG':'https://pay.kiwify.com/URn9zlV'):'https://pay.kiwify.com/yfpNneu');
     target.searchParams.set('sck',await digest(ticket));
     return go(target.href,{'Set-Cookie':guideCookie+'='+ticket+'; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=2592000'});
   }
@@ -578,7 +580,7 @@ async function stripeStorefront(request, env, url) {
   return new Response(null, { status: 303, headers: { ...headers, Location: destination } });
 }
 
-export default {async fetch(req,env){const url=new URL(req.url);try{
+const pagesGDFOriginal = {async fetch(req,env){const url=new URL(req.url);try{
  if(url.pathname==='/pagar/app' || url.pathname==='/api/guia/instalar')return await guidePayment(req,url);
  if(url.pathname==='/api/guia/disponibilidade' && req.method==='GET')return json({ready:await guideDeliveryReady()});
  if (url.pathname.startsWith('/pagar/')) return servicePayment(req, env, url);
@@ -635,3 +637,18 @@ export default {async fetch(req,env){const url=new URL(req.url);try{
  if(url.pathname==='/api/selection'&&req.method==='POST'){await rate(req,env,30,'session');const o=await session(req,env),d=validate(await body(req),o.service);await env.DB.prepare('INSERT OR IGNORE INTO submissions(order_id,data,created) VALUES(?,?,?)').bind(o.id,JSON.stringify(d),Date.now()).run();const saved=await env.DB.prepare('SELECT data FROM submissions WHERE order_id=?').bind(o.id).first();return json({url:'https://wa.me/5545999896000?text='+encodeURIComponent(message(o,JSON.parse(saved.data))),notice:'Dados registrados. Abra o WhatsApp, confira a mensagem e toque em Enviar. O site não confirma o envio.'});}
  fail(404,'Página não encontrada.');
  }catch(e){return json({error:e.status?e.message:'Serviço temporariamente indisponível. Nenhum pagamento foi realizado aqui.'},e.status||503)}}};
+
+function guideOfferLive(now=Date.now()){return now>=Date.parse("2026-12-03T22:20:00.000Z")&&now<Date.parse("2026-12-10T22:20:00.000Z")}
+
+function guideHTML(html,br){
+ const amount="R$ 50 · US$ 10";
+ let out=html.replace('<span>US$ 99,00</span>','<b>'+amount+'</b>').replace('O preço é US$ 99. Confira o total na sua moeda antes de pagar.', 'Promoção até <time data-gdf-no-translate datetime="2026-12-10T22:20:00.000Z">2026-12-10 19:20 UTC−3</time>. Valores à vista. O total pode mudar com parcelamento ou conversão para outra moeda. Confira o país e o total antes de pagar.');
+ const selector='<label data-gdf-no-translate style="display:block;margin-bottom:1em"><select aria-label="BRL / USD" style="font:inherit;padding:.6em" name="promoGDF"><option value="BRL"'+(br?' selected':'')+'>Brasil · R$ 50 (BRL)</option><option value="USD"'+(!br?' selected':'')+'>International · US$ 10 (USD)</option></select></label>';
+ return out.replace('<form action="/pagar/app" method="post" hidden>','<form action="/pagar/app" method="post" hidden>'+selector);
+}
+export default {async fetch(req,env,ctx){
+ const path=new URL(req.url).pathname,r=await pagesGDFOriginal.fetch(req,env,ctx);
+ if(!guideOfferLive()||req.method!=='GET'||r.status!==200||!['/','/index.html','/contratar/app','/contratar/app/','/contratar/app.html'].includes(path)||!r.headers.get('Content-Type')?.includes('text/html'))return r;
+ const h=new Headers(r.headers);for(const k of ['content-length','etag','last-modified','content-encoding'])h.delete(k);h.set('Cache-Control','private, no-store');
+ return new Response(guideHTML(await r.text(),req.cf?.country==='BR'),{headers:h});
+}};
