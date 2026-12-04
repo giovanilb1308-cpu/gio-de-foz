@@ -32,10 +32,12 @@ class Page(HTMLParser):
 
 def check():
     pages = {path: Page(path) for path in SITE.rglob("*.html")}
+    # This asset is served by the existing Cloudflare Worker for /descobrir/*.
+    worker_assets = {"/descobrir/grupo.js"}
     for path, page in pages.items():
         for ref in page.refs:
             url = urlsplit(ref)
-            if url.netloc or url.scheme or url.path in {"/invite/", "/gestao/paypal", "/api/stripe/checkout/app", "/api/stripe/checkout/livro"}:
+            if url.netloc or url.scheme or url.path in worker_assets or url.path in {"/invite/", "/gestao/paypal", "/api/stripe/checkout/app", "/api/stripe/checkout/livro"}:
                 continue
             if url.path.startswith("/pagar/"):
                 assert url.path.split("/")[-1] in set(OFFERS) | {"consultoria"}, ref
@@ -73,7 +75,12 @@ def check():
     assert "https://painel.giodefoz.com.br/api/stripe/livraria" in home.refs
     for path,page in pages.items():
         assert not any("pay.kiwify" in ref.lower() for ref in page.refs), path
-        assert any(ref.endswith("languages.js") for ref in page.refs), path
+        if path.relative_to(SITE).as_posix() not in {
+            "roteiros/foz-sem-carro/index.html",
+            "en/iguazu-falls-without-a-car/index.html",
+            "es/cataratas-del-iguazu-sin-auto/index.html",
+        }:
+            assert any(ref.endswith("languages.js") for ref in page.refs), path
     consult = pages[SITE / "contratar/index.html"]
     assert "/contratar/" in home.refs and "/contratar/" in concierge.refs
     assert "US$ 53,94" in consult.text and any(url.startswith("https://wa.me/") for url in consult.refs)

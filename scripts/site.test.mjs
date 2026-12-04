@@ -255,6 +255,7 @@ test('as cinco ofertas mostram o formulário no Brasil e no exterior', async () 
 test('o Guia liga o pagamento à instalação no mesmo navegador, no Brasil e no exterior',async t=>{
   const origin='https://giodefoz.com.br';
   let ready=false,received;
+  const clock = t.mock.method(Date, 'now', () => Date.parse('2026-12-11T00:00:00Z'));
   t.mock.method(globalThis,'fetch',async(url,options)=>{
     if(new URL(url).pathname==='/api/kiwify/config')return Response.json({ready});
     assert.equal(new URL(url).pathname,'/api/kiwify/instalar');
@@ -281,4 +282,18 @@ test('o Guia liga o pagamento à instalação no mesmo navegador, no Brasil e no
     assert.deepEqual(received,{ticket});
   }
   assert.equal((await submit('/api/guia/instalar')).status,400);
+
+  clock.mock.mockImplementation(() => Date.parse('2026-12-04T12:00:00Z'));
+  assert.equal(new URL((await submit('/pagar/app',{consent:'yes'})).headers.get('Location')).origin,origin);
+  for (const [country,currency,link,split] of [
+    ['BR','BRL','https://pay.kiwify.com.br/an55njG','1'],
+    ['US','USD','https://pay.kiwify.com/URn9zlV',null]
+  ]) {
+    const headers = (await submit('/pagar/app',{consent:'yes',promoGDF:currency},'',country)).headers;
+    const target = new URL(headers.get('Location'));
+    assert.equal(target.origin+target.pathname,link);
+    assert.equal(target.searchParams.get('split'),split);
+    const ticket = headers.get('Set-Cookie').match(/__Host-gdf-guia=([a-f0-9]{64});/)[1];
+    assert.equal(target.searchParams.get('sck'),createHash('sha256').update(ticket).digest('hex'));
+  }
 });

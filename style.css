@@ -43,3 +43,33 @@
 .book-feature img{display:block;width:100%;height:auto;border-radius:8px}
 .book-feature .price{margin:1rem 0 1.5rem}
 @media(max-width:720px){.book-feature{grid-template-columns:1fr}}
+
+.skip-link{position:fixed;z-index:10020;inset:12px auto auto 12px;transform:translateY(-160%);padding:10px 16px;border-radius:8px;background:#fff;color:#102d4c}
+.skip-link:focus{transform:none}
+.gdf-home .site-header{background:#f9f6eef7}
+.gdf-home .brand{color:#102d4c}
+.gdf-home .brand img{border:1px solid #ad874e}
+.gdf-home .nav a{display:inline-flex;align-items:center;min-height:42px;text-underline-offset:.24em}
+.gdf-home .nav a:hover{text-decoration:underline}
+.gdf-home .hero{background-image:linear-gradient(90deg,#081d35f2 0%,#0a243bd9 28%,#0c2c427e 64%,#0b223339 100%),url('assets/cataratas-paisagem.webp');min-height:clamp(480px,68svh,680px)}
+.gdf-home .hero-inner{padding-block:clamp(52px,8vw,108px)}
+.gdf-home .hero h1{margin-top:0}
+.gdf-home .hero p{text-wrap:pretty}
+.gdf-home .hero .btn:not(.outline){background:#e9c98d;color:#142c3f}
+.gdf-home .hero .btn.outline{background:#102d4c80}
+.gdf-home .book-feature img{box-shadow:0 18px 48px #091b3324}
+.gdf-home .card{border-radius:14px}
+.gdf-home footer{padding-bottom:110px}
+@media(max-width:760px){
+  .gdf-home .site-header{position:relative}
+  .gdf-home .top{flex-direction:column;padding:12px 16px 8px;gap:5px}
+  .gdf-home .nav{gap:0 15px}
+  .gdf-home .nav a{min-height:36px}
+  .gdf-home .hero{min-height:450px;background-image:linear-gradient(90deg,#081d35ec,#0a243bb0),url('assets/cataratas-paisagem.webp')}
+  .gdf-home .hero h1{font-size:clamp(38px,10vw,54px)}
+}
+
+.guide-install{padding:16px 18px;border:1px solid #d5dfd8;border-radius:12px;background:#fffdf8}
+.guide-install h2{margin:0;font:1.35rem Georgia,serif}
+.guide-install p{margin:8px 0 12px}
+.guide-install>div{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}

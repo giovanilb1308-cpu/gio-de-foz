@@ -1,21 +1,34 @@
 (()=>{'use strict';if(document.getElementById('gdf-theo-launch'))return;
-const css=`#gdf-theo-launch{position:fixed;right:18px;bottom:20px;z-index:10010;border:3px solid #d9b76c;border-radius:50%;width:94px;height:94px;padding:0;cursor:pointer;background:#102d4c;box-shadow:0 9px 30px #082d4980;animation:gdfBounce 4s ease-in-out infinite}#gdf-theo-launch img{width:100%;height:100%;border-radius:50%;object-fit:cover}#gdf-theo-tease{position:fixed;right:120px;bottom:46px;z-index:10009;border-radius:18px 18px 3px 18px;background:#102d4c;color:#fff;padding:12px 16px;max-width:220px;font:600 14px system-ui;box-shadow:0 8px 22px #0003}#gdf-theo-panel{position:fixed;right:18px;bottom:126px;z-index:10011;width:min(390px,calc(100vw - 24px));height:min(580px,calc(100dvh - 160px));display:none;flex-direction:column;overflow:hidden;border-radius:20px;border:1px solid #d6b770;background:#fff;box-shadow:0 14px 50px #071b3280;font:15px system-ui;color:#17354c}#gdf-theo-panel.open{display:flex}#gdf-theo-head{background:#102d4c;color:white;padding:15px;display:flex;align-items:center;gap:12px}#gdf-theo-head img{width:52px;height:52px;object-fit:cover;border-radius:50%;border:2px solid #d6b770}#gdf-theo-head strong{display:block;font-size:17px}#gdf-theo-head small{color:#e9d8a5}#gdf-theo-close{margin-left:auto;background:none;border:0;color:white;font-size:26px;cursor:pointer}#gdf-theo-messages{flex:1;overflow:auto;padding:15px;background:#f8f8f5}#gdf-theo-messages p{max-width:91%;background:white;border:1px solid #e5e6e1;padding:10px 12px;border-radius:14px;line-height:1.5;white-space:pre-wrap}#gdf-theo-messages p.me{background:#e1f1eb;margin-left:auto}#gdf-theo-form{display:flex;gap:6px;padding:12px;border-top:1px solid #ddd}#gdf-theo-input{flex:1;min-width:0;border:1px solid #cbd2d4;border-radius:12px;padding:11px;font:inherit}#gdf-theo-send{border:0;border-radius:12px;background:#102d4c;color:white;padding:0 14px;cursor:pointer}#gdf-theo-wa{display:block;text-align:center;padding:11px;color:#075e43;background:#e6f5eb;font-weight:700;text-decoration:none}#gdf-theo-wa:hover{text-decoration:underline}@keyframes gdfBounce{0%,90%,100%{transform:translateY(0)}94%{transform:translateY(-7px)}}@media(max-width:600px){#gdf-theo-launch{width:76px;height:76px;bottom:15px;right:12px}#gdf-theo-tease{right:100px;bottom:30px;font-size:12px}#gdf-theo-panel{right:8px;bottom:104px;height:min(560px,calc(100dvh - 118px))}}@media(prefers-reduced-motion:reduce){#gdf-theo-launch{animation:none}}`;
-const style=document.createElement('style');style.textContent=css+`
-#gdf-theo-panel [hidden],#gdf-theo-panel[hidden],#gdf-theo-tease[hidden]{display:none!important}
-#gdf-theo-panel.open{max-height:calc(100dvh - 34px)}
-#gdf-theo-messages{min-height:0;overscroll-behavior:contain}
-#gdf-theo-form{padding-bottom:max(10px,env(safe-area-inset-bottom))}
-#gdf-theo-input{font-size:16px}
+const style = document.createElement('style');
+style.textContent = `
+#gdf-theo-launch{position:fixed;inset:auto max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) auto;z-index:10010;display:flex;align-items:center;gap:8px;min-height:54px;padding:4px 14px 4px 4px;border:1px solid #d9b76c;border-radius:30px;background:#102d4c;color:#fff7e3;box-shadow:0 6px 24px #082d4952;cursor:pointer;font:700 .94rem system-ui}
+#gdf-theo-launch img,#gdf-theo-head img{width:43px;height:43px;border-radius:50%;object-fit:cover;border:1px solid #d9b76c}
+#gdf-theo-panel{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(84px,calc(env(safe-area-inset-bottom) + 66px));z-index:10011;width:min(390px,calc(100vw - 32px));height:min(560px,calc(100dvh - 100px));display:flex;flex-direction:column;overflow:hidden;border-radius:18px;border:1px solid #d6b770;background:white;box-shadow:0 14px 50px #071b3259;color:#17354c;font:15px system-ui}
+#gdf-theo-panel [hidden],#gdf-theo-panel[hidden]{display:none!important}
+#gdf-theo-head{position:static;display:flex;align-items:center;gap:12px;padding:12px;background:#102d4c;color:#fff;flex:none}
+#gdf-theo-head strong{display:block;font-size:17px}
+#gdf-theo-head small{color:#f3dca5}
+#gdf-theo-close{margin-left:auto;flex:none;min-width:44px;min-height:44px;border:0;border-radius:8px;background:none;color:white;font-size:26px;cursor:pointer}
+#gdf-theo-messages{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:14px;background:#f8f8f5}
+#gdf-theo-messages p{max-width:94%;margin:0 0 9px;padding:10px 12px;border:1px solid #e5e6e1;border-radius:12px;background:white;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+#gdf-theo-messages p.me{margin-left:auto;background:#e1f1eb}
+#gdf-theo-form{display:flex;gap:8px;padding:10px;border-top:1px solid #ddd}
+#gdf-theo-input{flex:1;min-width:0;min-height:44px;border:1px solid #98a8af;border-radius:10px;padding:10px;font:16px system-ui}
+#gdf-theo-send{padding:0 12px;border:0;border-radius:10px;background:#102d4c;color:white;cursor:pointer}
+#gdf-theo-send:disabled{opacity:.55;cursor:wait}
+#gdf-theo-wa{display:block;text-align:center;padding:12px;color:#075e43;background:#e6f5eb;font-weight:700}
+#gdf-theo-panel :focus-visible,#gdf-theo-launch:focus-visible{outline:3px solid #b17b2d;outline-offset:2px}
+#gdf-theo-close:focus-visible{outline-color:#ffd58c}
 #gdf-theo-messages .theo-links{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 12px}
-#gdf-theo-messages .theo-links a,#gdf-theo-messages .theo-links button{border:1px solid #b2c9bd;border-radius:8px;color:#18533f;background:white;padding:6px 9px;font:inherit;font-size:.88em;text-decoration:underline;cursor:pointer}
+#gdf-theo-messages .theo-links a,#gdf-theo-messages .theo-links button{display:inline-flex;align-items:center;min-height:44px;border:1px solid #b2c9bd;border-radius:8px;color:#18533f;background:white;padding:6px 9px;font:inherit;font-size:.88em;text-decoration:underline;cursor:pointer}
 #gdf-theo-messages .theo-links .theo-offer{background:#163e37;color:#fff;border-color:#163e37;text-decoration:none;font-weight:650}
-@media(max-width:600px){#gdf-theo-panel.open{left:8px;right:8px;bottom:max(8px,env(safe-area-inset-bottom));width:auto;height:min(640px,calc(100dvh - 16px));max-height:calc(100dvh - 16px)}}
-`;document.head.append(style);
+@media(max-width:600px){#gdf-theo-panel{inset:auto 8px max(8px,env(safe-area-inset-bottom)) 8px;width:auto;height:min(620px,calc(100dvh - 16px))}}
+`;
+document.head.append(style);
 const avatar='/assets/theo-avatar.webp', wa='https://wa.me/5545999896000?text='+encodeURIComponent('Olá, Gio! Vim pelo Theo do site e gostaria de atendimento personalizado.');
-const launch=document.createElement('button');launch.id='gdf-theo-launch';launch.setAttribute('aria-label','Conversar com Theo, concierge Gio de Foz');launch.innerHTML=`<img src="${avatar}" alt="Theo, concierge">`;
-const tease=document.createElement('div');tease.id='gdf-theo-tease';tease.textContent='Descubra Foz com o olhar de quem vive aqui. ✨';
-const panel=document.createElement('section');panel.id='gdf-theo-panel';panel.dataset.gdfNoTranslate='true';panel.setAttribute('aria-label','Chat com Theo');panel.innerHTML=`<header id="gdf-theo-head"><img src="${avatar}" alt=""><span><strong>Theo | Gio de Foz</strong><small>Assistente pessoal do Gio de Foz</small></span><button id="gdf-theo-close" aria-label="Fechar conversa">×</button></header><div id="gdf-theo-messages" role="log" aria-live="polite"></div><a id="gdf-theo-wa" href="${wa}" target="_blank" rel="noopener noreferrer" hidden>Falar com Gio pelo WhatsApp ↗</a><form id="gdf-theo-form"><input id="gdf-theo-input" maxlength="800" placeholder="Pergunte sobre Foz..." aria-label="Sua mensagem" required><button id="gdf-theo-send" type="submit">Enviar</button></form>`;
-document.body.append(launch,tease,panel);const messages=panel.querySelector('#gdf-theo-messages'),input=panel.querySelector('#gdf-theo-input');
+const launch=document.createElement('button');launch.id='gdf-theo-launch';launch.setAttribute('aria-label','Conversar com Theo, concierge Gio de Foz');launch.type='button';launch.dataset.gdfNoTranslate='true';launch.innerHTML=`<img src="${avatar}" width="43" height="43" alt=""><span>Theo</span>`;
+const panel=document.createElement('section');panel.id='gdf-theo-panel';panel.hidden=true;panel.dataset.gdfNoTranslate='true';panel.setAttribute('aria-label','Chat com Theo');panel.innerHTML=`<header id="gdf-theo-head"><img src="${avatar}" width="43" height="43" alt=""><span><strong>Theo | Gio de Foz</strong><small>Assistente pessoal do Gio de Foz</small></span><button id="gdf-theo-close" type="button" aria-label="Fechar conversa">×</button></header><div id="gdf-theo-messages" role="log" aria-live="polite"></div><a id="gdf-theo-wa" href="${wa}" target="_blank" rel="noopener noreferrer" hidden>Falar com Gio pelo WhatsApp ↗</a><form id="gdf-theo-form"><input id="gdf-theo-input" maxlength="800" placeholder="Pergunte sobre Foz..." aria-label="Sua mensagem" required><button id="gdf-theo-send" type="submit">Enviar</button></form>`;
+document.body.append(launch,panel);const messages=panel.querySelector('#gdf-theo-messages'),input=panel.querySelector('#gdf-theo-input');
 function say(s,me=false){const p=document.createElement('p');p.textContent=s;if(me)p.className='me';messages.append(p);messages.scrollTop=messages.scrollHeight;return p}
 const history = [];
 const form = panel.querySelector('form'), send = panel.querySelector('#gdf-theo-send');
@@ -40,18 +53,24 @@ function translate(){
   prompts.replaceChildren();
   for(const question of w.slice(5,8)){
     const button=document.createElement('button');button.type='button';button.textContent=question;
-    button.onclick=()=>{input.value=question;form.requestSubmit()};prompts.append(button);
+    button.onclick=()=>{
+      input.value=question;
+      const focusTarget=matchMedia('(min-width:601px)').matches?input:close;
+      focusTarget.focus({preventScroll:true});
+      form.requestSubmit();
+    };
+    prompts.append(button);
   }
 }
 translate();
 new MutationObserver(translate).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 launch.setAttribute('aria-expanded','false');launch.setAttribute('aria-controls',panel.id);
 function toggle(open){
- panel.classList.toggle('open',open);tease.hidden=open;launch.setAttribute('aria-expanded',String(open));
+ panel.hidden=!open;launch.setAttribute('aria-expanded',String(open));
  if(open){if(matchMedia('(min-width:601px)').matches)input.focus();else close.focus({preventScroll:true});}
  else launch.focus({preventScroll:true});
 }
-launch.onclick=()=>toggle(!panel.classList.contains('open'));close.onclick=()=>toggle(false);
+launch.onclick=()=>toggle(panel.hidden);close.onclick=()=>toggle(false);
 panel.addEventListener('keydown',e=>{if(e.key==='Escape')toggle(false)});
 const offers=new Set(['/#servicos','/contratar/app.html','/contratar/','/contratar/roteiro.html','/contratar/assessoria.html','/contratar/grupos.html','/contratar/documentos.html','/contratar/momentos.html']);
 function addLinks(data){
@@ -80,7 +99,7 @@ form.onsubmit=async event=>{
    if(data.needsHuman){handoff.href=wa;handoff.hidden=false}
    history.push({role:'user',content:question},{role:'assistant',content:data.answer,offer:data.offer?.url});
    if(history.length>12)history.splice(0,history.length-12);
- }catch{pending.textContent=words()[4];if(!input.value)input.value=question}
+ }catch{pending.textContent=words()[4];if(!input.value)input.value=question;handoff.hidden=false;prompts.hidden=false}
  finally{send.disabled=false;messages.scrollTop=messages.scrollHeight}
 };
 })();
