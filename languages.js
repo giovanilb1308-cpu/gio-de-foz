@@ -69,6 +69,12 @@
       destination.searchParams.set('lang', language);
       link.href = destination.href;
     }
+    const sample = document.querySelector('[data-guide-sample]');
+    if (sample) {
+      const paths = {en:'/en/iguazu-falls-without-a-car/', es:'/es/cataratas-del-iguazu-sin-auto/'};
+      sample.href = paths[language] || '/roteiros/foz-sem-carro/';
+      sample.hreflang = paths[language] ? language : 'pt';
+    }
     const roadGuide = document.querySelector('[data-gdf-road-guide]');
     if (roadGuide) {
       const guides = {

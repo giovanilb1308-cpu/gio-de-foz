@@ -73,3 +73,9 @@
 .guide-install h2{margin:0;font:1.35rem Georgia,serif}
 .guide-install p{margin:8px 0 12px}
 .guide-install>div{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+
+.app-offer .guide-preview{padding:1rem 1.2rem;border-inline-start:3px solid #a5793f;background:#f1f4ef}
+.guide-preview h2{margin:0;font:1.4rem Georgia,serif;color:#173d39}
+.guide-preview p,.guide-payment{line-height:1.55}
+.guide-preview a{color:#194c46;text-underline-offset:.2em}
+.app-offer .guide-payment{margin:1rem 0;color:#263e38}

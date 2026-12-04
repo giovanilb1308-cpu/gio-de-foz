@@ -1978,5 +1978,37 @@
  "Aguardando a confirmação do pagamento.": {
   "en": "Waiting for payment confirmation.",
   "es": "Esperando la confirmación del pago."
+ },
+ "O que você recebe": {
+  "en": "What’s included",
+  "es": "Qué incluye"
+ },
+ "Mapas das três cidades, orientações de transporte e indicações de passeios e hotéis para consultar durante a viagem.": {
+  "en": "Maps of all three cities, transport tips and suggestions for hotels and things to do during your trip.",
+  "es": "Mapas de las tres ciudades, consejos de transporte y sugerencias de paseos y hoteles para consultar durante el viaje."
+ },
+ "Ver preço e condições": {
+  "en": "View price and purchase details",
+  "es": "Ver precio y condiciones"
+ },
+ "Você paga uma única vez na Kiwify e pode conferir a moeda e o total antes de concluir.": {
+  "en": "Pay once through Kiwify. You can review the currency and total before you pay.",
+  "es": "El pago se realiza una sola vez en Kiwify. Podés revisar la moneda y el total antes de pagar."
+ },
+ "Após a aprovação, instale o guia no celular e ative o acesso com o e-mail da compra e o número completo do pedido.": {
+  "en": "Once payment is approved, install the guide on your phone. Use your purchase email and full order number to activate it.",
+  "es": "Una vez aprobado el pago, instalá la guía en tu celular y activala con el correo de la compra y el número completo del pedido."
+ },
+ "Ver um roteiro gratuito": {
+  "en": "Explore a free itinerary",
+  "es": "Ver un itinerario gratuito"
+ },
+ "Tirar dúvidas pelo WhatsApp": {
+  "en": "Ask a question on WhatsApp",
+  "es": "Consultar por WhatsApp"
+ },
+ "Conferindo a disponibilidade do pagamento…": {
+  "en": "Checking payment availability…",
+  "es": "Comprobando la disponibilidad del pago…"
  }
 }
