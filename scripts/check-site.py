@@ -73,7 +73,7 @@ def check():
         if slug != "app":
             assert any(part.startswith("R$ ") for part in page.text), slug
     assert "https://painel.giodefoz.com.br/api/stripe/livraria" in home.refs
-    legacy_brand = re.compile(r"gio[\s_.-]*(?:de[\s_.-]*)?foz", re.I)
+    legacy_brand = re.compile(r"gio[\s_.-]*(?:de[\s_.-]*)?foz|\bGDF\b(?!-)", re.I)
     for path,page in pages.items():
         assert not any(legacy_brand.search(part) for part in page.text), path
         assert any(tag == "link" and attrs.get("rel") == "icon" and attrs.get("href") == "/assets/jaguarete-avatar.webp" for tag, attrs in page.tags), path
