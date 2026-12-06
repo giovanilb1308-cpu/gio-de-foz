@@ -72,7 +72,7 @@
     for (const field of fields) field.textContent = strings[field.dataset.i18n];
     selector.value = lang;
     document.querySelector("#home").href = lang === "ru" ? "/" : "/?lang=" + lang;
-    const publicUrl = "https://giodefoz.com.br/comunidade/?lang=" + lang;
+    const publicUrl = "https://www.jaguaretedicasdefoz.com.br/comunidade/?lang=" + lang;
     document.querySelector("#share").href = "https://wa.me/?text=" + encodeURIComponent(publicUrl);
   }
   const url = new URL(location.href);

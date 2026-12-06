@@ -123,3 +123,27 @@
   .gdf-home .hero-daylight .hero-inner{grid-column:1;grid-row:2;justify-self:start;padding:29px 22px 38px}
   .gdf-home .hero-daylight h1{font-size:clamp(34px,8.9vw,49px)}
 }
+
+/* Capa editorial: a luz fica na fotografia, o contraste fica no painel. */
+.gdf-home .hero.hero-daylight{grid-template-columns:minmax(0,0.84fr) minmax(0,1.16fr);background:#f8f1e5}
+.gdf-home .hero-daylight .hero-visual{display:block;height:auto;min-height:560px;padding:22px 24px 22px 0;background:transparent}
+.gdf-home .hero-visual .hero-jaguarete{width:100%;height:100%;max-height:760px;aspect-ratio:1.10;object-position:center 43%;border-radius:10px 50px 10px 50px;box-shadow:0 14px 35px #46301e2a}
+.gdf-home .hero-daylight .hero-inner{padding:clamp(37px,6vw,88px) clamp(24px,4.1vw,62px);max-width:635px}
+.gdf-home .hero-daylight .hero-wordmark{font:700 clamp(3.8rem,7.9vw,7.4rem)/.9 Georgia,serif;letter-spacing:-.075em;color:#281b12;margin:0 0 24px;max-width:none}
+.gdf-home .hero-daylight .hero-wordmark::before{content:"";display:block;width:46px;height:4px;background:#a46a2c;margin:0 0 19px;border-radius:4px}
+.gdf-home .hero-daylight h1{font-size:clamp(1.55rem,3.35vw,3rem);line-height:1.12;margin:0}
+.gdf-home .hero-daylight .hero-inner>p:not(.hero-wordmark){margin:14px 0;color:#523d2d;line-height:1.62}
+.hero-places{margin:18px 0 0;padding:0;list-style:none;display:flex;gap:6px;flex-wrap:wrap}
+.hero-places li{display:inline-block;color:#593810;background:#efe0ca;border-radius:30px;padding:3px 10px;font-size:.78rem;font-weight:700}
+.gdf-home .hero-daylight .hero-price{margin-top:16px}
+.gdf-home .hero-daylight .hero-actions .btn{min-height:46px;display:inline-flex;align-items:center;justify-content:center}
+@media(max-width:850px){
+  .gdf-home .hero.hero-daylight{grid-template-columns:minmax(0,1fr)}
+  .gdf-home .hero-daylight .hero-visual{min-height:0;padding:12px 16px 0}
+  .gdf-home .hero-visual .hero-jaguarete{aspect-ratio:1.23;height:auto;max-height:470px;border-radius:8px 27px 8px 27px}
+  .gdf-home .hero-daylight .hero-inner{padding:30px 22px 34px;justify-self:center}
+  .gdf-home .hero-daylight .hero-wordmark{font-size:clamp(3.3rem,12vw,5rem);margin-bottom:15px}
+  .gdf-home .hero-daylight .hero-wordmark::before{margin-bottom:12px}
+  .gdf-home .hero-daylight h1{font-size:clamp(1.5rem,5vw,2.1rem)}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
