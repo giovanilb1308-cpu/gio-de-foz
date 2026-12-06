@@ -80,7 +80,7 @@
 .guide-preview a{color:#764718;text-underline-offset:.2em}
 .app-offer .guide-payment{margin:1rem 0;color:#241a14}
 
-/* Gio de Foz | Paleta da onça-pintada: marfim, carvão e dourado da pelagem. */
+/* Jaguaretê Dicas de Foz | Paleta da onça-pintada: marfim, carvão e dourado da pelagem. */
 :root{--gdf-ivory:#f7f0e3;--gdf-charcoal:#241a14;--gdf-amber:#ddb36d;--gdf-amber-hover:#edc687;--gdf-cocoa:#604b3b}
 .btn:not(.dark):not(.green):not(.outline),.card-body .btn:not(.outline),.gdf-home .hero .btn:not(.outline){
   background:var(--gdf-amber);color:var(--gdf-charcoal);
@@ -90,3 +90,6 @@
 }
 .gdf-home .hero .eyebrow,.gdf-home .gold-text{color:#f7dda8}
 .feature .kicker,#comunidade .kicker{color:#f1d299}
+
+/* Keep the full name readable on the narrow header. */
+.gdf-home .brand{font-size:clamp(17px,2.5vw,24px);line-height:1.1}.gdf-home .brand span{max-width:15ch}.gdf-home .brand em{font-style:normal}.gdf-home .brand img{flex:0 0 48px}
