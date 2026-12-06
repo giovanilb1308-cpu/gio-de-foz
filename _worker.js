@@ -167,7 +167,7 @@ function languageFor(q,locale){
  if (/\b(oi|ola|voce|quero|gostaria|quanto|tenho|qual|criancas|passeio|bom dia)\b/.test(q)) return 'pt';
  return locale?.split('-')[0] in languageIndex ? locale.split('-')[0] : 'pt';
 }
-function isGreeting(q){return /^(?:oi+|ola+|opa|bom dia|boa tarde|boa noite|tudo bem|oi tudo bem|hola|buen[oa]s(?: dias| tardes| noches)?|hi|hello|hey|good (?:morning|afternoon|evening))(?:[ ,!?.]*(?:theo|tudo bem|how are you|que tal))?[ !?.]*$/.test(q)}
+function isGreeting(q){return /^(?:oi+|ola+|opa|bom dia|boa tarde|boa noite|tudo bem|oi tudo bem|hola|buen[oa]s(?: dias| tardes| noches)?|hi|hello|hey|good (?:morning|afternoon|evening))(?:[ ,!?.]*(?:jaguarete|theo|tudo bem|how are you|que tal))?[ !?.]*$/.test(q)}
 function chooseService(q){return services.find(s=>new RegExp('\\b(?:'+s[1]+')').test(q))}
 function offerFor(s,i){return s?{label:s[2+i]+' · '+({50:'US$ 9.02 / R$ 50',199:'US$ 35.90 / R$ 199',299:'US$ 53.94 / R$ 299'})[s[5]],url:s[0]?'/contratar/'+s[0]+'.html':'/contratar/'}:null}
 function tourPlan(q,i){
@@ -183,7 +183,7 @@ function directIntent(q,lang,history) {
  const i=languageIndex[lang], pick=(...items)=>items[i];
  const clean = {answer:'',needsHuman:false,mode:'guide',sources:[],offer:null};
  const reply=(answer,extra={})=>({...clean,answer,...extra});
- if(isGreeting(q)) return reply(pick('Oi! Eu sou o Theo. Se fosse sua primeira manhã em Foz, você preferiria ver as Cataratas, conhecer Itaipu ou descobrir onde comer bem?','Hi! I’m Theo. For your first morning in Foz, would you rather see the falls, explore Itaipu or find somewhere good to eat?','¡Hola! Soy Theo. Para tu primera mañana en Foz, ¿preferirías conocer las Cataratas, visitar Itaipú o descubrir dónde comer rico?'));
+ if(isGreeting(q)) return reply(pick('Oi! Eu sou Jaguarete. Se fosse sua primeira manhã em Foz, você preferiria ver as Cataratas, conhecer Itaipu ou descobrir onde comer bem?','Hi! I’m Jaguarete. For your first morning in Foz, would you rather see the falls, explore Itaipu or find somewhere good to eat?','¡Hola! Soy Jaguarete. Para tu primera mañana en Foz, ¿preferirías conocer las Cataratas, visitar Itaipú o descubrir dónde comer rico?'));
  if(/^(obrigad[oa]|valeu|thanks|thank you|gracias)[!. ]*$/.test(q)) return reply(pick('De nada! Aproveite Foz. Se mudar algum plano, estou por aqui.','My pleasure! Enjoy Foz. If your plans change, I’m here.','¡Con gusto! Disfruta de Foz. Si cambian tus planes, aquí estoy.'));
  if(/\b(?:falar|conversar|hablar|talk|speak|contact|chamar)\b.{0,28}\b(?:gio|pessoa|humano|person|human|persona|anfitriao)\b|\b(?:quero|preciso de) (?:um )?atendente\b/.test(q)) return reply(pick('Claro. Você pode abrir o WhatsApp do Gio e enviar sua mensagem por lá.','Of course. Open Gio’s WhatsApp and send your message there.','Claro. Puedes abrir el WhatsApp de Gio y enviarle tu mensaje.'),{needsHuman:true,mode:'contact'});
  const last = [...history].reverse().find(h=>h.role==='user'&&!isGreeting(norm(h.content)));
@@ -274,7 +274,7 @@ async function answerVisitor(req,env){
    const fallback={answer:labels.fallback,offer:{url:'/contratar/app.html',label:labels.app+(guideOfferLive()?' · R$ 50 · US$ 10':' · US$ 99 / R$ 548,76')},sources:[],needsHuman:false,mode:'local'};
    if(env.AI&&canGenerate(req)){
      try{
-       const result=await env.AI.run(env.THEO_AI_MODEL||'@cf/meta/llama-3.3-70b-instruct-fp8-fast',{messages:[{role:'system',content:'You are Theo, concierge of Gio de Foz. Answer in this language: '+({gn:'Paraguayan Guarani',de:'German',fr:'French',it:'Italian',zh:'Simplified Chinese',ja:'Japanese',ko:'Korean'})[requested]+'. Answer the actual question about Foz in a few sentences. Verified GDF prices in USD / BRL: AEB 99 / 548.76; online consultation 53.94 / 299; five-day support 35.90 / 199; PDF itinerary, group planning, occasions or document guide 9.02 / 50. Domestic PayPal accounts pay BRL. Do not claim a payment, booking or real-time safety information. Do not invent external prices or links.'},...history.map(({role,content})=>({role,content})),{role:'user',content:question}],max_tokens:350,temperature:.45});
+       const result=await env.AI.run(env.THEO_AI_MODEL||'@cf/meta/llama-3.3-70b-instruct-fp8-fast',{messages:[{role:'system',content:'You are Jaguarete, concierge of Gio de Foz. Answer in this language: '+({gn:'Paraguayan Guarani',de:'German',fr:'French',it:'Italian',zh:'Simplified Chinese',ja:'Japanese',ko:'Korean'})[requested]+'. Answer the actual question about Foz in a few sentences. Verified GDF prices in USD / BRL: AEB 99 / 548.76; online consultation 53.94 / 299; five-day support 35.90 / 199; PDF itinerary, group planning, occasions or document guide 9.02 / 50. Domestic PayPal accounts pay BRL. Do not claim a payment, booking or real-time safety information. Do not invent external prices or links.'},...history.map(({role,content})=>({role,content})),{role:'user',content:question}],max_tokens:350,temperature:.45});
        if(result?.response?.trim())return json({...fallback,answer:result.response.trim().slice(0,3400),offer:null,mode:'workers-ai'});
      }catch{}
    }
@@ -289,7 +289,7 @@ async function answerVisitor(req,env){
  if(!intent.reply)return json(intent);
  if(intent.direct)return json(intent.reply);
  const fallback=intent.reply;
- const style='You are Theo, the local travel concierge of Gio de Foz. Answer the actual question about Foz do Iguaçu, its geography, history, food, culture, neighbourhoods, practical travel and the two neighbouring countries. Answer in '+lang+'. Use conversation history for follow-ups. Give useful concrete suggestions first, with one optional question. If asked for N days, cover exactly N. If the visitor asks for free advice, give it freely. When useful, describe the benefit of the matching service in one sentence; the interface adds its verified link. Never repeat a sales pitch or claim scarcity, bookings, messages or guarantees. Do not invent current weather, schedules, legal rules, prices, stock, addresses or links. Do not output URLs; verified sources and offers appear separately. Explain causal questions directly. Distinguish an example from a permanent local condition. Do not assign fixed water colours, current quantities or precise dates unless supported by the provided notes. Be candid when a fact is uncertain. No private or institutional data. Answer in 2–6 short sentences or a brief day-by-day plan.';
+ const style='You are Jaguarete, the local travel concierge of Gio de Foz. Answer the actual question about Foz do Iguaçu, its geography, history, food, culture, neighbourhoods, practical travel and the two neighbouring countries. Answer in '+lang+'. Use conversation history for follow-ups. Give useful concrete suggestions first, with one optional question. If asked for N days, cover exactly N. If the visitor asks for free advice, give it freely. When useful, describe the benefit of the matching service in one sentence; the interface adds its verified link. Never repeat a sales pitch or claim scarcity, bookings, messages or guarantees. Do not invent current weather, schedules, legal rules, prices, stock, addresses or links. Do not output URLs; verified sources and offers appear separately. Explain causal questions directly. Distinguish an example from a permanent local condition. Do not assign fixed water colours, current quantities or precise dates unless supported by the provided notes. Be candid when a fact is uncertain. No private or institutional data. Answer in 2–6 short sentences or a brief day-by-day plan.';
  const reference=(intent.context||'')+' '+(fallback.offer?'Optional public service: '+fallback.offer.label:'');
  if(!canGenerate(req))return json(fallback);
  const messages=[{role:'system',content:style+' Verified local notes: '+reference},...history.map(({role,content})=>({role,content})),{role:'user',content:question}];
@@ -303,7 +303,7 @@ async function answerVisitor(req,env){
    const upstream=await fetch('https://gdf-connect.pages.dev/api/theo-public-chat',{method:'POST',headers:{'Content-Type':'application/json',Origin:'https://giodefoz.com.br'},body:JSON.stringify({question,history:history.map(({role,content})=>({role,content})),locale:lang}),signal:AbortSignal.timeout(13000)});
    if(upstream.ok){
      const data=await upstream.json();
-     if(typeof data.answer==='string'&&data.answer.trim()&&['workers-ai','groq','gemini'].includes(data.mode))return json({...fallback,answer:data.answer.trim().slice(0,3400),mode:data.mode});
+     if(typeof data.answer==='string'&&data.answer.trim()&&['workers-ai','groq','gemini'].includes(data.mode))return json({...fallback,answer:data.answer.trim().slice(0,3400).replace(/(\b(?:sou(?: o| a)?|soy|I[’']m|I am|my name is|je suis|sono|ich bin|che ha[’']e)\s+)Theo\b/giu,'$1Jaguarete'),mode:data.mode});
    }
  }catch{}
  if(intent.research){const found=await lookupFoz(question,lang);if(found)return json(found)}

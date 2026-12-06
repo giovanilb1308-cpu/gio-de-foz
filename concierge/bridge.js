@@ -1,1 +1,1 @@
-// O atendimento público é iniciado pelo THEO; sem botão flutuante paralelo.
+// O atendimento público é iniciado pelo Jaguarete; sem botão flutuante paralelo.

@@ -134,9 +134,9 @@ function visitor(question, history=[], locale='pt'){
     headers:{Origin:'https://gio.example','Content-Type':'application/json'},body:JSON.stringify({question,history,locale})});
 }
 test('saúda sem vender ou transferir e oferece contato quando ele é solicitado',async()=>{
-  for(const [q,lang,first] of [['Oi','pt','Oi'],['Hello','en','Hi'],['Hola','es','¡Hola']]){
+  for(const [q,lang,first] of [['Oi','pt','Oi'],['Oi Jaguarete','pt','Oi'],['Oi Theo','pt','Oi'],['Hello','en','Hi'],['Hola','es','¡Hola']]){
     const response=await (await worker.fetch(visitor(q,[],lang),{})).json();
-    assert.ok(response.answer.startsWith(first));assert.equal(response.needsHuman,false);assert.equal(response.offer,null);
+    assert.ok(response.answer.startsWith(first));assert.match(response.answer,/Jaguarete/);assert.doesNotMatch(response.answer,/\bTheo\b/);assert.equal(response.needsHuman,false);assert.equal(response.offer,null);
   }
   const human=await (await worker.fetch(visitor('Quero falar com o Gio'),{})).json();
   assert.equal(human.needsHuman,true);
@@ -152,7 +152,7 @@ test('responde perguntas abertas com modelo e conserva links fora do texto',asyn
   let messages;
   const env={AI:{async run(model,input){messages=input.messages;return {response:'A usina aproveita o desnível para gerar eletricidade.'}}}};
   const result=await (await worker.fetch(visitor('Como funciona a geração em Itaipu?'),env)).json();
-  assert.equal(result.mode,'workers-ai');assert.ok(messages.at(-1).content.includes('Itaipu'));assert.equal(result.needsHuman,false);
+  assert.equal(result.mode,'workers-ai');assert.match(messages[0].content,/You are Jaguarete/);assert.ok(messages.at(-1).content.includes('Itaipu'));assert.equal(result.needsHuman,false);
 });
 
 test("a vitrine encaminha apenas as ofertas internacionais configuradas", async t => {
