@@ -3,7 +3,7 @@
   if (!offer) return;
   const form = offer.querySelector('form');
   const status = offer.querySelector('[data-guia-status]');
-  const unavailable = 'O pagamento online está em configuração. Fale com a GDF antes de pagar.';
+  const unavailable = 'O pagamento online está em configuração. Fale com a equipe antes de pagar.';
   status.textContent = 'Conferindo a disponibilidade do pagamento…';
   try {
     const response = await fetch('/api/guia/disponibilidade', {cache: 'no-store'});

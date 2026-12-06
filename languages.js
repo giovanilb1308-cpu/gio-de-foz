@@ -14,7 +14,7 @@
     if(words[key])return words[key];
     const sym=key.match(/^(.+?)\s+([→↗×✓])$/);
     if(sym&&words[sym[1]])return words[sym[1]]+' '+sym[2];
-    const match=key.match(/^(.+) \| Gio de Foz$/);if(match&&words[match[1]])return words[match[1]]+' | Gio de Foz';
+    const match=key.match(/^(.+) \| Jaguaretê Dicas de Foz$/);if(match&&words[match[1]])return words[match[1]]+' | Jaguaretê Dicas de Foz';
     return value;
   }
   const excluded='script,style,option[data-native],#gdf-languages,[data-gdf-no-translate],textarea,code';
