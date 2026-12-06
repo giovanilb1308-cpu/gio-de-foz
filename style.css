@@ -93,3 +93,33 @@
 
 /* Keep the full name readable on the narrow header. */
 .gdf-home .brand{font-size:clamp(17px,2.5vw,24px);line-height:1.1}.gdf-home .brand span{max-width:15ch}.gdf-home .brand em{font-style:normal}.gdf-home .brand img{flex:0 0 48px}
+
+
+/* Foto sem sobreposição: contraste fica no painel de texto, não na paisagem. */
+.gdf-home .hero.hero-daylight{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.22fr);
+  align-items:stretch;min-height:0;background:var(--gdf-ivory);
+  color:var(--gdf-charcoal);border-bottom:1px solid #dfceb5;
+}
+.hero-daylight .hero-visual{
+  grid-column:2;grid-row:1;display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);
+  gap:3px;overflow:hidden;height:clamp(470px,48vw,660px);min-height:0;background:#f7f0e3;position:relative;
+}
+.hero-visual img{width:100%;height:100%;min-width:0;min-height:0;object-fit:cover;display:block;filter:none}
+.hero-visual .hero-jaguarete{object-position:50% 44%}
+.hero-visual .hero-cataratas{object-position:56% 53%}
+.gdf-home .hero-daylight .hero-inner{
+  grid-column:1;grid-row:1;width:100%;max-width:640px;margin-inline:0 0;justify-self:end;
+  align-self:center;padding:clamp(36px,6vw,82px) clamp(26px,4vw,64px);
+}
+.gdf-home .hero-daylight h1,
+.gdf-home .hero-daylight p,.gdf-home .hero-daylight .hero-price small{color:var(--gdf-charcoal)}
+.gdf-home .hero-daylight .hero-price{color:#754814}
+.gdf-home .hero-daylight .btn.outline{background:transparent;color:#241a14;border-color:#6e563c}
+.gdf-home .hero-daylight .btn.outline:hover{background:#efe1ca}
+@media(max-width:850px){
+  .gdf-home .hero.hero-daylight{grid-template-columns:minmax(0,1fr)}
+  .hero-daylight .hero-visual{grid-column:1;grid-row:1;height:clamp(205px,60vw,355px);min-height:0}
+  .gdf-home .hero-daylight .hero-inner{grid-column:1;grid-row:2;justify-self:start;padding:29px 22px 38px}
+  .gdf-home .hero-daylight h1{font-size:clamp(34px,8.9vw,49px)}
+}
