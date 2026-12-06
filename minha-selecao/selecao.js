@@ -3,7 +3,7 @@ async function paypalForm(op,data){
  const resp=await fetch('https://gdf-guia-de-bolso-aeb.giovanilb1308.chatgpt.site/api/paypal/'+op,{method:'POST',credentials:'omit',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
  const value=await resp.json();if(!resp.ok){
    if(resp.status===403&&op==='service-session'){ppTicket='';try{sessionStorage.removeItem('gdf-paypal-service')}catch{}}
-   throw Error('Não foi possível confirmar o pagamento. Fale com a GDF com a referência do pedido.');
+   throw Error('Não foi possível confirmar o pagamento. Fale com a Jaguaretê com a referência do pedido.');
  }
  if(op==='verify'){ppTicket=value.ticket;try{sessionStorage.setItem('gdf-paypal-service',ppTicket)}catch{}}return value;
 }

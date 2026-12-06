@@ -28,8 +28,8 @@
        next.href=(app?'/invite/':'/minha-selecao/')+'?lang='+lang;next.textContent=tr(app?'Abrir o aplicativo':'Continuar para o atendimento');next.hidden=false;
        document.getElementById('app-instructions').hidden=!app;
      }else if(data.status==='pending'){again.hidden=false;draw('Aguardando confirmação do PayPal. Você pode consultar novamente.')}
-     else draw('Não foi possível confirmar o pagamento. Fale com a GDF com a referência do pedido.');
-   }catch(e){again.hidden=false;draw(e.message==='domestic_brl'?'Pague em reais se a sua conta PayPal é brasileira.':'Não foi possível confirmar o pagamento. Fale com a GDF com a referência do pedido.')}
+     else draw('Não foi possível confirmar o pagamento. Fale com a Jaguaretê com a referência do pedido.');
+   }catch(e){again.hidden=false;draw(e.message==='domestic_brl'?'Pague em reais se a sua conta PayPal é brasileira.':'Não foi possível confirmar o pagamento. Fale com a Jaguaretê com a referência do pedido.')}
    finally{running=false}
  }
  again.onclick=confirm;confirm();

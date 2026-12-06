@@ -619,9 +619,9 @@
   "en": "Ask about consultation terms",
   "es": "Consultar las condiciones de la consultoría"
  },
- "contato@giodefoz.com.br · +55 45 99989-6000": {
-  "en": "contato@giodefoz.com.br · +55 45 99989-6000",
-  "es": "contato@giodefoz.com.br · +55 45 99989-6000"
+ "Contato por e-mail · +55 45 99989-6000": {
+  "en": "Contact by email · +55 45 99989-6000",
+  "es": "Contacto por correo · +55 45 99989-6000"
  },
  "Links oficiais | Jaguaretê Dicas de Foz Consultoria": {
   "en": "Official links | Jaguaretê Dicas de Foz Consultoria",
@@ -699,9 +699,9 @@
   "en": "Gio Bernal · Foz do Iguaçu",
   "es": "Gio Bernal · Foz do Iguaçu"
  },
- "contato@giodefoz.com.br": {
-  "en": "contato@giodefoz.com.br",
-  "es": "contato@giodefoz.com.br"
+ "Contato por e-mail": {
+  "en": "Contact by email",
+  "es": "Contacto por correo"
  },
  "Minha seleção | Jaguaretê Dicas de Foz": {
   "en": "My selection · Jaguaretê Dicas de Foz",
@@ -799,9 +799,9 @@
   "en": "How your data is handled",
   "es": "Cómo se tratarán tus datos"
  },
- "Seus dados serão usados apenas para organizar o serviço contratado, com registro no ambiente Cloudflare da Jaguaretê Dicas de Foz. Ao enviar a mensagem, também serão tratados pelo WhatsApp/Meta. Informe somente idades das crianças e adaptações necessárias, sem documentos, cartões ou diagnósticos. Solicitações sobre dados: contato@giodefoz.com.br. Os registros de atendimento serão revisados em até 90 dias após a conclusão; comprovantes poderão ser mantidos para obrigações legais.": {
-  "en": "Your data is used only to organize the purchased service and stored in the Jaguaretê Dicas de Foz Cloudflare environment. When you send the message, WhatsApp/Meta also processes it. Provide only children’s ages and required adaptations, without documents, cards or diagnoses. Data requests: contato@giodefoz.com.br. Service records are reviewed within 90 days after completion; receipts may be retained for legal obligations.",
-  "es": "Tus datos se usan solo para organizar el servicio contratado y se registran en Cloudflare de Jaguaretê Dicas de Foz. Al enviar el mensaje, WhatsApp/Meta también los trata. Indica solo edades de niños y adaptaciones necesarias, sin documentos, tarjetas ni diagnósticos. Consultas: contato@giodefoz.com.br. Los registros se revisan hasta 90 días después de concluir; los comprobantes pueden conservarse por obligaciones legales."
+ "Seus dados serão usados apenas para organizar o serviço contratado, com registro no ambiente Cloudflare da Jaguaretê Dicas de Foz. Ao enviar a mensagem, também serão tratados pelo WhatsApp/Meta. Informe somente idades das crianças e adaptações necessárias, sem documentos, cartões ou diagnósticos. Solicitações sobre dados: o canal de privacidade abaixo. Os registros de atendimento serão revisados em até 90 dias após a conclusão; comprovantes poderão ser mantidos para obrigações legais.": {
+  "en": "Your data is used only to organize the purchased service and stored in the Jaguaretê Dicas de Foz Cloudflare environment. When you send the message, WhatsApp/Meta also processes it. Provide only children’s ages and required adaptations, without documents, cards or diagnoses. Data requests: the privacy contact below. Service records are reviewed within 90 days after completion; receipts may be retained for legal obligations.",
+  "es": "Tus datos se usan solo para organizar el servicio contratado y se registran en Cloudflare de Jaguaretê Dicas de Foz. Al enviar el mensaje, WhatsApp/Meta también los trata. Indica solo edades de niños y adaptaciones necesarias, sin documentos, tarjetas ni diagnósticos. Consultas: el contacto de privacidad de abajo. Los registros se revisan hasta 90 días después de concluir; los comprobantes pueden conservarse por obligaciones legales."
  },
  "Na primeira confirmação, sua seleção será registrada uma única vez por pedido. Revise antes de continuar. Para corrigir depois, fale com Gio.": {
   "en": "Your first confirmation records one selection per order. Review before continuing. Contact Gio for later corrections.",
@@ -1152,12 +1152,12 @@
   "es": "Acepto el precio y las condiciones de este servicio."
  },
  "O pagamento online está em configuração. Fale com a equipe antes de pagar.": {
-  "en": "We're setting up online payments. Contact GDF before paying.",
-  "es": "Estamos configurando los pagos en línea. Contacta con GDF antes de pagar."
+  "en": "We're setting up online payments. Contact Jaguaretê before paying.",
+  "es": "Estamos configurando los pagos en línea. Contacta con Jaguaretê antes de pagar."
  },
- "Falar com a GDF": {
-  "en": "Contact GDF",
-  "es": "Hablar con GDF"
+ "Falar com a Jaguaretê": {
+  "en": "Contact Jaguaretê",
+  "es": "Hablar con Jaguaretê"
  },
  "Voltar à compra": {
   "en": "Back to your purchase",
@@ -1191,9 +1191,9 @@
   "en": "Payment canceled. You can go back and try again.",
   "es": "Pago cancelado. Puedes volver e intentarlo de nuevo."
  },
- "Não foi possível confirmar o pagamento. Fale com a GDF com a referência do pedido.": {
-  "en": "We couldn't confirm your payment. Contact GDF with your order reference.",
-  "es": "No pudimos confirmar el pago. Contacta con GDF e indica la referencia de tu pedido."
+ "Não foi possível confirmar o pagamento. Fale com a Jaguaretê com a referência do pedido.": {
+  "en": "We couldn't confirm your payment. Contact Jaguaretê with your order reference.",
+  "es": "No pudimos confirmar el pago. Contacta con Jaguaretê e indica la referencia de tu pedido."
  },
  "Referência do pedido": {
   "en": "Order reference",
@@ -1963,9 +1963,9 @@
   "en": "The price is set in Brazilian reais. The US dollar amount is an estimate. Check the currency and total on Kiwify before paying.",
   "es": "El precio se fija en reales brasileños. El importe en dólares es aproximado. Revisa la moneda y el total en Kiwify antes de pagar."
  },
- "Após pagar, envie o número do pedido pelo WhatsApp da GDF para combinar o atendimento.": {
-  "en": "After paying, send your order number to GDF on WhatsApp to arrange your service.",
-  "es": "Después de pagar, envía tu número de pedido a GDF por WhatsApp para coordinar el servicio."
+ "Após pagar, envie o número do pedido pelo WhatsApp da Jaguaretê para combinar o atendimento.": {
+  "en": "After paying, send your order number to Jaguaretê on WhatsApp to arrange your service.",
+  "es": "Después de pagar, envía tu número de pedido a Jaguaretê por WhatsApp para coordinar el servicio."
  },
  "O preço é US$ 99. Confira o total na sua moeda antes de pagar.": {
   "en": "The price is US$99. Check the total in your currency before paying.",

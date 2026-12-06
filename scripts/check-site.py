@@ -73,7 +73,11 @@ def check():
         if slug != "app":
             assert any(part.startswith("R$ ") for part in page.text), slug
     assert "https://painel.giodefoz.com.br/api/stripe/livraria" in home.refs
+    legacy_brand = re.compile(r"gio[\s_.-]*(?:de[\s_.-]*)?foz|\bGDF\b(?!-)", re.I)
     for path,page in pages.items():
+        assert not any(legacy_brand.search(part) for part in page.text), path
+        assert any(tag == "link" and attrs.get("rel") == "icon" and attrs.get("href") == "/assets/jaguarete-avatar.webp" for tag, attrs in page.tags), path
+        assert not any("instagram.com/giodefoz" in ref for ref in page.refs), path
         assert not any("pay.kiwify" in ref.lower() for ref in page.refs), path
         if path.relative_to(SITE).as_posix() not in {
             "roteiros/foz-sem-carro/index.html",
@@ -108,6 +112,13 @@ def check():
     packs={f.stem:json.loads(f.read_text()) for f in (SITE/"locales").glob("*.json")}
     assert set(packs)==LANGUAGES
     assert len(translations)>340 and all(set(pack)==set(translations) and all(isinstance(v,str) and v.strip() for v in pack.values()) for pack in packs.values())
+    for filename in [SITE/"languages.json", *(SITE/"locales").glob("*.json")]:
+        content = filename.read_text()
+        assert not legacy_brand.search(content) and "GDF" not in content, filename
+    contacts = (SITE / "_worker.js").read_text().split("const internationalTheo=", 1)[1].splitlines()[0]
+    assert "GDF" not in contacts, "Chat international contact labels"
+    for name in ["gio-de-foz-marca.webp", "logo_gio_de_foz.webp"]:
+        assert (SITE/"assets"/name).read_bytes() == (SITE/"assets/jaguarete-avatar.webp").read_bytes()
     routes = json.loads((SITE / "_routes.json").read_text())
     assert "/api/*" in routes["include"]
     print(f"{len(pages)} páginas, {len(trips)} passeios, ofertas digitais Stripe e pedidos anteriores, preços em USD/BRL, dez idiomas e consultoria por contrato validados.")
