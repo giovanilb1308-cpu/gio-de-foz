@@ -1,2014 +1,2366 @@
 {
- "Ir para o conteúdo": {
-  "en": "Skip to content",
-  "es": "Ir al contenido"
- },
- "Planeje sua viagem para Foz do Iguaçu com roteiros personalizados, passeios e consultoria turística Jaguaretê Dicas de Foz.": {
-  "en": "Plan your trip to Foz do Iguaçu with tailor-made itineraries, tours and travel advice from Jaguaretê Dicas de Foz.",
-  "es": "Planifica tu viaje a Foz do Iguaçu con itinerarios a medida, excursiones y asesoramiento de Jaguaretê Dicas de Foz."
- },
- "Jaguaretê Dicas de Foz | Roteiros e experiências": {
-  "en": "Jaguaretê Dicas de Foz | Itineraries and experiences",
-  "es": "Jaguaretê Dicas de Foz | Itinerarios y experiencias"
- },
- "Jaguaretê Dicas de Foz: logomarca e fotografia": {
-  "en": "Jaguaretê Dicas de Foz logo and photo",
-  "es": "Logotipo y fotografía de Jaguaretê Dicas de Foz"
- },
- "Navegação principal": {
-  "en": "Main navigation",
-  "es": "Navegación principal"
- },
- "Serviços": {
-  "en": "Services",
-  "es": "Servicios"
- },
- "Passeios": {
-  "en": "Experiences",
-  "es": "Paseos"
- },
- "Como funciona": {
-  "en": "How it works",
-  "es": "Cómo funciona"
- },
- "Comunidade": {
-  "en": "Community",
-  "es": "Comunidad"
- },
- "Concierge em Foz do Iguaçu": {
-  "en": "Your concierge in Foz do Iguaçu",
-  "es": "Tu concierge en Foz do Iguaçu"
- },
- "Sua viagem a Foz, no seu ritmo.": {
-  "en": "Foz do Iguaçu at your own pace.",
-  "es": "Tu viaje a Foz, a tu ritmo."
- },
- "Escolha um roteiro em PDF, converse comigo por vídeo ou tenha orientação durante a viagem.": {
-  "en": "Choose a PDF itinerary, meet me by video or get guidance during your trip.",
-  "es": "Elige un itinerario en PDF, habla conmigo por videollamada o recibe orientación durante el viaje."
- },
- "Comparar serviços": {
-  "en": "Compare services",
-  "es": "Comparar servicios"
- },
- "Explorar passeios": {
-  "en": "Explore activities",
-  "es": "Explorar paseos"
- },
- "Planeje do seu jeito": {
-  "en": "Plan your way",
-  "es": "Planifica a tu manera"
- },
- "Nossos serviços para sua próxima viagem": {
-  "en": "Our services for your next trip",
-  "es": "Nuestros servicios para tu próximo viaje"
- },
- "Do roteiro sob medida à orientação para cruzar a fronteira. Escolha o serviço que faz sentido para sua viagem. A contratação é feita antes do atendimento.": {
-  "en": "From a tailored itinerary to border-crossing guidance. Choose the service that suits your trip. Services are purchased before personalized assistance begins.",
-  "es": "Desde un itinerario a medida hasta orientación para cruzar la frontera. Elige el servicio adecuado para tu viaje. La contratación se realiza antes de la atención personalizada."
- },
- "Paisagem de Foz do Iguaçu para roteiro personalizado": {
-  "en": "Foz do Iguaçu scenery for a tailor-made itinerary",
-  "es": "Paisaje de Foz do Iguaçu para un itinerario personalizado"
- },
- "Roteiro personalizado em PDF": {
-  "en": "Personalized PDF itinerary",
-  "es": "Itinerario personalizado en PDF"
- },
- "Selecione seus passeios e receba um planejamento conforme seu tempo, interesses e perfil.": {
-  "en": "Select your experiences and receive a plan tailored to your time, interests and travel style.",
-  "es": "Selecciona tus paseos y recibe una planificación según tu tiempo, intereses y perfil."
- },
- "pelo planejamento": {
-  "en": "for planning",
-  "es": "por la planificación"
- },
- "Consultoria turística online": {
-  "en": "Online travel consultation",
-  "es": "Consultoría turística online"
- },
- "Uma videochamada individual de até 1 hora para tirar dúvidas e planejar sua viagem.": {
-  "en": "An individual video call of up to 1 hour to answer questions and plan your trip.",
-  "es": "Una videollamada individual de hasta 1 hora para aclarar dudas y planificar tu viaje."
- },
- "Consultar horários e contrato": {
-  "en": "Ask about times and the contract",
-  "es": "Consultar horarios y contrato"
- },
- "Assessoria durante a viagem": {
-  "en": "Support during your trip",
-  "es": "Asesoría durante el viaje"
- },
- "Orientação remota por WhatsApp durante até cinco dias consecutivos, conforme condições contratadas.": {
-  "en": "Remote guidance via WhatsApp for up to five consecutive days, under the agreed service conditions.",
-  "es": "Orientación remota por WhatsApp durante hasta cinco días consecutivos, según las condiciones contratadas."
- },
- "Contratar assessoria": {
-  "en": "Book travel support",
-  "es": "Contratar asesoría"
- },
- "Planejamento de grupos e excursões": {
-  "en": "Group and excursion planning",
-  "es": "Planificación de grupos y excursiones"
- },
- "Grupos e excursões": {
-  "en": "Groups and excursions",
-  "es": "Grupos y excursiones"
- },
- "Análise inicial de opções de roteiro, hospedagem e logística. Serviços adicionais sob orçamento.": {
-  "en": "Initial review of itinerary, accommodation and logistics options. Additional services are quoted separately.",
-  "es": "Análisis inicial de opciones de itinerario, alojamiento y logística. Servicios adicionales con presupuesto aparte."
- },
- "Planejar meu grupo": {
-  "en": "Plan my group trip",
-  "es": "Planificar mi grupo"
- },
- "Surpresa romântica em hotel": {
-  "en": "Romantic surprise at a hotel",
-  "es": "Sorpresa romántica en un hotel"
- },
- "Momentos especiais em hotéis": {
-  "en": "Special moments at hotels",
-  "es": "Momentos especiales en hoteles"
- },
- "Ideias para experiências românticas e celebrações. Execução e itens são cobrados à parte, conforme disponibilidade.": {
-  "en": "Ideas for romantic experiences and celebrations. Arrangements and items are charged separately, subject to availability.",
-  "es": "Ideas para experiencias románticas y celebraciones. La ejecución y los artículos se cobran aparte, según disponibilidad."
- },
- "Planejar surpresa": {
-  "en": "Plan a surprise",
-  "es": "Planificar una sorpresa"
- },
- "Documentos para Argentina e Paraguai": {
-  "en": "Documents for Argentina and Paraguay",
-  "es": "Documentos para Argentina y Paraguay"
- },
- "Guia informativo sobre documentação, crianças, autorizações e orientações para viagens internacionais.": {
-  "en": "An information guide covering documents, children, authorizations and international travel guidance.",
-  "es": "Guía informativa sobre documentos, menores, autorizaciones y orientación para viajes internacionales."
- },
- "Comprar guia": {
-  "en": "Buy the guide",
-  "es": "Comprar la guía"
- },
- "Conhecimento local": {
-  "en": "Local knowledge",
-  "es": "Conocimiento local"
- },
- "Foz tem muito mais para descobrir.": {
-  "en": "There is so much more to discover in Foz.",
-  "es": "Foz tiene mucho más por descubrir."
- },
- "Sou Gio Bernal, profundo conhecedor do turismo de Foz do Iguaçu, com mais de dez anos de experiência no destino. Roteiros feitos para seu estilo, com atenção aos detalhes e às experiências que realmente combinam com sua viagem.": {
-  "en": "I am Gio Bernal, with in-depth knowledge of tourism in Foz do Iguaçu and over ten years of experience in the destination. Itineraries shaped around your style, with attention to detail and experiences that suit your trip.",
-  "es": "Soy Gio Bernal, profundo conocedor del turismo de Foz do Iguaçu, con más de diez años de experiencia en el destino. Itinerarios a tu medida, con atención a los detalles y a las experiencias que combinan con tu viaje."
- },
- "Explorar catálogo de passeios": {
-  "en": "Explore the tour catalog",
-  "es": "Explorar el catálogo de excursiones"
- },
- "Simples e transparente": {
-  "en": "Simple and transparent",
-  "es": "Simple y transparente"
- },
- "Como contratar em 3 passos": {
-  "en": "How to book in 3 steps",
-  "es": "Cómo contratar en 3 pasos"
- },
- "Explore o catálogo": {
-  "en": "Explore the catalog",
-  "es": "Explora el catálogo"
- },
- "Confira as experiências, os valores de referência e as informações de cada passeio. Para um planejamento personalizado, escolha um dos serviços de Gio.": {
-  "en": "Explore experiences, indicative prices and details for each outing. For a personal itinerary, choose one of Gio’s services.",
-  "es": "Explora experiencias, precios orientativos y detalles de cada paseo. Para un plan personalizado, elige uno de los servicios de Gio."
- },
- "Contrate e pague": {
-  "en": "Book and pay",
-  "es": "Contrata y paga"
- },
- "Consulte os valores e as condições de cada serviço. Para a videochamada, peça a Gio o contrato e os horários disponíveis.": {
-  "en": "Check the price and terms of each service. For a video call, ask Gio for the contract and available times.",
-  "es": "Consulta los precios y condiciones de cada servicio. Para una videollamada, pídele a Gio el contrato y los horarios disponibles."
- },
- "Receba as orientações": {
-  "en": "Get your next steps",
-  "es": "Recibe las indicaciones"
- },
- "Siga as instruções enviadas após a confirmação do pagamento para receber o material, enviar sua seleção ou combinar o atendimento.": {
-  "en": "After payment is confirmed, follow the instructions to receive your material, send your selection or arrange your consultation.",
-  "es": "Tras la confirmación del pago, sigue las instrucciones para recibir el material, enviar tu selección o coordinar la atención."
- },
- "Experiências para sua viagem": {
-  "en": "Experiences for your trip",
-  "es": "Experiencias para tu viaje"
- },
- "Explore nosso catálogo de passeios": {
-  "en": "Explore our tour catalog",
-  "es": "Explora nuestro catálogo de excursiones"
- },
- "Escolha os passeios de que mais gosta e guarde sua seleção. Se quiser um roteiro personalizado, contrate o planejamento em PDF.": {
-  "en": "Choose the experiences you like and save your selection. For a tailored itinerary, book the PDF planning service.",
-  "es": "Elige los paseos que te interesan y guarda tu selección. Para un itinerario a medida, contrata el servicio de planificación en PDF."
- },
- "Abrir catálogo de passeios →": {
-  "en": "Open the tour catalog →",
-  "es": "Abrir el catálogo de excursiones →"
- },
- "Já pagou? Acesse o formulário Minha seleção pelo link enviado após a compra. A liberação depende da confirmação do pedido.": {
-  "en": "Already paid? Open My Selection using the link sent after your purchase. The form becomes available once your order is confirmed.",
-  "es": "¿Ya pagaste? Abre Mi selección desde el enlace que recibiste después de la compra. El formulario estará disponible cuando se confirme el pedido."
- },
- "Argentina e Paraguai": {
-  "en": "Argentina and Paraguay",
-  "es": "Argentina y Paraguay"
- },
- "Viaje preparado para cruzar a fronteira": {
-  "en": "Be prepared to cross the border",
-  "es": "Viaja preparado para cruzar la frontera"
- },
- "Orientações para quem planeja visitar a Argentina ou o Paraguai, com atenção a documentos e viagens com crianças.": {
-  "en": "Guidance on visiting Argentina or Paraguay, including documents and travelling with children.",
-  "es": "Orientación para visitar Argentina o Paraguay, con información sobre documentos y viajes con niños."
- },
- "Após a confirmação do pagamento, receba por e-mail as orientações para acessar seu material. As exigências de entrada devem ser verificadas junto às autoridades competentes.": {
-  "en": "After payment confirmation, receive access instructions by email. Entry requirements must be checked with the relevant authorities.",
-  "es": "Tras confirmar el pago, recibe por correo las instrucciones de acceso. Los requisitos de entrada deben verificarse con las autoridades competentes."
- },
- "Um olhar local, novas descobertas": {
-  "en": "A local perspective, new discoveries",
-  "es": "Una mirada local, nuevos descubrimientos"
- },
- "Comunidade Jaguaretê Dicas de Foz": {
-  "en": "Jaguaretê Dicas de Foz Community",
-  "es": "Comunidad Jaguaretê Dicas de Foz"
- },
- "Foz tem mais do que aparece nos roteiros. Descubra comigo. Turistas e moradores de Foz estão convidados a participar do nosso grupo no WhatsApp e acompanhar indicações de hospedagem, passeios e experiências.": {
-  "en": "Foz has more to offer than the usual itineraries. Discover it with me. Visitors and locals are invited to join our WhatsApp group for accommodation, sightseeing and experience suggestions.",
-  "es": "Foz tiene más de lo que aparece en los itinerarios. Descúbrelo conmigo. Turistas y residentes están invitados a nuestro grupo de WhatsApp para conocer sugerencias de alojamiento, paseos y experiencias."
- },
- "Entre na Comunidade Jaguaretê Dicas de Foz e fique por dentro das novidades do destino.": {
-  "en": "Join the Jaguaretê Dicas de Foz community and keep up with destination news.",
-  "es": "Únete a la Comunidad Jaguaretê Dicas de Foz y conoce las novedades del destino."
- },
- "Participar da comunidade": {
-  "en": "Join the community",
-  "es": "Unirme a la comunidad"
- },
- "Acompanhar no Instagram →": {
-  "en": "Follow us on Instagram →",
-  "es": "Seguir en Instagram →"
- },
- "A comunidade compartilha conteúdo e inspiração. Orientações e roteiros personalizados são serviços pagos.": {
-  "en": "The community shares content and inspiration. Personalized guidance and itineraries are paid services.",
-  "es": "La comunidad comparte contenido e inspiración. La orientación y los itinerarios personalizados son servicios pagos."
- },
- "Sua opinião importa": {
-  "en": "Your opinion matters",
-  "es": "Tu opinión importa"
- },
- "Conte como foi sua experiência.": {
-  "en": "Tell us about your experience.",
-  "es": "Cuéntanos cómo fue tu experiencia."
- },
- "Avalie a Jaguaretê Dicas de Foz no Google e ajude outras pessoas a conhecerem nosso trabalho.": {
-  "en": "Review Jaguaretê Dicas de Foz on Google and help others discover our work.",
-  "es": "Evalúa a Jaguaretê Dicas de Foz en Google y ayuda a otras personas a conocer nuestro trabajo."
- },
- "Avaliar no Google →": {
-  "en": "Review on Google →",
-  "es": "Evaluar en Google →"
- },
- "Roteiros personalizados • Turismo em Foz do Iguaçu": {
-  "en": "Personalized itineraries • Tourism in Foz do Iguaçu",
-  "es": "Itinerarios personalizados • Turismo en Foz do Iguaçu"
- },
- "Contratar atendimento com o Gio": {
-  "en": "Book a service with Gio",
-  "es": "Contratar un servicio con Gio"
- },
- "Serviços de consultoria e planejamento. Ingressos e serviços de terceiros são contratados separadamente.": {
-  "en": "Consultation and planning services. Tickets and third-party services are purchased separately.",
-  "es": "Servicios de consultoría y planificación. Las entradas y los servicios de terceros se contratan por separado."
- },
- "Assessoria durante a viagem | Jaguaretê Dicas de Foz": {
-  "en": "On-trip support · Jaguaretê Dicas de Foz",
-  "es": "Asistencia durante el viaje · Jaguaretê Dicas de Foz"
- },
- "← Serviços": {
-  "en": "← Services",
-  "es": "← Servicios"
- },
- "Valor do serviço": {
-  "en": "Service price",
-  "es": "Precio del servicio"
- },
- "Li e aceito o escopo e o preço deste serviço.": {
-  "en": "I have read and accept the scope and price of this service.",
-  "es": "He leído y acepto el alcance y el precio de este servicio."
- },
- "Tirar uma dúvida com Gio": {
-  "en": "Ask Gio a question",
-  "es": "Consultar a Gio"
- },
- "Roteiro personalizado em PDF | Jaguaretê Dicas de Foz": {
-  "en": "Personalized PDF itinerary · Jaguaretê Dicas de Foz",
-  "es": "Itinerario personalizado en PDF · Jaguaretê Dicas de Foz"
- },
- "Grupos e excursões | Jaguaretê Dicas de Foz": {
-  "en": "Groups and excursions · Jaguaretê Dicas de Foz",
-  "es": "Grupos y excursiones · Jaguaretê Dicas de Foz"
- },
- "Momentos especiais em hotéis | Jaguaretê Dicas de Foz": {
-  "en": "Special occasions at hotels · Jaguaretê Dicas de Foz",
-  "es": "Momentos especiales en hoteles · Jaguaretê Dicas de Foz"
- },
- "Documentos para Argentina e Paraguai | Jaguaretê Dicas de Foz": {
-  "en": "Travel documents for Argentina and Paraguay · Jaguaretê Dicas de Foz",
-  "es": "Documentos para viajar a Argentina y Paraguay · Jaguaretê Dicas de Foz"
- },
- "Consultoria turística online | Jaguaretê Dicas de Foz": {
-  "en": "Online travel consultation | Jaguaretê Dicas de Foz",
-  "es": "Consultoría turística en línea | Jaguaretê Dicas de Foz"
- },
- "Planeje sua viagem a Foz em uma videochamada individual de até 1 hora. Consulte o contrato e os horários com Gio.": {
-  "en": "Plan your trip to Foz in a one-to-one video call of up to one hour. Ask Gio about the contract and available times.",
-  "es": "Planifica tu viaje a Foz en una videollamada individual de hasta una hora. Consulta con Gio el contrato y los horarios disponibles."
- },
- "A consultoria é uma videochamada individual de até 1 hora para planejar sua viagem a Foz do Iguaçu.": {
-  "en": "A private video call of up to one hour to plan your trip to Foz do Iguaçu.",
-  "es": "Una videollamada individual de hasta una hora para planificar tu viaje a Foz do Iguaçu."
- },
- "Consulte o contrato e os horários com Gio antes de pagar.": {
-  "en": "Ask Gio for the contract and available times before paying.",
-  "es": "Pídele a Gio el contrato y los horarios disponibles antes de pagar."
- },
- "Pedir o contrato pelo WhatsApp": {
-  "en": "Request the contract on WhatsApp",
-  "es": "Pedir el contrato por WhatsApp"
- },
- "Contrato e pagamento": {
-  "en": "Contract and payment",
-  "es": "Contrato y pago"
- },
- "Ler o contrato em PDF": {
-  "en": "Read the contract PDF",
-  "es": "Leer el contrato en PDF"
- },
- "Nome completo": {
-  "en": "Full name",
-  "es": "Nombre completo"
- },
- "E-mail": {
-  "en": "Email",
-  "es": "Correo electrónico"
- },
- "WhatsApp com DDD e país": {
-  "en": "WhatsApp with area and country codes",
-  "es": "WhatsApp con código de área y país"
- },
- "Os dados identificam seu aceite e permitem que Gio entre em contato sobre a consultoria.": {
-  "en": "Your details identify your acceptance and allow Gio to contact you about the consultation.",
-  "es": "Tus datos identifican tu aceptación y permiten que Gio te contacte sobre la consultoría."
- },
- "Registrar aceite": {
-  "en": "Record acceptance",
-  "es": "Registrar aceptación"
- },
- "Sua referência de aceite": {
-  "en": "Your acceptance reference",
-  "es": "Tu referencia de aceptación"
- },
- "Baixar comprovante do aceite": {
-  "en": "Download acceptance receipt",
-  "es": "Descargar comprobante de aceptación"
- },
- "Pedir por e-mail": {
-  "en": "Request by email",
-  "es": "Pedir por correo electrónico"
- },
- "Explore passeios, gastronomia e transportes em Foz do Iguaçu. Busque por nome e selecione suas experiências com Jaguaretê Dicas de Foz.": {
-  "en": "Explore tours, dining and transportation in Foz do Iguaçu. Search by name and choose your experiences with Jaguaretê Dicas de Foz.",
-  "es": "Explora excursiones, gastronomía y transporte en Foz do Iguaçu. Busca por nombre y elige tus experiencias con Jaguaretê Dicas de Foz."
- },
- "Passeios em Foz | Jaguaretê Dicas de Foz": {
-  "en": "Experiences in Foz | Jaguaretê Dicas de Foz",
-  "es": "Paseos en Foz | Jaguaretê Dicas de Foz"
- },
- "Principal": {
-  "en": "Main",
-  "es": "Principal"
- },
- "Site oficial →": {
-  "en": "Official website →",
-  "es": "Sitio oficial →"
- },
- "Explorar": {
-  "en": "Explore",
-  "es": "Explorar"
- },
- "Minha seleção": {
-  "en": "My selection",
-  "es": "Mi selección"
- },
- "O destino, do seu jeito": {
-  "en": "The destination, your way",
-  "es": "El destino, a tu manera"
- },
- "O que você quer": {
-  "en": "What would you like",
-  "es": "¿Qué quieres"
- },
- "viver em Foz?": {
-  "en": "to experience in Foz?",
-  "es": "vivir en Foz?"
- },
- "Encontre uma experiência, consulte os detalhes e salve seus favoritos. Depois, encaminhe sua seleção para a contratação do planejamento personalizado.": {
-  "en": "Find an experience, check the details and save your favourites. Then forward your selection to purchase personalized planning.",
-  "es": "Encuentra una experiencia, consulta los detalles y guarda tus favoritos. Después, envía tu selección para contratar la planificación personalizada."
- },
- "Encontrar passeios": {
-  "en": "Find experiences",
-  "es": "Encontrar paseos"
- },
- "Busque por Cataratas, barco, jantar…": {
-  "en": "Search for waterfalls, boat rides, dinner…",
-  "es": "Busca cataratas, barco, cena…"
- },
- "Buscar passeios": {
-  "en": "Search experiences",
-  "es": "Buscar paseos"
- },
- "Ordenar passeios": {
-  "en": "Sort experiences",
-  "es": "Ordenar paseos"
- },
- "Destaques": {
-  "en": "Highlights",
-  "es": "Destacados"
- },
- "Nome: A a Z": {
-  "en": "Name: A to Z",
-  "es": "Nombre: A a Z"
- },
- "Menor valor": {
-  "en": "Lowest price",
-  "es": "Menor precio"
- },
- "Só selecionados": {
-  "en": "Selected only",
-  "es": "Solo seleccionados"
- },
- "Categorias": {
-  "en": "Categories",
-  "es": "Categorías"
- },
- "Mostrar mais experiências": {
-  "en": "Show more experiences",
-  "es": "Mostrar más experiencias"
- },
- "Ative o JavaScript para consultar o catálogo e selecionar passeios.": {
-  "en": "Enable JavaScript to view the catalog and select tours.",
-  "es": "Activa JavaScript para consultar el catálogo y seleccionar excursiones."
- },
- "Tudo reunido em um lugar": {
-  "en": "Everything in one place",
-  "es": "Todo reunido en un lugar"
- },
- "Toque em um item para retirá-lo. Sua seleção fica salva neste navegador.": {
-  "en": "Tap an item to remove it. Your selection is saved in this browser.",
-  "es": "Toca un elemento para quitarlo. Tu selección se guarda en este navegador."
- },
- "Enviar minha seleção →": {
-  "en": "Forward selection to the concierge →",
-  "es": "Enviar selección al concierge →"
- },
- "Já contratei: confirmar pedido": {
-  "en": "Already purchased: confirm order",
-  "es": "Ya contraté: confirmar pedido"
- },
- "Copiar seleção": {
-  "en": "Copy selection",
-  "es": "Copiar selección"
- },
- "Limpar seleção": {
-  "en": "Clear selection",
-  "es": "Borrar selección"
- },
- "Selecionar não efetua compra nem reserva. Valores de referência preservados do catálogo de novembro de 2026, sujeitos à confirmação de tarifa, inclusões e disponibilidade. Ingressos e transportes podem ser vendidos separadamente.": {
-  "en": "Selecting does not make a purchase or reservation. Reference prices from the November 2026 catalogue are subject to confirmation of rates, inclusions and availability. Tickets and transport may be sold separately.",
-  "es": "Seleccionar no realiza una compra ni una reserva. Los precios de referencia del catálogo de noviembre de 2026 están sujetos a confirmación de tarifa, inclusiones y disponibilidad. Entradas y transportes pueden venderse por separado."
- },
- "Site oficial": {
-  "en": "Official website",
-  "es": "Sitio oficial"
- },
- "Comunidade Jaguaretê Dicas de Foz no WhatsApp": {
-  "en": "Jaguaretê Dicas de Foz community on WhatsApp",
-  "es": "Comunidad Jaguaretê Dicas de Foz en WhatsApp"
- },
- "Fotografias e dados preservados do catálogo fornecido.": {
-  "en": "Photographs and details retained from the supplied catalogue.",
-  "es": "Fotografías y datos conservados del catálogo proporcionado."
- },
- "Fechar ×": {
-  "en": "Close ×",
-  "es": "Cerrar ×"
- },
- "Fale com o Gio | Jaguaretê Dicas de Foz": {
-  "en": "Contact Gio | Jaguaretê Dicas de Foz",
-  "es": "Habla con Gio | Jaguaretê Dicas de Foz"
- },
- "Veja os serviços e fale diretamente com Jaguaretê Dicas de Foz pelo WhatsApp ou e-mail.": {
-  "en": "Explore our services and contact Jaguaretê Dicas de Foz directly by WhatsApp or email.",
-  "es": "Consulta los servicios y habla directamente con Jaguaretê Dicas de Foz por WhatsApp o correo electrónico."
- },
- "Voltar ao site": {
-  "en": "Back to the website",
-  "es": "Volver al sitio"
- },
- "Como posso ajudar?": {
-  "en": "How can I help?",
-  "es": "¿Cómo puedo ayudarte?"
- },
- "Escolha seu serviço ou fale comigo pelo WhatsApp. Se preferir, envie um e-mail.": {
-  "en": "Choose a service or contact me on WhatsApp. You can also send an email.",
-  "es": "Elige un servicio o escríbeme por WhatsApp. También puedes enviar un correo."
- },
- "Falar com o Gio no WhatsApp →": {
-  "en": "Chat with Gio on WhatsApp →",
-  "es": "Hablar con Gio por WhatsApp →"
- },
- "Enviar e-mail": {
-  "en": "Send an email",
-  "es": "Enviar correo"
- },
- "Foz tem mais do que aparece nos roteiros. Descubra comigo.": {
-  "en": "There’s more to Foz than the usual itineraries. Come discover it with me.",
-  "es": "Foz tiene mucho más de lo que aparece en los itinerarios. Descúbrelo conmigo."
- },
- "Quero ficar por dentro →": {
-  "en": "Keep me in the loop →",
-  "es": "Quiero estar al tanto →"
- },
- "Sua seleção de passeios está pronta.": {
-  "en": "Your experience selection is ready.",
-  "es": "Tu selección de paseos está lista."
- },
- "Conferir seleção": {
-  "en": "Review selection",
-  "es": "Revisar selección"
- },
- "A seleção será incluída na mensagem. Revise e envie no aplicativo escolhido.": {
-  "en": "Your selection will be included in the message. Review and send it in your chosen app.",
-  "es": "La selección se incluirá en el mensaje. Revísalo y envíalo en la aplicación elegida."
- },
- "Consultoria online": {
-  "en": "Online consultation",
-  "es": "Consultoría online"
- },
- "Videochamada individual de até 1 hora.": {
-  "en": "Individual video call of up to 1 hour.",
-  "es": "Videollamada individual de hasta 1 hora."
- },
- "Roteiro em PDF": {
-  "en": "PDF itinerary",
-  "es": "Itinerario en PDF"
- },
- "Planejamento conforme seu perfil, tempo e orçamento.": {
-  "en": "Planning based on your profile, time and budget.",
-  "es": "Planificación según tu perfil, tiempo y presupuesto."
- },
- "Ver e contratar →": {
-  "en": "View details and book →",
-  "es": "Ver detalles y contratar →"
- },
- "Assessoria na viagem": {
-  "en": "Travel support",
-  "es": "Asistencia durante el viaje"
- },
- "Suporte pelo WhatsApp por até 5 dias.": {
-  "en": "WhatsApp support for up to 5 days.",
-  "es": "Asistencia por WhatsApp durante hasta 5 días."
- },
- "Consulta e planejamento inicial.": {
-  "en": "Initial consultation and planning.",
-  "es": "Consulta y planificación inicial."
- },
- "Momentos Especiais": {
-  "en": "Special occasions",
-  "es": "Momentos especiales"
- },
- "Planejamento inicial. Execução sob orçamento e autorização do hotel.": {
-  "en": "Initial planning. Execution subject to a quote and hotel permission.",
-  "es": "Planificación inicial. Ejecución sujeta a presupuesto y autorización del hotel."
- },
- "Guia de documentos": {
-  "en": "Document guide",
-  "es": "Guía de documentos"
- },
- "Informações para viagens à Argentina e ao Paraguai.": {
-  "en": "Information for trips to Argentina and Paraguay.",
-  "es": "Información para viajes a Argentina y Paraguay."
- },
- "Os serviços personalizados começam após a confirmação do pagamento. Ingressos, hospedagem, transporte e fornecedores são contratados separadamente.": {
-  "en": "Personalized services start after payment confirmation. Tickets, accommodation, transport and suppliers are contracted separately.",
-  "es": "Los servicios personalizados comienzan tras confirmar el pago. Entradas, alojamiento, transporte y proveedores se contratan por separado."
- },
- "Consultar condições da consultoria": {
-  "en": "Ask about consultation terms",
-  "es": "Consultar las condiciones de la consultoría"
- },
- "Contato por e-mail · +55 45 99989-6000": {
-  "en": "Contact by email · +55 45 99989-6000",
-  "es": "Contacto por correo · +55 45 99989-6000"
- },
- "Links oficiais | Jaguaretê Dicas de Foz Consultoria": {
-  "en": "Official links | Jaguaretê Dicas de Foz Consultoria",
-  "es": "Enlaces oficiales | Jaguaretê Dicas de Foz Consultoria"
- },
- "Serviços, passeios, roteiro personalizado e atendimento comercial da Jaguaretê Dicas de Foz Consultoria.": {
-  "en": "Services, tours, personalized itineraries and sales support from Jaguaretê Dicas de Foz Consultoria.",
-  "es": "Servicios, excursiones, itinerarios personalizados y atención comercial de Jaguaretê Dicas de Foz Consultoria."
- },
- "Consultoria · conhecimento local": {
-  "en": "Consultation · local knowledge",
-  "es": "Consultoría · conocimiento local"
- },
- "Foz tem mais do que aparece nos roteiros.": {
-  "en": "Foz has more than the usual itineraries reveal.",
-  "es": "Foz tiene más de lo que muestran los itinerarios."
- },
- "Conheça o destino com um olhar local.": {
-  "en": "Discover the destination through local eyes.",
-  "es": "Conoce el destino con una mirada local."
- },
- "Escolher passeios e experiências": {
-  "en": "Choose tours and experiences",
-  "es": "Elegir paseos y experiencias"
- },
- "Explore o catálogo e reúna sua seleção": {
-  "en": "Explore the catalogue and make your selection",
-  "es": "Explora el catálogo y reúne tu selección"
- },
- "Solicitar roteiro em PDF": {
-  "en": "Order a PDF itinerary",
-  "es": "Solicitar itinerario en PDF"
- },
- "Conhecer todos os serviços": {
-  "en": "Explore all services",
-  "es": "Conocer todos los servicios"
- },
- "Compare opções, valores e condições": {
-  "en": "Compare options, prices and conditions",
-  "es": "Compara opciones, precios y condiciones"
- },
- "Falar com o Gio": {
-  "en": "Contact Gio",
-  "es": "Hablar con Gio"
- },
- "Atendimento direto por WhatsApp ou e-mail": {
-  "en": "Direct contact via WhatsApp or email",
-  "es": "Atención directa por WhatsApp o correo"
- },
- "Quero ficar por dentro das novidades e experiências em Foz": {
-  "en": "Keep up with news and experiences in Foz",
-  "es": "Conoce las novedades y experiencias de Foz"
- },
- "Acompanhar no Instagram": {
-  "en": "Follow on Instagram",
-  "es": "Seguir en Instagram"
- },
- "Perfil fechado · peça para seguir e descubra Foz pelo meu olhar": {
-  "en": "Private profile · request to follow and discover Foz through my eyes",
-  "es": "Perfil privado · solicita seguirme y descubre Foz desde mi mirada"
- },
- "Visitar o site oficial": {
-  "en": "Visit the official website",
-  "es": "Visitar el sitio oficial"
- },
- "Foz do Iguaçu, no seu ritmo": {
-  "en": "Foz do Iguaçu, at your pace",
-  "es": "Foz do Iguaçu, a tu ritmo"
- },
- "Consultoria e planejamento personalizados são serviços pagos. Comunidade no WhatsApp e conteúdo no Instagram.": {
-  "en": "Personalized consultation and planning are paid services. Community on WhatsApp and content on Instagram.",
-  "es": "La consultoría y planificación personalizadas son servicios de pago. Comunidad en WhatsApp y contenido en Instagram."
- },
- "Gio Bernal · Foz do Iguaçu": {
-  "en": "Gio Bernal · Foz do Iguaçu",
-  "es": "Gio Bernal · Foz do Iguaçu"
- },
- "Contato por e-mail": {
-  "en": "Contact by email",
-  "es": "Contacto por correo"
- },
- "Minha seleção | Jaguaretê Dicas de Foz": {
-  "en": "My selection · Jaguaretê Dicas de Foz",
-  "es": "Mi selección · Jaguaretê Dicas de Foz"
- },
- "Catálogo de passeios": {
-  "en": "Tour catalog",
-  "es": "Catálogo de excursiones"
- },
- "Seu próximo passo": {
-  "en": "Your next step",
-  "es": "Tu próximo paso"
- },
- "Confirme seu pedido para organizar os detalhes do atendimento.": {
-  "en": "Confirm your order to organize your service details.",
-  "es": "Confirma tu pedido para organizar los detalles de tu atención."
- },
- "Consulte o comprovante da compra": {
-  "en": "Check your purchase receipt",
-  "es": "Consulta el comprobante de compra"
- },
- "E-mail utilizado na compra": {
-  "en": "Email used for your purchase",
-  "es": "Correo utilizado en la compra"
- },
- "Confirmar meu pedido": {
-  "en": "Confirm my order",
-  "es": "Confirmar mi pedido"
- },
- "O formulário só será liberado após a consulta do pagamento aprovado. Pix ou boleto gerado ainda não significa pagamento confirmado.": {
-  "en": "The form is unlocked only after approved payment is verified. A generated Pix or payment slip is not confirmation of payment.",
-  "es": "El formulario solo se habilita al verificar el pago aprobado. Generar Pix o boleto no confirma el pago."
- },
- "Preciso de ajuda com meu pedido": {
-  "en": "I need help with my order",
-  "es": "Necesito ayuda con mi pedido"
- },
- "Serviço contratado": {
-  "en": "Purchased service",
-  "es": "Servicio contratado"
- },
- "E-mail para contato": {
-  "en": "Contact email",
-  "es": "Correo de contacto"
- },
- "Datas e participantes": {
-  "en": "Dates and travelers",
-  "es": "Fechas y participantes"
- },
- "Data de chegada": {
-  "en": "Arrival date",
-  "es": "Fecha de llegada"
- },
- "Data de saída": {
-  "en": "Departure date",
-  "es": "Fecha de salida"
- },
- "Quantidade de adultos": {
-  "en": "Number of adults",
-  "es": "Cantidad de adultos"
- },
- "Quantidade de crianças": {
-  "en": "Number of children",
-  "es": "Cantidad de niños"
- },
- "Idades das crianças": {
-  "en": "Children’s ages",
-  "es": "Edades de los niños"
- },
- "Ex.: 5, 9": {
-  "en": "E.g. 5, 9",
-  "es": "Ej.: 5, 9"
- },
- "Necessidades de acessibilidade (opcional)": {
-  "en": "Accessibility requirements (optional)",
-  "es": "Necesidades de accesibilidad (opcional)"
- },
- "Descreva apenas a adaptação necessária, sem diagnósticos.": {
-  "en": "Describe only the accommodation you need. Please leave out medical diagnoses.",
-  "es": "Indica solo la adaptación que necesitas. Omite los diagnósticos médicos."
- },
- "Preferências e observações": {
-  "en": "Preferences and notes",
-  "es": "Preferencias y observaciones"
- },
- "Confirmo que revisei os dados informados.": {
-  "en": "I confirm I reviewed the information provided.",
-  "es": "Confirmo que revisé los datos proporcionados."
- },
- "Li o aviso de privacidade e desejo encaminhar estes dados ao atendimento comercial.": {
-  "en": "I have read the privacy notice and wish to forward this information to the commercial service.",
-  "es": "Leí el aviso de privacidad y deseo enviar estos datos al servicio comercial."
- },
- "Como seus dados serão tratados": {
-  "en": "How your data is handled",
-  "es": "Cómo se tratarán tus datos"
- },
- "Seus dados serão usados apenas para organizar o serviço contratado, com registro no ambiente Cloudflare da Jaguaretê Dicas de Foz. Ao enviar a mensagem, também serão tratados pelo WhatsApp/Meta. Informe somente idades das crianças e adaptações necessárias, sem documentos, cartões ou diagnósticos. Solicitações sobre dados: o canal de privacidade abaixo. Os registros de atendimento serão revisados em até 90 dias após a conclusão; comprovantes poderão ser mantidos para obrigações legais.": {
-  "en": "Your data is used only to organize the purchased service and stored in the Jaguaretê Dicas de Foz Cloudflare environment. When you send the message, WhatsApp/Meta also processes it. Provide only children’s ages and required adaptations, without documents, cards or diagnoses. Data requests: the privacy contact below. Service records are reviewed within 90 days after completion; receipts may be retained for legal obligations.",
-  "es": "Tus datos se usan solo para organizar el servicio contratado y se registran en Cloudflare de Jaguaretê Dicas de Foz. Al enviar el mensaje, WhatsApp/Meta también los trata. Indica solo edades de niños y adaptaciones necesarias, sin documentos, tarjetas ni diagnósticos. Consultas: el contacto de privacidad de abajo. Los registros se revisan hasta 90 días después de concluir; los comprobantes pueden conservarse por obligaciones legales."
- },
- "Na primeira confirmação, sua seleção será registrada uma única vez por pedido. Revise antes de continuar. Para corrigir depois, fale com Gio.": {
-  "en": "Your first confirmation records one selection per order. Review before continuing. Contact Gio for later corrections.",
-  "es": "La primera confirmación registra una selección por pedido. Revisa antes de continuar. Para corregir después, contacta a Gio."
- },
- "Revisar e preparar mensagem": {
-  "en": "Review and prepare message",
-  "es": "Revisar y preparar mensaje"
- },
- "Confira sua mensagem": {
-  "en": "Review your message",
-  "es": "Revisa tu mensaje"
- },
- "Abrir WhatsApp para enviar →": {
-  "en": "Open WhatsApp to send →",
-  "es": "Abrir WhatsApp para enviar →"
- },
- "Você precisa conferir a mensagem e tocar em Enviar no WhatsApp. O site não envia automaticamente nem confirma o recebimento.": {
-  "en": "Review the message and tap Send in WhatsApp. The site does not send it automatically or confirm receipt.",
-  "es": "Revisa el mensaje y pulsa Enviar en WhatsApp. El sitio no envía automáticamente ni confirma la recepción."
- },
- "Precisa de ajuda com a contratação?": {
-  "en": "Need help with your purchase?",
-  "es": "¿Necesitas ayuda con la contratación?"
- },
- "Ative o JavaScript para confirmar o pedido. Para ajuda, use o contato comercial.": {
-  "en": "Enable JavaScript to confirm your order. Contact the sales team if you need help.",
-  "es": "Activa JavaScript para confirmar tu pedido. Si necesitas ayuda, contacta con el equipo comercial."
- },
- "Página não encontrada | Jaguaretê Dicas de Foz": {
-  "en": "Page not found | Jaguaretê Dicas de Foz",
-  "es": "Página no encontrada | Jaguaretê Dicas de Foz"
- },
- "Página não encontrada": {
-  "en": "Page not found",
-  "es": "Página no encontrada"
- },
- "Voltar aos serviços": {
-  "en": "Back to services",
-  "es": "Volver a los servicios"
- },
- "Mostrar todos": {
-  "en": "Show all",
-  "es": "Mostrar todos"
- },
- "Todos": {
-  "en": "All",
-  "es": "Todos"
- },
- "Atrativos": {
-  "en": "Attractions",
-  "es": "Atracciones"
- },
- "Gastronomia": {
-  "en": "Dining",
-  "es": "Gastronomía"
- },
- "Transportes": {
-  "en": "Transport",
-  "es": "Transportes"
- },
- "Combos": {
-  "en": "Combos",
-  "es": "Combos"
- },
- "A partir de": {
-  "en": "From",
-  "es": "Desde"
- },
- "Ver detalhes": {
-  "en": "View details",
-  "es": "Ver detalles"
- },
- "Selecionar +": {
-  "en": "Select +",
-  "es": "Seleccionar +"
- },
- "Selecionado ✓": {
-  "en": "Selected ✓",
-  "es": "Seleccionado ✓"
- },
- "Nenhum resultado por aqui.": {
-  "en": "No results found.",
-  "es": "No se encontraron resultados."
- },
- "Tente outro nome ou escolha outra categoria.": {
-  "en": "Try another name or choose a different category.",
-  "es": "Prueba otro nombre o elige otra categoría."
- },
- "Ver todas as experiências": {
-  "en": "View all experiences",
-  "es": "Ver todas las experiencias"
- },
- "Nenhuma experiência selecionada ainda. Explore o catálogo e toque em “Selecionar +”.": {
-  "en": "No experiences selected yet. Explore the catalogue and tap “Select +”.",
-  "es": "Aún no hay experiencias seleccionadas. Explora el catálogo y toca “Seleccionar +”."
- },
- "Valor de referência": {
-  "en": "Reference price",
-  "es": "Precio de referencia"
- },
- "Horários": {
-  "en": "Opening times",
-  "es": "Horarios"
- },
- "Duração": {
-  "en": "Duration",
-  "es": "Duración"
- },
- "Inclusões": {
-  "en": "Inclusions",
-  "es": "Inclusiones"
- },
- "Meia-entrada": {
-  "en": "Reduced admission",
-  "es": "Entrada reducida"
- },
- "Consultar funcionamento para a data desejada.": {
-  "en": "Check opening times for your date.",
-  "es": "Consulta el funcionamiento para la fecha deseada."
- },
- "Conforme modalidade e programação.": {
-  "en": "Depending on the option and schedule.",
-  "es": "Según la modalidad y programación."
- },
- "Consultar inclusões e exclusões antes da contratação.": {
-  "en": "Check inclusions and exclusions before purchasing.",
-  "es": "Consulta inclusiones y exclusiones antes de contratar."
- },
- "Consultar regras e documentação do atrativo.": {
-  "en": "Check the attraction's rules and required documents.",
-  "es": "Consulta las reglas y los documentos requeridos por la atracción."
- },
- "Informações do catálogo fornecido em novembro de 2026. Confirme programação, regras e disponibilidade antes da contratação.": {
-  "en": "Information from the catalogue supplied in November 2026. Confirm schedules, rules and availability before purchasing.",
-  "es": "Información del catálogo proporcionado en noviembre de 2026. Confirma programación, reglas y disponibilidad antes de contratar."
- },
- "Retirar da seleção": {
-  "en": "Remove from selection",
-  "es": "Quitar de la selección"
- },
- "Adicionar à minha seleção": {
-  "en": "Add to my selection",
-  "es": "Agregar a mi selección"
- },
- "Seleção copiada.": {
-  "en": "Selection copied.",
-  "es": "Selección copiada."
- },
- "Todos os dias, 10h às 22h": {
-  "en": "Daily, 10:00–22:00",
-  "es": "Todos los días, de 10:00 a 22:00"
- },
- "Todos os dias, 10h às 19h30": {
-  "en": "Daily, 10:00–19:30",
-  "es": "Todos los días, de 10:00 a 19:30"
- },
- "Todos os dias, 9h às 21h": {
-  "en": "Daily, 09:00–21:00",
-  "es": "Todos los días, de 09:00 a 21:00"
- },
- "Todos os dias, 9h às 18h": {
-  "en": "Daily, 09:00–18:00",
-  "es": "Todos los días, de 09:00 a 18:00"
- },
- "Cerca de 30 minutos": {
-  "en": "About 30 minutes",
-  "es": "Aproximadamente 30 minutos"
- },
- "Cerca de 1 hora": {
-  "en": "About 1 hour",
-  "es": "Aproximadamente 1 hora"
- },
- "Cerca de 40 minutos": {
-  "en": "About 40 minutes",
-  "es": "Aproximadamente 40 minutos"
- },
- "Cerca de 2 horas": {
-  "en": "About 2 hours",
-  "es": "Aproximadamente 2 horas"
- },
- "Cerca de 3 horas": {
-  "en": "About 3 hours",
-  "es": "Aproximadamente 3 horas"
- },
- "Cerca de 10 horas": {
-  "en": "About 10 hours",
-  "es": "Aproximadamente 10 horas"
- },
- "Cerca de 2h30": {
-  "en": "About 2 hours 30 minutes",
-  "es": "Aproximadamente 2 horas y 30 minutos"
- },
- "Cerca de 1h30": {
-  "en": "About 1 hour 30 minutes",
-  "es": "Aproximadamente 1 hora y 30 minutos"
- },
- "Cerca de 20 minutos por volta": {
-  "en": "About 20 minutes per rotation",
-  "es": "Aproximadamente 20 minutos por vuelta"
- },
- "Consultar regras do atrativo, elegibilidade e documentação exigida.": {
-  "en": "Check the attraction's rules, eligibility and required documents.",
-  "es": "Consulta las reglas de la atracción, los requisitos y los documentos exigidos."
- },
- "Ingresso para o atrativo": {
-  "en": "Attraction admission",
-  "es": "Entrada a la atracción"
- },
- "Ingresso e bebidas alcoólicas e não alcoólicas conforme modalidade": {
-  "en": "Admission and alcoholic and non-alcoholic drinks, depending on the option",
-  "es": "Entrada y bebidas alcohólicas y sin alcohol según la modalidad"
- },
- "Saídas anunciadas às 8h30 ou 13h30": {
-  "en": "Advertised departures at 08:30 or 13:30",
-  "es": "Salidas anunciadas a las 08:30 o 13:30"
- },
- "Ingresso; transporte apenas na opção da tarde, conforme anúncio": {
-  "en": "Admission; transport only with the afternoon option, as advertised",
-  "es": "Entrada; transporte solo en la opción de la tarde, según el anuncio"
- },
- "Início anunciado às 8h": {
-  "en": "Advertised start at 08:00",
-  "es": "Inicio anunciado a las 08:00"
- },
- "Ingresso e transporte, conforme anúncio": {
-  "en": "Admission and transport, as advertised",
-  "es": "Entrada y transporte, según el anuncio"
- },
- "Saída anunciada às 11h30": {
-  "en": "Advertised departure at 11:30",
-  "es": "Salida anunciada a las 11:30"
- },
- "Saída anunciada às 16h30": {
-  "en": "Advertised departure at 16:30",
-  "es": "Salida anunciada a las 16:30"
- },
- "Passeio de barco e almoço": {
-  "en": "Boat tour and lunch",
-  "es": "Paseo en barco y almuerzo"
- },
- "Passeio de barco; almoço não incluído": {
-  "en": "Boat tour; lunch not included",
-  "es": "Paseo en barco; almuerzo no incluido"
- },
- "Passeio, jantar buffet e bebida de boas-vindas não alcoólica": {
-  "en": "Tour, buffet dinner and non-alcoholic welcome drink",
-  "es": "Paseo, cena buffet y bebida de bienvenida sin alcohol"
- },
- "Passeio de barco; jantar não incluído": {
-  "en": "Boat tour; dinner not included",
-  "es": "Paseo en barco; cena no incluida"
- },
- "Consultar horário da data": {
-  "en": "Check opening times for your date",
-  "es": "Consulta el horario para tu fecha"
- },
- "Ingresso para uma volta": {
-  "en": "Admission for one rotation",
-  "es": "Entrada para una vuelta"
- },
- "Ingresso da atividade; ingresso do Vale dos Dinossauros não incluído": {
-  "en": "Activity admission; Vale dos Dinossauros admission not included",
-  "es": "Entrada a la actividad; entrada al Vale dos Dinossauros no incluida"
- },
- "Todos os dias, a partir das 8h30; saídas sujeitas à reserva": {
-  "en": "Daily from 08:30; departures subject to reservation",
-  "es": "Todos los días desde las 08:30; salidas sujetas a reserva"
- },
- "Todos os dias, a partir das 8h30; reserva necessária": {
-  "en": "Daily from 08:30; reservation required",
-  "es": "Todos los días desde las 08:30; reserva necesaria"
- },
- "Passeio panorâmico pela usina": {
-  "en": "Panoramic tour of the power plant",
-  "es": "Visita panorámica a la central"
- },
- "Visita técnica interna; idade mínima anunciada de 14 anos": {
-  "en": "Interior technical tour; advertised minimum age 14",
-  "es": "Visita técnica interior; edad mínima anunciada de 14 años"
- },
- "Tarifa diferenciada anunciada para estudantes, idosos, PCDs, professores, doadores de sangue e ID Jovem, mediante requisitos e comprovação. Confirmar elegibilidade e tarifa atual.": {
-  "en": "A reduced rate is advertised for students, seniors, people with disabilities, teachers, blood donors and ID Jovem holders, subject to requirements and proof. Confirm eligibility and current prices.",
-  "es": "Se anuncia tarifa diferenciada para estudiantes, mayores, personas con discapacidad, docentes, donantes de sangre y titulares de ID Jovem, según requisitos y comprobación. Confirma elegibilidad y tarifa vigente."
- },
- "Saída": {
-  "en": "Departure",
-  "es": "Salida"
- },
- "Guia do Viajante AEB": {
-  "en": "AEB Traveler Guide",
-  "es": "Guía del Viajero AEB"
- },
- "Seu guia da Tríplice Fronteira": {
-  "en": "Your guide to the Triple Frontier",
-  "es": "Tu guía de la Triple Frontera"
- },
- "Leve Foz do Iguaçu, Ciudad del Este e Puerto Iguazú no celular. Consulte mapas, transportes, passeios e orientações de segurança no seu idioma.": {
-  "en": "Take Foz do Iguaçu, Ciudad del Este and Puerto Iguazú with you on your phone. Find maps, transportation, tours and travel safety tips in your language.",
-  "es": "Lleva Foz do Iguaçu, Ciudad del Este y Puerto Iguazú en tu celular. Consulta mapas, transporte, excursiones y consejos de seguridad en tu idioma."
- },
- "Conhecer o aplicativo": {
-  "en": "Explore the app",
-  "es": "Conocer la aplicación"
- },
- "Acesso individual para Android e iPhone. Pagamento único.": {
-  "en": "Individual access for Android and iPhone. One-time payment.",
-  "es": "Acceso individual para Android y iPhone. Pago único."
- },
- "Já tem um convite? Instalar o guia": {
-  "en": "Have an invitation? Install the guide",
-  "es": "¿Ya tienes una invitación? Instala la guía"
- },
- "Comprar com PayPal": {
-  "en": "Buy with PayPal",
-  "es": "Comprar con PayPal"
- },
- "Ver formas de pagamento": {
-  "en": "View payment options",
-  "es": "Ver formas de pago"
- },
- "Pagamento pelo PayPal": {
-  "en": "Pay with PayPal",
-  "es": "Pago con PayPal"
- },
- "País da sua conta PayPal": {
-  "en": "Country of your PayPal account",
-  "es": "País de tu cuenta PayPal"
- },
- "Brasil": {
-  "en": "Brazil",
-  "es": "Brasil"
- },
- "Outro país": {
-  "en": "Another country",
-  "es": "Otro país"
- },
- "Escolha a moeda da sua conta para ver o total antes de pagar.": {
-  "en": "Choose your account currency to view the total before paying.",
-  "es": "Elige la moneda de tu cuenta para ver el total antes de pagar."
- },
- "Continuar no PayPal": {
-  "en": "Continue to PayPal",
-  "es": "Continuar en PayPal"
- },
- "Aceito o preço e as condições deste serviço.": {
-  "en": "I accept the price and terms of this service.",
-  "es": "Acepto el precio y las condiciones de este servicio."
- },
- "O pagamento online está em configuração. Fale com a equipe antes de pagar.": {
-  "en": "We're setting up online payments. Contact Jaguaretê before paying.",
-  "es": "Estamos configurando los pagos en línea. Contacta con Jaguaretê antes de pagar."
- },
- "Falar com a Jaguaretê": {
-  "en": "Contact Jaguaretê",
-  "es": "Hablar con Jaguaretê"
- },
- "Voltar à compra": {
-  "en": "Back to your purchase",
-  "es": "Volver a la compra"
- },
- "Pagamento confirmado": {
-  "en": "Payment confirmed",
-  "es": "Pago confirmado"
- },
- "Abrir o aplicativo": {
-  "en": "Open the app",
-  "es": "Abrir la aplicación"
- },
- "Continuar para o atendimento": {
-  "en": "Continue to customer service",
-  "es": "Continuar a atención al cliente"
- },
- "Guarde a referência do seu pedido.": {
-  "en": "Keep your order reference.",
-  "es": "Guarda la referencia de tu pedido."
- },
- "Verificar pagamento": {
-  "en": "Check payment status",
-  "es": "Comprobar el pago"
- },
- "Aguardando confirmação do PayPal. Você pode consultar novamente.": {
-  "en": "Waiting for PayPal to confirm. You can check again.",
-  "es": "Esperando la confirmación de PayPal. Puedes volver a consultar."
- },
- "Pagamento cancelado. Você pode voltar e tentar novamente.": {
-  "en": "Payment canceled. You can go back and try again.",
-  "es": "Pago cancelado. Puedes volver e intentarlo de nuevo."
- },
- "Não foi possível confirmar o pagamento. Fale com a Jaguaretê com a referência do pedido.": {
-  "en": "We couldn't confirm your payment. Contact Jaguaretê with your order reference.",
-  "es": "No pudimos confirmar el pago. Contacta con Jaguaretê e indica la referencia de tu pedido."
- },
- "Referência do pedido": {
-  "en": "Order reference",
-  "es": "Referencia del pedido"
- },
- "Copiar referência": {
-  "en": "Copy reference",
-  "es": "Copiar referencia"
- },
- "Compra cancelada": {
-  "en": "Purchase canceled",
-  "es": "Compra cancelada"
- },
- "Já comprou ou recebeu um convite?": {
-  "en": "Already bought the guide or received an invitation?",
-  "es": "¿Ya compraste la guía o recibiste una invitación?"
- },
- "Abrir o instalador": {
-  "en": "Open the installer",
-  "es": "Abrir el instalador"
- },
- "Valor de referência em reais": {
-  "en": "Reference price in Brazilian reais",
-  "es": "Precio de referencia en reales brasileños"
- },
- "Preço internacional": {
-  "en": "International price",
-  "es": "Precio internacional"
- },
- "Pague em reais se a sua conta PayPal é brasileira.": {
-  "en": "Pay in Brazilian reais if your PayPal account is registered in Brazil.",
-  "es": "Paga en reales si tu cuenta PayPal está registrada en Brasil."
- },
- "Compra única": {
-  "en": "One-time purchase",
-  "es": "Compra única"
- },
- "Preços de referência. Confirme valores e disponibilidade com o fornecedor.": {
-  "en": "Indicative prices. Check prices and availability with the provider.",
-  "es": "Precios orientativos. Confirma los precios y la disponibilidad con el proveedor."
- },
- "Sob consulta": {
-  "en": "On request",
-  "es": "Consultar"
- },
- "Ver minha seleção": {
-  "en": "View my selection",
-  "es": "Ver mi selección"
- },
- "experiências encontradas": {
-  "en": "experiences found",
-  "es": "experiencias encontradas"
- },
- "selecionadas": {
-  "en": "selected",
-  "es": "seleccionadas"
- },
- "Retirar": {
-  "en": "Remove",
-  "es": "Quitar"
- },
- "Confirme a tarifa para sua data.": {
-  "en": "Confirm the price for your travel date.",
-  "es": "Confirma el precio para la fecha de tu viaje."
- },
- "Guia de bolso da Tríplice Fronteira": {
-  "en": "Triple Frontier pocket guide",
-  "es": "Guía de bolsillo de la Triple Frontera"
- },
- "Assistente pessoal do Jaguaretê Dicas de Foz": {
-  "en": "Jaguaretê Dicas de Foz's personal assistant",
-  "es": "Asistente personal de Jaguaretê Dicas de Foz"
- },
- "Sua mensagem": {
-  "en": "Your message",
-  "es": "Tu mensaje"
- },
- "Pergunte sobre Foz...": {
-  "en": "Ask about Foz...",
-  "es": "Pregunta sobre Foz..."
- },
- "Enviar": {
-  "en": "Send",
-  "es": "Enviar"
- },
- "Fechar conversa": {
-  "en": "Close chat",
-  "es": "Cerrar conversación"
- },
- "Conversar com Theo, concierge Jaguaretê Dicas de Foz": {
-  "en": "Chat with Theo, the Jaguaretê Dicas de Foz concierge",
-  "es": "Hablar con Theo, el concierge de Jaguaretê Dicas de Foz"
- },
- "Chat com Theo": {
-  "en": "Chat with Theo",
-  "es": "Chat con Theo"
- },
- "Descubra Foz com o olhar de quem vive aqui. ✨": {
-  "en": "Discover Foz through the eyes of a local. ✨",
-  "es": "Descubre Foz con la mirada de quien vive aquí. ✨"
- },
- "Falar com Gio pelo WhatsApp ↗": {
-  "en": "Chat with Gio on WhatsApp ↗",
-  "es": "Hablar con Gio por WhatsApp ↗"
- },
- "Consultar pedido": {
-  "en": "Check order",
-  "es": "Consultar pedido"
- },
- "Consultando seu pedido…": {
-  "en": "Checking your order…",
-  "es": "Consultando tu pedido…"
- },
- "Pagamento confirmado · Pedido": {
-  "en": "Payment confirmed · Order",
-  "es": "Pago confirmado · Pedido"
- },
- "Aceite registrado.": {
-  "en": "Acceptance recorded.",
-  "es": "Aceptación registrada."
- },
- "Enviando seu aceite…": {
-  "en": "Submitting your acceptance…",
-  "es": "Enviando tu aceptación…"
- },
- "Não foi possível confirmar o aceite. Tente novamente ou fale com Gio.": {
-  "en": "We couldn't confirm your acceptance. Try again or contact Gio.",
-  "es": "No pudimos confirmar tu aceptación. Inténtalo de nuevo o habla con Gio."
- },
- "Li e aceito o contrato e o preço apresentados.": {
-  "en": "I have read and accept the contract and the stated price.",
-  "es": "He leído y acepto el contrato y el precio indicados."
- },
- "O formulário é liberado após a confirmação do pagamento.": {
-  "en": "The form is available after payment is confirmed.",
-  "es": "El formulario estará disponible tras la confirmación del pago."
- },
- "Solicitar informações": {
-  "en": "Request information",
-  "es": "Solicitar información"
- },
- "App do viajante": {
-  "en": "Traveler app",
-  "es": "App del viajero"
- },
- "Como instalar": {
-  "en": "How to install",
-  "es": "Cómo instalar"
- },
- "Instale no celular que você vai usar na viagem. Escolha o idioma e siga as instruções do seu aparelho.": {
-  "en": "Install it on the phone you'll use during your trip. Choose your language and follow the instructions for your device.",
-  "es": "Instálala en el celular que usarás durante el viaje. Elige tu idioma y sigue las instrucciones para tu dispositivo."
- },
- "Referência de câmbio": {
-  "en": "Exchange rate reference",
-  "es": "Referencia de cambio"
- },
- "Moeda de cobrança": {
-  "en": "Payment currency",
-  "es": "Moneda de cobro"
- },
- "Aguardando o PayPal": {
-  "en": "Waiting for PayPal",
-  "es": "Esperando a PayPal"
- },
- "Abrir o PayPal": {
-  "en": "Open PayPal",
-  "es": "Abrir PayPal"
- },
- "Pedidos e acesso": {
-  "en": "Orders and access",
-  "es": "Pedidos y acceso"
- },
- "O recebimento pode levar alguns instantes. Guarde este endereço e consulte novamente.": {
-  "en": "Confirmation may take a few moments. Save this link and check again.",
-  "es": "La confirmación puede tardar unos instantes. Guarda este enlace y vuelve a consultar."
- },
- "Valor sob consulta": {
-  "en": "Price on request",
-  "es": "Precio a consultar"
- },
- "Ver serviços": {
-  "en": "View services",
-  "es": "Ver servicios"
- },
- "Idioma": {
-  "en": "Language",
-  "es": "Idioma"
- },
- "Oi! Sou o Theo. Posso ajudar a escolher passeios, combinar os dois lados das Cataratas ou encontrar um programa para hoje. O que você tem em mente?": {
-  "en": "Hi, I'm Theo. I can help you choose tours, plan a visit to both sides of the falls or find something to do today. What do you have in mind?",
-  "es": "¡Hola! Soy Theo. Puedo ayudarte a elegir excursiones, combinar ambos lados de las Cataratas o encontrar algo para hacer hoy. ¿Qué tienes en mente?"
- },
- "Pergunte sobre Foz…": {
-  "en": "Ask about Foz…",
-  "es": "Pregunta sobre Foz…"
- },
- "Pensando na sua pergunta…": {
-  "en": "Thinking about your question…",
-  "es": "Estoy pensando en tu pregunta…"
- },
- "A conexão falhou. Tente enviar novamente.": {
-  "en": "Connection lost. Please try sending again.",
-  "es": "Falló la conexión. Intenta enviarlo de nuevo."
- },
- "Roteiro de 2 dias": {
-  "en": "What can I do in two days?",
-  "es": "¿Qué puedo ver en dos días?"
- },
- "O que fazer com chuva?": {
-  "en": "What can I do on a rainy day?",
-  "es": "¿Qué puedo hacer si llueve?"
- },
- "Como ir às Cataratas?": {
-  "en": "How do I get to the falls?",
-  "es": "¿Cómo llego a las Cataratas?"
- },
- "Instale primeiro no celular em que deseja viajar e abra o guia pelo ícone. Ative uma única vez com o e-mail da compra e o número completo do pedido.": {
-  "en": "Install the guide on the phone you'll use for your trip, then open it from its icon. Activate it once using the email address from your purchase and your full order number.",
-  "es": "Instala la guía en el celular que usarás para viajar y ábrela desde su icono. Actívala una sola vez con el correo de la compra y el número completo del pedido."
- },
- "Conferindo pagamento e preparando mensagem…": {
-  "en": "Checking your payment and preparing your message…",
-  "es": "Comprobando el pago y preparando tu mensaje…"
- },
- "Confira as datas de chegada e saída.": {
-  "en": "Check your arrival and departure dates.",
-  "es": "Revisa las fechas de llegada y salida."
- },
- "Não foi possível confirmar o pedido.": {
-  "en": "We couldn't confirm your order.",
-  "es": "No pudimos confirmar tu pedido."
- },
- "Atendimento em configuração. Fale com Gio pelo contato comercial.": {
-  "en": "We're setting up this service. Please use the business contact details to reach Gio.",
-  "es": "Estamos configurando la atención. Comunícate con Gio por el canal comercial."
- },
- "Selecione uma experiência ou pergunte ao Gio sobre sua viagem.": {
-  "en": "Choose an experience or ask Gio about your trip.",
-  "es": "Elige una experiencia o pregúntale a Gio sobre tu viaje."
- },
- "Guia do Viajante AEB | Jaguaretê Dicas de Foz": {
-  "en": "AEB Traveler Guide | Jaguaretê Dicas de Foz",
-  "es": "Guía del Viajero AEB | Jaguaretê Dicas de Foz"
- },
- "Pedidos e acesso | Jaguaretê Dicas de Foz": {
-  "en": "Orders and access | Jaguaretê Dicas de Foz",
-  "es": "Pedidos y acceso | Jaguaretê Dicas de Foz"
- },
- "Consulte": {
-  "en": "Ask for details",
-  "es": "Consulta los detalles"
- },
- "Olá, Gio! Gostaria de informações e disponibilidade para estas experiências:": {
-  "en": "Hi, Gio! Could you send me details and availability for these experiences?",
-  "es": "¡Hola, Gio! ¿Podrías darme información y disponibilidad para estas experiencias?"
- },
- "Data e quantidade de pessoas: a combinar.": {
-  "en": "Date and group size to be confirmed.",
-  "es": "Fecha y número de personas por acordar."
- },
- "Olá, Gio! Gostaria de conhecer os serviços da Jaguaretê Dicas de Foz Consultoria.": {
-  "en": "Hi, Gio! I'd like to learn more about Jaguaretê Dicas de Foz Consultoria's services.",
-  "es": "¡Hola, Gio! Me gustaría conocer los servicios de Jaguaretê Dicas de Foz Consultoria."
- },
- "Atendimento individual de até 1 hora": {
-  "en": "One-to-one consultation of up to one hour",
-  "es": "Atención individual de hasta una hora"
- },
- "Planejamento personalizado": {
-  "en": "Personalized planning",
-  "es": "Planificación personalizada"
- },
- "Solicitar roteiro personalizado": {
-  "en": "Request a personalized itinerary",
-  "es": "Solicitar un itinerario personalizado"
- },
- "Ver condições de compra": {
-  "en": "View purchase terms",
-  "es": "Ver las condiciones de compra"
- },
- "E-mail utilizado no PayPal": {
-  "en": "Email address used for PayPal",
-  "es": "Correo electrónico utilizado en PayPal"
- },
- "Idioma / Language": {
-  "en": "Language",
-  "es": "Idioma"
- },
- "Pagamento aprovado no PayPal. Para instalar, use o e-mail da conta que pagou e a referência exibida abaixo.": {
-  "en": "PayPal has approved your payment. To install the guide, use the email address of the account that paid and the reference shown below.",
-  "es": "PayPal aprobó tu pago. Para instalar la guía, usa el correo de la cuenta que realizó el pago y la referencia que aparece abajo."
- },
- "Consulte o preço atual no PayPal antes de confirmar.": {
-  "en": "Check the current price on PayPal before confirming.",
-  "es": "Comprueba el precio actual en PayPal antes de confirmar."
- },
- "Voltar às ofertas": {
-  "en": "Back to offers",
-  "es": "Volver a las ofertas"
- },
- "Amanhecer nas Cataratas": {
-  "en": "Sunrise at Iguazu Falls",
-  "es": "Amanecer en las Cataratas"
- },
- "Aquamania - Sábado e Domingo": {
-  "en": "Aquamania · Saturday and Sunday",
-  "es": "Aquamania · Sábados y domingos"
- },
- "Aquamania - Terça a Sexta": {
-  "en": "Aquamania · Tuesday to Friday",
-  "es": "Aquamania · De martes a viernes"
- },
- "Bike Poço Preto": {
-  "en": "Poço Preto · Bike ride",
-  "es": "Poço Preto · Paseo en bicicleta"
- },
- "Cabine Exclusiva - Yup Star Foz": {
-  "en": "Yup Star Foz · Private cabin",
-  "es": "Yup Star Foz · Cabina privada"
- },
- "Cataratas Brasileiras - Brasileiros/Mercosul": {
-  "en": "Iguazu Falls (Brazil) · Brazilian and Mercosur visitors",
-  "es": "Cataratas del Iguazú (Brasil) · Visitantes de Brasil y del Mercosur"
- },
- "Cataratas Brasileiras - Estrangeiros": {
-  "en": "Iguazu Falls (Brazil) · Foreign visitors",
-  "es": "Cataratas del Iguazú (Brasil) · Visitantes extranjeros"
- },
- "Céu das Cataratas - Astroturismo": {
-  "en": "Céu das Cataratas · Stargazing at Iguazu Falls",
-  "es": "Céu das Cataratas · Observación de estrellas en las Cataratas"
- },
- "Dreams Park Show - Maravilhas do Mundo": {
-  "en": "Dreams Park Show · Wonders of the World",
-  "es": "Dreams Park Show · Maravillas del Mundo"
- },
- "Dreams Park Show - Museu de Cera": {
-  "en": "Dreams Park Show · Wax museum",
-  "es": "Dreams Park Show · Museo de cera"
- },
- "Dreams Park Show - Vale dos Dinossauros": {
-  "en": "Dreams Park Show · Dinosaur Valley",
-  "es": "Dreams Park Show · Valle de los Dinosaurios"
- },
- "Expedição Aguaray": {
-  "en": "Aguaray · Expedition",
-  "es": "Aguaray · Expedición"
- },
- "Ingresso Museu Foz Cars": {
-  "en": "Foz Cars · Museum admission",
-  "es": "Foz Cars · Entrada al museo"
- },
- "Itaipu - Circuito Especial": {
-  "en": "Itaipu · Special circuit",
-  "es": "Itaipu · Circuito especial"
- },
- "Itaipu Panorâmica": {
-  "en": "Itaipu panoramic tour",
-  "es": "Visita panorámica a Itaipú"
- },
- "Macuco Selva": {
-  "en": "Macuco Selva · Forest tour",
-  "es": "Macuco Selva · Recorrido por la selva"
- },
- "Marco das 3 Fronteiras": {
-  "en": "Three Borders Landmark",
-  "es": "Hito de las Tres Fronteras"
- },
- "Mesquita Árabe": {
-  "en": "Arab Mosque",
-  "es": "Mezquita Árabe"
- },
- "Parque das Aves": {
-  "en": "Parque das Aves · Bird park",
-  "es": "Parque das Aves · Parque de las Aves"
- },
- "Passeio de Balão com Vista Panorâmica": {
-  "en": "Panoramic balloon ride",
-  "es": "Paseo panorámico en globo"
- },
- "Ponto Certo - Rodízio de Carnes": {
-  "en": "Ponto Certo · All-you-can-eat rodízio barbecue",
-  "es": "Ponto Certo · Rodizio de carnes"
- },
- "Pôr do Sol nas Cataratas": {
-  "en": "Sunset at Iguazu Falls",
-  "es": "Atardecer en las Cataratas"
- },
- "Refúgio Biológico": {
-  "en": "Biological refuge",
-  "es": "Refugio biológico"
- },
- "Roda Gigante - Yup Star Foz": {
-  "en": "Yup Star Foz · Ferris wheel",
-  "es": "Yup Star Foz · Noria panorámica"
- },
- "Secret Falls - Meio Período": {
-  "en": "Secret Falls · Half-day tour",
-  "es": "Secret Falls · Tour de medio día"
- },
- "Secret Falls - Tour Completo": {
-  "en": "Secret Falls · Full tour",
-  "es": "Secret Falls · Recorrido completo"
- },
- "Show das Águas - Wonder": {
-  "en": "Wonder · Water show",
-  "es": "Wonder · Espectáculo de aguas"
- },
- "Tour Pumuckl - Parque das Aves": {
-  "en": "Pumuckl · Tour · Parque das Aves",
-  "es": "Pumuckl · Recorrido · Parque das Aves"
- },
- "Trilha Única - Iguassu Secret Falls": {
-  "en": "Iguassu Secret Falls · Single-trail hike",
-  "es": "Iguassu Secret Falls · Caminata por un sendero"
- },
- "Voo de Helicóptero - 10 Minutos": {
-  "en": "Helicopter flight · 10 minutes",
-  "es": "Vuelo en helicóptero · 10 minutos"
- },
- "Almoço Black Bill Smokehouse": {
-  "en": "Black Bill Smokehouse · Lunch",
-  "es": "Black Bill Smokehouse · Almuerzo"
- },
- "Almoço Churrascaria Premium - Rodízio de Carnes": {
-  "en": "Churrascaria Premium · Lunch · All-you-can-eat rodízio barbecue",
-  "es": "Churrascaria Premium · Almuerzo · Rodizio de carnes"
- },
- "Almoço Rafain Churrascaria": {
-  "en": "Rafain Churrascaria · Lunch",
-  "es": "Rafain Churrascaria · Almuerzo"
- },
- "Bonnies Burguer - Almoço": {
-  "en": "Bonnies Burguer · Lunch",
-  "es": "Bonnies Burguer · Almuerzo"
- },
- "Café da Manhã no Belmond": {
-  "en": "Belmond · Breakfast",
-  "es": "Belmond · Desayuno"
- },
- "Ceia de Natal Encantada no Cataratas Park Hotel": {
-  "en": "Cataratas Park Hotel · Enchanted Christmas Eve dinner",
-  "es": "Cataratas Park Hotel · Cena de Nochebuena Encantada"
- },
- "Jantar Cabeza de Vaca - Menu 3 Passos": {
-  "en": "Cabeza de Vaca · Dinner · Three-course set menu",
-  "es": "Cabeza de Vaca · Cena · Menú de tres pasos"
- },
- "Jantar Cabeza de Vaca - Prato Individual": {
-  "en": "Cabeza de Vaca · Dinner · Individual dish",
-  "es": "Cabeza de Vaca · Cena · Plato individual"
- },
- "Jantar Cabeza de Vaca - Prato Infantil": {
-  "en": "Cabeza de Vaca · Dinner · Children's dish",
-  "es": "Cabeza de Vaca · Cena · Plato infantil"
- },
- "Jantar e Show Latino - Rafain": {
-  "en": "Rafain · Dinner and Latin American show",
-  "es": "Rafain · Cena y espectáculo latinoamericano"
- },
- "Jurassic Pizza - Rodízio sem Bebidas": {
-  "en": "Jurassic Pizza · All-you-can-eat pizza · Drinks excluded",
-  "es": "Jurassic Pizza · Rodizio de pizza · Sin bebidas"
- },
- "Kattamaram 2 - Passeio com Almoço": {
-  "en": "Kattamaram 2 · Boat trip + Lunch",
-  "es": "Kattamaram 2 · Paseo en barco + Almuerzo"
- },
- "Kattamaram 2 - Passeio sem Almoço": {
-  "en": "Kattamaram 2 · Boat trip · Lunch excluded",
-  "es": "Kattamaram 2 · Paseo en barco · Sin almuerzo"
- },
- "Kattamaram 2 - Pôr do Sol com Jantar": {
-  "en": "Kattamaram 2 · Sunset + Dinner",
-  "es": "Kattamaram 2 · Atardecer + Cena"
- },
- "Kattamaram 2 - Pôr do Sol sem Jantar": {
-  "en": "Kattamaram 2 · Sunset · Dinner excluded",
-  "es": "Kattamaram 2 · Atardecer · Sin cena"
- },
- "Ponto Certo - Rodízio de Pizza": {
-  "en": "Ponto Certo · All-you-can-eat pizza",
-  "es": "Ponto Certo · Rodizio de pizza"
- },
- "Restaurante 4 Sorelle - Jantar Rodízio Principale": {
-  "en": "4 Sorelle · Rodízio dinner “Principale”",
-  "es": "4 Sorelle · Cena tipo rodizio “Principale”"
- },
- "Restaurante Aipim": {
-  "en": "Aipim · Restaurant",
-  "es": "Aipim · Restaurante"
- },
- "Restaurante Canoas Mirim - Buffet Almoço": {
-  "en": "Canoas Mirim · Lunch buffet",
-  "es": "Canoas Mirim · Almuerzo bufé"
- },
- "Restaurante Canoas Mirim - Buffet Completo Almoço": {
-  "en": "Canoas Mirim · Full lunch buffet",
-  "es": "Canoas Mirim · Bufé completo de almuerzo"
- },
- "Restaurante Cocar": {
-  "en": "Cocar · Restaurant",
-  "es": "Cocar · Restaurante"
- },
- "Réveillon 2027 - Neverland no Cataratas Park Hotel": {
-  "en": "Neverland · Cataratas Park Hotel · New Year's Eve 2027 celebration",
-  "es": "Neverland · Cataratas Park Hotel · Fiesta de Año Nuevo 2027"
- },
- "Réveillon Quinta das Marias 2027": {
-  "en": "Quinta das Marias · New Year's Eve 2027 celebration",
-  "es": "Quinta das Marias · Fiesta de Año Nuevo 2027"
- },
- "Réveillon Rafain 2027": {
-  "en": "Rafain · New Year's Eve 2027 celebration",
-  "es": "Rafain · Fiesta de Año Nuevo 2027"
- },
- "Réveillon das Águas 2027 - Kattamaram II": {
-  "en": "Réveillon das Águas · Kattamaram II · New Year's Eve 2027 celebration",
-  "es": "Réveillon das Águas · Kattamaram II · Fiesta de Año Nuevo 2027"
- },
- "Show Rafain Churrascaria - Sem Jantar": {
-  "en": "Rafain Churrascaria · Show · Dinner excluded",
-  "es": "Rafain Churrascaria · Espectáculo · Sin cena"
- },
- "Óga Restaurante - Menu 3 Passos": {
-  "en": "Óga · Three-course set menu",
-  "es": "Óga · Menú de tres pasos"
- },
- "Transporte para o Parque do Caracol": {
-  "en": "Transfer · Parque do Caracol",
-  "es": "Traslado · Parque do Caracol"
- },
- "Transfer hotéis de Foz para aeroporto de Puerto Iguazú": {
-  "en": "Transfer · Foz do Iguaçu hotels → Puerto Iguazú airport",
-  "es": "Traslado · Hoteles de Foz do Iguaçu → Aeropuerto de Puerto Iguazú"
- },
- "Transporte para restaurantes em Foz": {
-  "en": "Transfer · Restaurants in Foz",
-  "es": "Traslado · Restaurantes de Foz"
- },
- "Tour Cataratas Brasileiras sem guia": {
-  "en": "Iguazu Falls (Brazil) · Tour · Without a guide",
-  "es": "Cataratas del Iguazú (Brasil) · Recorrido · Sin guía"
- },
- "Tour Cataratas Brasileiras": {
-  "en": "Iguazu Falls (Brazil) · Tour",
-  "es": "Cataratas del Iguazú (Brasil) · Recorrido"
- },
- "Transfer aeroporto IGU para aeroporto IGR": {
-  "en": "Transfer · Airport IGU → Airport IGR",
-  "es": "Traslado · Aeropuerto IGU → Aeropuerto IGR"
- },
- "Transfer Refúgio Biológico": {
-  "en": "Transfer · Biological refuge",
-  "es": "Traslado · Refugio biológico"
- },
- "Transporte Café da Manhã no Hotel Belmond": {
-  "en": "Transfer · Hotel Belmond · Breakfast",
-  "es": "Traslado · Hotel Belmond · Desayuno"
- },
- "Transporte para voo de helicóptero": {
-  "en": "Transfer · Helicopter flight",
-  "es": "Traslado · Vuelo en helicóptero"
- },
- "Transfer hotéis Foz para hotéis Puerto Iguazú": {
-  "en": "Transfer · Foz do Iguaçu hotels → Puerto Iguazú hotels",
-  "es": "Traslado · Hoteles de Foz do Iguaçu → Hoteles de Puerto Iguazú"
- },
- "Transporte Itaipu Iluminada com jantar": {
-  "en": "Transfer · Itaipu illuminated at night · Dinner",
-  "es": "Traslado · Itaipú Iluminada · Cena"
- },
- "Transporte City Tour Foz": {
-  "en": "Transfer · Foz city tour",
-  "es": "Traslado · Recorrido por la ciudad de Foz"
- },
- "Transporte amanhecer nas Cataratas sem guia": {
-  "en": "Transfer · Sunrise at Iguazu Falls · Without a guide",
-  "es": "Traslado · Amanecer en las Cataratas · Sin guía"
- },
- "Transporte Restaurante 4 Sorelle": {
-  "en": "Transfer · 4 Sorelle",
-  "es": "Traslado · 4 Sorelle"
- },
- "Transfer apoio de malas": {
-  "en": "Luggage assistance transfer",
-  "es": "Traslado de apoyo para equipaje"
- },
- "Meia diária de veículo (5 horas)": {
-  "en": "Vehicle for half a day (5 hours)",
-  "es": "Vehículo por medio día (5 horas)"
- },
- "Diária de veículo (10 horas)": {
-  "en": "Vehicle for a full day (10 hours)",
-  "es": "Vehículo por un día (10 horas)"
- },
- "Transporte Itaipu Panorâmica": {
-  "en": "Transfer · Itaipu panoramic tour",
-  "es": "Traslado · Visita panorámica a Itaipú"
- },
- "Transporte amanhecer nas Cataratas com guia": {
-  "en": "Transfer · Sunrise at Iguazu Falls · With a guide",
-  "es": "Traslado · Amanecer en las Cataratas · Con guía"
- },
- "Transporte Itaipu Iluminada sem jantar": {
-  "en": "Transfer · Itaipu illuminated at night · Dinner excluded",
-  "es": "Traslado · Itaipú Iluminada · Sin cena"
- },
- "Transporte pôr do sol nas Cataratas": {
-  "en": "Transfer · Sunset at Iguazu Falls",
-  "es": "Traslado · Atardecer en las Cataratas"
- },
- "Transporte Wonder Park": {
-  "en": "Transfer · Wonder Park",
-  "es": "Traslado · Wonder Park"
- },
- "Transporte AquaFoz ou Parque das Aves": {
-  "en": "Transfer · AquaFoz or Parque das Aves",
-  "es": "Traslado · AquaFoz o Parque das Aves"
- },
- "Transporte Cataratas BR + Parque das Aves + AquaFoz": {
-  "en": "Transfer · Iguazu Falls (Brazil) + Parque das Aves + AquaFoz",
-  "es": "Traslado · Cataratas del Iguazú (Brasil) + Parque das Aves + AquaFoz"
- },
- "Excursão Cataratas Brasileiras e Argentinas": {
-  "en": "Brazilian and Argentine falls excursion",
-  "es": "Excursión a las Cataratas de Brasil y Argentina"
- },
- "Transporte Kattamaram 2": {
-  "en": "Transfer · Kattamaram 2",
-  "es": "Traslado · Kattamaram 2"
- },
- "Transporte jantar Rafain": {
-  "en": "Transfer · Rafain · Dinner",
-  "es": "Traslado · Rafain · Cena"
- },
- "Transporte Itaipu Circuito Especial": {
-  "en": "Transfer · Itaipu · Special circuit",
-  "es": "Traslado · Itaipu · Circuito especial"
- },
- "Transporte Blue Park Foz": {
-  "en": "Transfer · Blue Park Foz",
-  "es": "Traslado · Blue Park Foz"
- },
- "Transporte Complexo Dreams Park Show": {
-  "en": "Transfer · Dreams Park Show",
-  "es": "Traslado · Dreams Park Show"
- },
- "Transporte Marco das 3 Fronteiras": {
-  "en": "Transfer · Three Borders Landmark",
-  "es": "Traslado · Hito de las Tres Fronteras"
- },
- "Passaporte Zoo Park Foz": {
-  "en": "Zoo Park Foz · Admission pass",
-  "es": "Zoo Park Foz · Pase de acceso"
- },
- "Wonder Park: 4 atrações + transporte": {
-  "en": "Wonder Park · 4 attractions + Transfer",
-  "es": "Wonder Park · 4 atracciones + Traslado"
- },
- "Cataratas Brasileiras para estrangeiros + transporte": {
-  "en": "Iguazu Falls (Brazil) · Foreign visitors + Transfer",
-  "es": "Cataratas del Iguazú (Brasil) · Visitantes extranjeros + Traslado"
- },
- "Jantar no El Jardin": {
-  "en": "El Jardin · Dinner",
-  "es": "El Jardin · Cena"
- },
- "By Night Argentina + jantar Parrilla Pizza Color": {
-  "en": "Argentina by night + Parrilla Pizza Color · Dinner",
-  "es": "Argentina de noche + Parrilla Pizza Color · Cena"
- },
- "Cataratas Brasileiras + parada AquaFoz": {
-  "en": "Iguazu Falls (Brazil) + Stop at AquaFoz",
-  "es": "Cataratas del Iguazú (Brasil) + Parada en AquaFoz"
- },
- "Cataratas Brasileiras + Parque das Aves": {
-  "en": "Iguazu Falls (Brazil) + Parque das Aves",
-  "es": "Cataratas del Iguazú (Brasil) + Parque das Aves"
- },
- "Cataratas Brasileiras + transporte": {
-  "en": "Iguazu Falls (Brazil) + Transfer",
-  "es": "Cataratas del Iguazú (Brasil) + Traslado"
- },
- "Kattamaram 2 pôr do sol + jantar + transporte": {
-  "en": "Kattamaram 2 · Sunset + Dinner + Transfer",
-  "es": "Kattamaram 2 · Atardecer + Cena + Traslado"
- },
- "Marco das Três Fronteiras + ingresso + transporte + jantar": {
-  "en": "Three Borders Landmark + Admission + Transfer + Dinner",
-  "es": "Hito de las Tres Fronteras + Entrada + Traslado + Cena"
- },
- "Jantar Rafain + transporte": {
-  "en": "Rafain · Dinner + Transfer",
-  "es": "Rafain · Cena + Traslado"
- },
- "Wonder Park: 3 atrações + transporte": {
-  "en": "Wonder Park · 3 attractions + Transfer",
-  "es": "Wonder Park · 3 atracciones + Traslado"
- },
- "Combo Dreams: 5 atrativos + transporte": {
-  "en": "Dreams Combo · 5 attractions + Transfer",
-  "es": "Dreams Combo · 5 atracciones + Traslado"
- },
- "Dreams Day: 6 atrativos + transporte": {
-  "en": "Dreams Day · 6 attractions + Transfer",
-  "es": "Dreams Day · 6 atracciones + Traslado"
- },
- "Dreams Day: 6 atrativos": {
-  "en": "Dreams Day · 6 attractions",
-  "es": "Dreams Day · 6 atracciones"
- },
- "Roda Gigante + Marco das 3 Fronteiras": {
-  "en": "Ferris wheel + Three Borders Landmark",
-  "es": "Noria panorámica + Hito de las Tres Fronteras"
- },
- "City Tour Foz + Mesquita Árabe": {
-  "en": "Foz city tour + Arab Mosque",
-  "es": "Recorrido por la ciudad de Foz + Mezquita Árabe"
- },
- "Itaipu Panorâmica + transporte": {
-  "en": "Itaipu panoramic tour + Transfer",
-  "es": "Visita panorámica a Itaipú + Traslado"
- },
- "By Night Argentina + jantar El Quincho del Tio Querido": {
-  "en": "Argentina by night + El Quincho del Tio Querido · Dinner",
-  "es": "Argentina de noche + El Quincho del Tio Querido · Cena"
- },
- "Marco das 3 Fronteiras + transporte": {
-  "en": "Three Borders Landmark + Transfer",
-  "es": "Hito de las Tres Fronteras + Traslado"
- },
- "Foz do Iguaçu": {
-  "en": "Foz do Iguaçu",
-  "es": "Foz do Iguaçu"
- },
- "Jaguaretê Dicas de Foz": {
-  "en": "Jaguaretê Dicas de Foz",
-  "es": "Jaguaretê Dicas de Foz"
- },
- "Livro digital": {
-  "en": "Digital book",
-  "es": "Libro digital"
- },
- "Um olhar sobre a pedra, a mata e a água do Iguaçu.": {
-  "en": "A close look at the rock, forest and water of Iguazu.",
-  "es": "Una mirada a la roca, la selva y el agua del Iguazú."
- },
- "Consultar o livro pelo WhatsApp": {
-  "en": "Ask about the book on WhatsApp",
-  "es": "Consultar por el libro en WhatsApp"
- },
- "Continuar na Stripe": {
-  "en": "Continue to Stripe",
-  "es": "Continuar a Stripe"
- },
- "Pagamento online disponível apenas para compras fora do Brasil.": {
-  "en": "Online payment is available only for purchases outside Brazil.",
-  "es": "El pago en línea está disponible solo para compras fuera de Brasil."
- },
- "Ir para o pagamento": {
-  "en": "Continue to payment",
-  "es": "Ir al pago"
- },
- "O preço é definido em reais. O valor em dólares é aproximado. Confira a moeda e o total na Kiwify antes de pagar.": {
-  "en": "The price is set in Brazilian reais. The US dollar amount is an estimate. Check the currency and total on Kiwify before paying.",
-  "es": "El precio se fija en reales brasileños. El importe en dólares es aproximado. Revisa la moneda y el total en Kiwify antes de pagar."
- },
- "Após pagar, envie o número do pedido pelo WhatsApp da Jaguaretê para combinar o atendimento.": {
-  "en": "After paying, send your order number to Jaguaretê on WhatsApp to arrange your service.",
-  "es": "Después de pagar, envía tu número de pedido a Jaguaretê por WhatsApp para coordinar el servicio."
- },
- "O preço é US$ 99. Confira o total na sua moeda antes de pagar.": {
-  "en": "The price is US$99. Check the total in your currency before paying.",
-  "es": "El precio es de US$ 99. Revisa el total en tu moneda antes de pagar."
- },
- "Já comprei o guia": {
-  "en": "I already bought the guide",
-  "es": "Ya compré la guía"
- },
- "Aguardando a confirmação do pagamento.": {
-  "en": "Waiting for payment confirmation.",
-  "es": "Esperando la confirmación del pago."
- },
- "O que você recebe": {
-  "en": "What’s included",
-  "es": "Qué incluye"
- },
- "Mapas das três cidades, orientações de transporte e indicações de passeios e hotéis para consultar durante a viagem.": {
-  "en": "Maps of all three cities, transport tips and suggestions for hotels and things to do during your trip.",
-  "es": "Mapas de las tres ciudades, consejos de transporte y sugerencias de paseos y hoteles para consultar durante el viaje."
- },
- "Ver preço e condições": {
-  "en": "View price and purchase details",
-  "es": "Ver precio y condiciones"
- },
- "Você paga uma única vez na Kiwify e pode conferir a moeda e o total antes de concluir.": {
-  "en": "Pay once through Kiwify. You can review the currency and total before you pay.",
-  "es": "El pago se realiza una sola vez en Kiwify. Podés revisar la moneda y el total antes de pagar."
- },
- "Após a aprovação, instale o guia no celular e ative o acesso com o e-mail da compra e o número completo do pedido.": {
-  "en": "Once payment is approved, install the guide on your phone. Use your purchase email and full order number to activate it.",
-  "es": "Una vez aprobado el pago, instalá la guía en tu celular y activala con el correo de la compra y el número completo del pedido."
- },
- "Ver um roteiro gratuito": {
-  "en": "Explore a free itinerary",
-  "es": "Ver un itinerario gratuito"
- },
- "Tirar dúvidas pelo WhatsApp": {
-  "en": "Ask a question on WhatsApp",
-  "es": "Consultar por WhatsApp"
- },
- "Conferindo a disponibilidade do pagamento…": {
-  "en": "Checking payment availability…",
-  "es": "Comprobando la disponibilidad del pago…"
- }
+  "Ir para o conteúdo": {
+    "en": "Skip to content",
+    "es": "Ir al contenido"
+  },
+  "Planeje sua viagem para Foz do Iguaçu com roteiros personalizados, passeios e consultoria turística Jaguaretê Dicas de Foz.": {
+    "en": "Plan your trip to Foz do Iguaçu with tailor-made itineraries, tours and travel advice from Jaguaretê Dicas de Foz.",
+    "es": "Planifica tu viaje a Foz do Iguaçu con itinerarios a medida, excursiones y asesoramiento de Jaguaretê Dicas de Foz."
+  },
+  "Jaguaretê Dicas de Foz | Roteiros e experiências": {
+    "en": "Jaguaretê Dicas de Foz | Itineraries and experiences",
+    "es": "Jaguaretê Dicas de Foz | Itinerarios y experiencias"
+  },
+  "Jaguaretê Dicas de Foz: logomarca e fotografia": {
+    "en": "Jaguaretê Dicas de Foz logo and photo",
+    "es": "Logotipo y fotografía de Jaguaretê Dicas de Foz"
+  },
+  "Navegação principal": {
+    "en": "Main navigation",
+    "es": "Navegación principal"
+  },
+  "Serviços": {
+    "en": "Services",
+    "es": "Servicios"
+  },
+  "Passeios": {
+    "en": "Experiences",
+    "es": "Paseos"
+  },
+  "Como funciona": {
+    "en": "How it works",
+    "es": "Cómo funciona"
+  },
+  "Comunidade": {
+    "en": "Community",
+    "es": "Comunidad"
+  },
+  "Concierge em Foz do Iguaçu": {
+    "en": "Your concierge in Foz do Iguaçu",
+    "es": "Tu concierge en Foz do Iguaçu"
+  },
+  "Sua viagem a Foz, no seu ritmo.": {
+    "en": "Foz do Iguaçu at your own pace.",
+    "es": "Tu viaje a Foz, a tu ritmo."
+  },
+  "Escolha um roteiro em PDF, converse comigo por vídeo ou tenha orientação durante a viagem.": {
+    "en": "Choose a PDF itinerary, meet me by video or get guidance during your trip.",
+    "es": "Elige un itinerario en PDF, habla conmigo por videollamada o recibe orientación durante el viaje."
+  },
+  "Comparar serviços": {
+    "en": "Compare services",
+    "es": "Comparar servicios"
+  },
+  "Explorar passeios": {
+    "en": "Explore activities",
+    "es": "Explorar paseos"
+  },
+  "Planeje do seu jeito": {
+    "en": "Plan your way",
+    "es": "Planifica a tu manera"
+  },
+  "Nossos serviços para sua próxima viagem": {
+    "en": "Our services for your next trip",
+    "es": "Nuestros servicios para tu próximo viaje"
+  },
+  "Do roteiro sob medida à orientação para cruzar a fronteira. Escolha o serviço que faz sentido para sua viagem. A contratação é feita antes do atendimento.": {
+    "en": "From a tailored itinerary to border-crossing guidance. Choose the service that suits your trip. Services are purchased before personalized assistance begins.",
+    "es": "Desde un itinerario a medida hasta orientación para cruzar la frontera. Elige el servicio adecuado para tu viaje. La contratación se realiza antes de la atención personalizada."
+  },
+  "Paisagem de Foz do Iguaçu para roteiro personalizado": {
+    "en": "Foz do Iguaçu scenery for a tailor-made itinerary",
+    "es": "Paisaje de Foz do Iguaçu para un itinerario personalizado"
+  },
+  "Roteiro personalizado em PDF": {
+    "en": "Personalized PDF itinerary",
+    "es": "Itinerario personalizado en PDF"
+  },
+  "Selecione seus passeios e receba um planejamento conforme seu tempo, interesses e perfil.": {
+    "en": "Select your experiences and receive a plan tailored to your time, interests and travel style.",
+    "es": "Selecciona tus paseos y recibe una planificación según tu tiempo, intereses y perfil."
+  },
+  "pelo planejamento": {
+    "en": "for planning",
+    "es": "por la planificación"
+  },
+  "Consultoria turística online": {
+    "en": "Online travel consultation",
+    "es": "Consultoría turística online"
+  },
+  "Uma videochamada individual de até 1 hora para tirar dúvidas e planejar sua viagem.": {
+    "en": "An individual video call of up to 1 hour to answer questions and plan your trip.",
+    "es": "Una videollamada individual de hasta 1 hora para aclarar dudas y planificar tu viaje."
+  },
+  "Consultar horários e contrato": {
+    "en": "Ask about times and the contract",
+    "es": "Consultar horarios y contrato"
+  },
+  "Assessoria durante a viagem": {
+    "en": "Support during your trip",
+    "es": "Asesoría durante el viaje"
+  },
+  "Orientação remota por WhatsApp durante até cinco dias consecutivos, conforme condições contratadas.": {
+    "en": "Remote guidance via WhatsApp for up to five consecutive days, under the agreed service conditions.",
+    "es": "Orientación remota por WhatsApp durante hasta cinco días consecutivos, según las condiciones contratadas."
+  },
+  "Contratar assessoria": {
+    "en": "Book travel support",
+    "es": "Contratar asesoría"
+  },
+  "Planejamento de grupos e excursões": {
+    "en": "Group and excursion planning",
+    "es": "Planificación de grupos y excursiones"
+  },
+  "Grupos e excursões": {
+    "en": "Groups and excursions",
+    "es": "Grupos y excursiones"
+  },
+  "Análise inicial de opções de roteiro, hospedagem e logística. Serviços adicionais sob orçamento.": {
+    "en": "Initial review of itinerary, accommodation and logistics options. Additional services are quoted separately.",
+    "es": "Análisis inicial de opciones de itinerario, alojamiento y logística. Servicios adicionales con presupuesto aparte."
+  },
+  "Planejar meu grupo": {
+    "en": "Plan my group trip",
+    "es": "Planificar mi grupo"
+  },
+  "Surpresa romântica em hotel": {
+    "en": "Romantic surprise at a hotel",
+    "es": "Sorpresa romántica en un hotel"
+  },
+  "Momentos especiais em hotéis": {
+    "en": "Special moments at hotels",
+    "es": "Momentos especiales en hoteles"
+  },
+  "Ideias para experiências românticas e celebrações. Execução e itens são cobrados à parte, conforme disponibilidade.": {
+    "en": "Ideas for romantic experiences and celebrations. Arrangements and items are charged separately, subject to availability.",
+    "es": "Ideas para experiencias románticas y celebraciones. La ejecución y los artículos se cobran aparte, según disponibilidad."
+  },
+  "Planejar surpresa": {
+    "en": "Plan a surprise",
+    "es": "Planificar una sorpresa"
+  },
+  "Documentos para Argentina e Paraguai": {
+    "en": "Documents for Argentina and Paraguay",
+    "es": "Documentos para Argentina y Paraguay"
+  },
+  "Guia informativo sobre documentação, crianças, autorizações e orientações para viagens internacionais.": {
+    "en": "An information guide covering documents, children, authorizations and international travel guidance.",
+    "es": "Guía informativa sobre documentos, menores, autorizaciones y orientación para viajes internacionales."
+  },
+  "Comprar guia": {
+    "en": "Buy the guide",
+    "es": "Comprar la guía"
+  },
+  "Conhecimento local": {
+    "en": "Local knowledge",
+    "es": "Conocimiento local"
+  },
+  "Foz tem muito mais para descobrir.": {
+    "en": "There is so much more to discover in Foz.",
+    "es": "Foz tiene mucho más por descubrir."
+  },
+  "Sou Gio Bernal, profundo conhecedor do turismo de Foz do Iguaçu, com mais de dez anos de experiência no destino. Roteiros feitos para seu estilo, com atenção aos detalhes e às experiências que realmente combinam com sua viagem.": {
+    "en": "I am Gio Bernal, with in-depth knowledge of tourism in Foz do Iguaçu and over ten years of experience in the destination. Itineraries shaped around your style, with attention to detail and experiences that suit your trip.",
+    "es": "Soy Gio Bernal, profundo conocedor del turismo de Foz do Iguaçu, con más de diez años de experiencia en el destino. Itinerarios a tu medida, con atención a los detalles y a las experiencias que combinan con tu viaje."
+  },
+  "Explorar catálogo de passeios": {
+    "en": "Explore the tour catalog",
+    "es": "Explorar el catálogo de excursiones"
+  },
+  "Simples e transparente": {
+    "en": "Simple and transparent",
+    "es": "Simple y transparente"
+  },
+  "Como contratar em 3 passos": {
+    "en": "How to book in 3 steps",
+    "es": "Cómo contratar en 3 pasos"
+  },
+  "Explore o catálogo": {
+    "en": "Explore the catalog",
+    "es": "Explora el catálogo"
+  },
+  "Confira as experiências, os valores de referência e as informações de cada passeio. Para um planejamento personalizado, escolha um dos serviços de Gio.": {
+    "en": "Explore experiences, indicative prices and details for each outing. For a personal itinerary, choose one of Gio’s services.",
+    "es": "Explora experiencias, precios orientativos y detalles de cada paseo. Para un plan personalizado, elige uno de los servicios de Gio."
+  },
+  "Contrate e pague": {
+    "en": "Book and pay",
+    "es": "Contrata y paga"
+  },
+  "Consulte os valores e as condições de cada serviço. Para a videochamada, peça a Gio o contrato e os horários disponíveis.": {
+    "en": "Check the price and terms of each service. For a video call, ask Gio for the contract and available times.",
+    "es": "Consulta los precios y condiciones de cada servicio. Para una videollamada, pídele a Gio el contrato y los horarios disponibles."
+  },
+  "Receba as orientações": {
+    "en": "Get your next steps",
+    "es": "Recibe las indicaciones"
+  },
+  "Siga as instruções enviadas após a confirmação do pagamento para receber o material, enviar sua seleção ou combinar o atendimento.": {
+    "en": "After payment is confirmed, follow the instructions to receive your material, send your selection or arrange your consultation.",
+    "es": "Tras la confirmación del pago, sigue las instrucciones para recibir el material, enviar tu selección o coordinar la atención."
+  },
+  "Experiências para sua viagem": {
+    "en": "Experiences for your trip",
+    "es": "Experiencias para tu viaje"
+  },
+  "Explore nosso catálogo de passeios": {
+    "en": "Explore our tour catalog",
+    "es": "Explora nuestro catálogo de excursiones"
+  },
+  "Escolha os passeios de que mais gosta e guarde sua seleção. Se quiser um roteiro personalizado, contrate o planejamento em PDF.": {
+    "en": "Choose the experiences you like and save your selection. For a tailored itinerary, book the PDF planning service.",
+    "es": "Elige los paseos que te interesan y guarda tu selección. Para un itinerario a medida, contrata el servicio de planificación en PDF."
+  },
+  "Abrir catálogo de passeios →": {
+    "en": "Open the tour catalog →",
+    "es": "Abrir el catálogo de excursiones →"
+  },
+  "Já pagou? Acesse o formulário Minha seleção pelo link enviado após a compra. A liberação depende da confirmação do pedido.": {
+    "en": "Already paid? Open My Selection using the link sent after your purchase. The form becomes available once your order is confirmed.",
+    "es": "¿Ya pagaste? Abre Mi selección desde el enlace que recibiste después de la compra. El formulario estará disponible cuando se confirme el pedido."
+  },
+  "Argentina e Paraguai": {
+    "en": "Argentina and Paraguay",
+    "es": "Argentina y Paraguay"
+  },
+  "Viaje preparado para cruzar a fronteira": {
+    "en": "Be prepared to cross the border",
+    "es": "Viaja preparado para cruzar la frontera"
+  },
+  "Orientações para quem planeja visitar a Argentina ou o Paraguai, com atenção a documentos e viagens com crianças.": {
+    "en": "Guidance on visiting Argentina or Paraguay, including documents and travelling with children.",
+    "es": "Orientación para visitar Argentina o Paraguay, con información sobre documentos y viajes con niños."
+  },
+  "Após a confirmação do pagamento, receba por e-mail as orientações para acessar seu material. As exigências de entrada devem ser verificadas junto às autoridades competentes.": {
+    "en": "After payment confirmation, receive access instructions by email. Entry requirements must be checked with the relevant authorities.",
+    "es": "Tras confirmar el pago, recibe por correo las instrucciones de acceso. Los requisitos de entrada deben verificarse con las autoridades competentes."
+  },
+  "Um olhar local, novas descobertas": {
+    "en": "A local perspective, new discoveries",
+    "es": "Una mirada local, nuevos descubrimientos"
+  },
+  "Comunidade Jaguaretê Dicas de Foz": {
+    "en": "Jaguaretê Dicas de Foz Community",
+    "es": "Comunidad Jaguaretê Dicas de Foz"
+  },
+  "Foz tem mais do que aparece nos roteiros. Descubra comigo. Turistas e moradores de Foz estão convidados a participar do nosso grupo no WhatsApp e acompanhar indicações de hospedagem, passeios e experiências.": {
+    "en": "Foz has more to offer than the usual itineraries. Discover it with me. Visitors and locals are invited to join our WhatsApp group for accommodation, sightseeing and experience suggestions.",
+    "es": "Foz tiene más de lo que aparece en los itinerarios. Descúbrelo conmigo. Turistas y residentes están invitados a nuestro grupo de WhatsApp para conocer sugerencias de alojamiento, paseos y experiencias."
+  },
+  "Entre na Comunidade Jaguaretê Dicas de Foz e fique por dentro das novidades do destino.": {
+    "en": "Join the Jaguaretê Dicas de Foz community and keep up with destination news.",
+    "es": "Únete a la Comunidad Jaguaretê Dicas de Foz y conoce las novedades del destino."
+  },
+  "Participar da comunidade": {
+    "en": "Join the community",
+    "es": "Unirme a la comunidad"
+  },
+  "Acompanhar no Instagram →": {
+    "en": "Follow us on Instagram →",
+    "es": "Seguir en Instagram →"
+  },
+  "A comunidade compartilha conteúdo e inspiração. Orientações e roteiros personalizados são serviços pagos.": {
+    "en": "The community shares content and inspiration. Personalized guidance and itineraries are paid services.",
+    "es": "La comunidad comparte contenido e inspiración. La orientación y los itinerarios personalizados son servicios pagos."
+  },
+  "Sua opinião importa": {
+    "en": "Your opinion matters",
+    "es": "Tu opinión importa"
+  },
+  "Conte como foi sua experiência.": {
+    "en": "Tell us about your experience.",
+    "es": "Cuéntanos cómo fue tu experiencia."
+  },
+  "Avalie a Jaguaretê Dicas de Foz no Google e ajude outras pessoas a conhecerem nosso trabalho.": {
+    "en": "Review Jaguaretê Dicas de Foz on Google and help others discover our work.",
+    "es": "Evalúa a Jaguaretê Dicas de Foz en Google y ayuda a otras personas a conocer nuestro trabajo."
+  },
+  "Avaliar no Google →": {
+    "en": "Review on Google →",
+    "es": "Evaluar en Google →"
+  },
+  "Roteiros personalizados • Turismo em Foz do Iguaçu": {
+    "en": "Personalized itineraries • Tourism in Foz do Iguaçu",
+    "es": "Itinerarios personalizados • Turismo en Foz do Iguaçu"
+  },
+  "Contratar atendimento com o Gio": {
+    "en": "Book a service with Gio",
+    "es": "Contratar un servicio con Gio"
+  },
+  "Serviços de consultoria e planejamento. Ingressos e serviços de terceiros são contratados separadamente.": {
+    "en": "Consultation and planning services. Tickets and third-party services are purchased separately.",
+    "es": "Servicios de consultoría y planificación. Las entradas y los servicios de terceros se contratan por separado."
+  },
+  "Assessoria durante a viagem | Jaguaretê Dicas de Foz": {
+    "en": "On-trip support · Jaguaretê Dicas de Foz",
+    "es": "Asistencia durante el viaje · Jaguaretê Dicas de Foz"
+  },
+  "← Serviços": {
+    "en": "← Services",
+    "es": "← Servicios"
+  },
+  "Valor do serviço": {
+    "en": "Service price",
+    "es": "Precio del servicio"
+  },
+  "Li e aceito o escopo e o preço deste serviço.": {
+    "en": "I have read and accept the scope and price of this service.",
+    "es": "He leído y acepto el alcance y el precio de este servicio."
+  },
+  "Tirar uma dúvida com Gio": {
+    "en": "Ask Gio a question",
+    "es": "Consultar a Gio"
+  },
+  "Roteiro personalizado em PDF | Jaguaretê Dicas de Foz": {
+    "en": "Personalized PDF itinerary · Jaguaretê Dicas de Foz",
+    "es": "Itinerario personalizado en PDF · Jaguaretê Dicas de Foz"
+  },
+  "Grupos e excursões | Jaguaretê Dicas de Foz": {
+    "en": "Groups and excursions · Jaguaretê Dicas de Foz",
+    "es": "Grupos y excursiones · Jaguaretê Dicas de Foz"
+  },
+  "Momentos especiais em hotéis | Jaguaretê Dicas de Foz": {
+    "en": "Special occasions at hotels · Jaguaretê Dicas de Foz",
+    "es": "Momentos especiales en hoteles · Jaguaretê Dicas de Foz"
+  },
+  "Documentos para Argentina e Paraguai | Jaguaretê Dicas de Foz": {
+    "en": "Travel documents for Argentina and Paraguay · Jaguaretê Dicas de Foz",
+    "es": "Documentos para viajar a Argentina y Paraguay · Jaguaretê Dicas de Foz"
+  },
+  "Consultoria turística online | Jaguaretê Dicas de Foz": {
+    "en": "Online travel consultation | Jaguaretê Dicas de Foz",
+    "es": "Consultoría turística en línea | Jaguaretê Dicas de Foz"
+  },
+  "Planeje sua viagem a Foz em uma videochamada individual de até 1 hora. Consulte o contrato e os horários com Gio.": {
+    "en": "Plan your trip to Foz in a one-to-one video call of up to one hour. Ask Gio about the contract and available times.",
+    "es": "Planifica tu viaje a Foz en una videollamada individual de hasta una hora. Consulta con Gio el contrato y los horarios disponibles."
+  },
+  "A consultoria é uma videochamada individual de até 1 hora para planejar sua viagem a Foz do Iguaçu.": {
+    "en": "A private video call of up to one hour to plan your trip to Foz do Iguaçu.",
+    "es": "Una videollamada individual de hasta una hora para planificar tu viaje a Foz do Iguaçu."
+  },
+  "Consulte o contrato e os horários com Gio antes de pagar.": {
+    "en": "Ask Gio for the contract and available times before paying.",
+    "es": "Pídele a Gio el contrato y los horarios disponibles antes de pagar."
+  },
+  "Pedir o contrato pelo WhatsApp": {
+    "en": "Request the contract on WhatsApp",
+    "es": "Pedir el contrato por WhatsApp"
+  },
+  "Contrato e pagamento": {
+    "en": "Contract and payment",
+    "es": "Contrato y pago"
+  },
+  "Ler o contrato em PDF": {
+    "en": "Read the contract PDF",
+    "es": "Leer el contrato en PDF"
+  },
+  "Nome completo": {
+    "en": "Full name",
+    "es": "Nombre completo"
+  },
+  "E-mail": {
+    "en": "Email",
+    "es": "Correo electrónico"
+  },
+  "WhatsApp com DDD e país": {
+    "en": "WhatsApp with area and country codes",
+    "es": "WhatsApp con código de área y país"
+  },
+  "Os dados identificam seu aceite e permitem que Gio entre em contato sobre a consultoria.": {
+    "en": "Your details identify your acceptance and allow Gio to contact you about the consultation.",
+    "es": "Tus datos identifican tu aceptación y permiten que Gio te contacte sobre la consultoría."
+  },
+  "Registrar aceite": {
+    "en": "Record acceptance",
+    "es": "Registrar aceptación"
+  },
+  "Sua referência de aceite": {
+    "en": "Your acceptance reference",
+    "es": "Tu referencia de aceptación"
+  },
+  "Baixar comprovante do aceite": {
+    "en": "Download acceptance receipt",
+    "es": "Descargar comprobante de aceptación"
+  },
+  "Pedir por e-mail": {
+    "en": "Request by email",
+    "es": "Pedir por correo electrónico"
+  },
+  "Explore passeios, gastronomia e transportes em Foz do Iguaçu. Busque por nome e selecione suas experiências com Jaguaretê Dicas de Foz.": {
+    "en": "Explore tours, dining and transportation in Foz do Iguaçu. Search by name and choose your experiences with Jaguaretê Dicas de Foz.",
+    "es": "Explora excursiones, gastronomía y transporte en Foz do Iguaçu. Busca por nombre y elige tus experiencias con Jaguaretê Dicas de Foz."
+  },
+  "Passeios em Foz | Jaguaretê Dicas de Foz": {
+    "en": "Experiences in Foz | Jaguaretê Dicas de Foz",
+    "es": "Paseos en Foz | Jaguaretê Dicas de Foz"
+  },
+  "Principal": {
+    "en": "Main",
+    "es": "Principal"
+  },
+  "Site oficial →": {
+    "en": "Official website →",
+    "es": "Sitio oficial →"
+  },
+  "Explorar": {
+    "en": "Explore",
+    "es": "Explorar"
+  },
+  "Minha seleção": {
+    "en": "My selection",
+    "es": "Mi selección"
+  },
+  "O destino, do seu jeito": {
+    "en": "The destination, your way",
+    "es": "El destino, a tu manera"
+  },
+  "O que você quer": {
+    "en": "What would you like",
+    "es": "¿Qué quieres"
+  },
+  "viver em Foz?": {
+    "en": "to experience in Foz?",
+    "es": "vivir en Foz?"
+  },
+  "Encontre uma experiência, consulte os detalhes e salve seus favoritos. Depois, encaminhe sua seleção para a contratação do planejamento personalizado.": {
+    "en": "Find an experience, check the details and save your favourites. Then forward your selection to purchase personalized planning.",
+    "es": "Encuentra una experiencia, consulta los detalles y guarda tus favoritos. Después, envía tu selección para contratar la planificación personalizada."
+  },
+  "Encontrar passeios": {
+    "en": "Find experiences",
+    "es": "Encontrar paseos"
+  },
+  "Busque por Cataratas, barco, jantar…": {
+    "en": "Search for waterfalls, boat rides, dinner…",
+    "es": "Busca cataratas, barco, cena…"
+  },
+  "Buscar passeios": {
+    "en": "Search experiences",
+    "es": "Buscar paseos"
+  },
+  "Ordenar passeios": {
+    "en": "Sort experiences",
+    "es": "Ordenar paseos"
+  },
+  "Destaques": {
+    "en": "Highlights",
+    "es": "Destacados"
+  },
+  "Nome: A a Z": {
+    "en": "Name: A to Z",
+    "es": "Nombre: A a Z"
+  },
+  "Menor valor": {
+    "en": "Lowest price",
+    "es": "Menor precio"
+  },
+  "Só selecionados": {
+    "en": "Selected only",
+    "es": "Solo seleccionados"
+  },
+  "Categorias": {
+    "en": "Categories",
+    "es": "Categorías"
+  },
+  "Mostrar mais experiências": {
+    "en": "Show more experiences",
+    "es": "Mostrar más experiencias"
+  },
+  "Ative o JavaScript para consultar o catálogo e selecionar passeios.": {
+    "en": "Enable JavaScript to view the catalog and select tours.",
+    "es": "Activa JavaScript para consultar el catálogo y seleccionar excursiones."
+  },
+  "Tudo reunido em um lugar": {
+    "en": "Everything in one place",
+    "es": "Todo reunido en un lugar"
+  },
+  "Toque em um item para retirá-lo. Sua seleção fica salva neste navegador.": {
+    "en": "Tap an item to remove it. Your selection is saved in this browser.",
+    "es": "Toca un elemento para quitarlo. Tu selección se guarda en este navegador."
+  },
+  "Enviar minha seleção →": {
+    "en": "Forward selection to the concierge →",
+    "es": "Enviar selección al concierge →"
+  },
+  "Já contratei: confirmar pedido": {
+    "en": "Already purchased: confirm order",
+    "es": "Ya contraté: confirmar pedido"
+  },
+  "Copiar seleção": {
+    "en": "Copy selection",
+    "es": "Copiar selección"
+  },
+  "Limpar seleção": {
+    "en": "Clear selection",
+    "es": "Borrar selección"
+  },
+  "Selecionar não efetua compra nem reserva. Valores de referência preservados do catálogo de novembro de 2026, sujeitos à confirmação de tarifa, inclusões e disponibilidade. Ingressos e transportes podem ser vendidos separadamente.": {
+    "en": "Selecting does not make a purchase or reservation. Reference prices from the November 2026 catalogue are subject to confirmation of rates, inclusions and availability. Tickets and transport may be sold separately.",
+    "es": "Seleccionar no realiza una compra ni una reserva. Los precios de referencia del catálogo de noviembre de 2026 están sujetos a confirmación de tarifa, inclusiones y disponibilidad. Entradas y transportes pueden venderse por separado."
+  },
+  "Site oficial": {
+    "en": "Official website",
+    "es": "Sitio oficial"
+  },
+  "Comunidade Jaguaretê Dicas de Foz no WhatsApp": {
+    "en": "Jaguaretê Dicas de Foz community on WhatsApp",
+    "es": "Comunidad Jaguaretê Dicas de Foz en WhatsApp"
+  },
+  "Fotografias e dados preservados do catálogo fornecido.": {
+    "en": "Photographs and details retained from the supplied catalogue.",
+    "es": "Fotografías y datos conservados del catálogo proporcionado."
+  },
+  "Fechar ×": {
+    "en": "Close ×",
+    "es": "Cerrar ×"
+  },
+  "Fale com o Gio | Jaguaretê Dicas de Foz": {
+    "en": "Contact Gio | Jaguaretê Dicas de Foz",
+    "es": "Habla con Gio | Jaguaretê Dicas de Foz"
+  },
+  "Veja os serviços e fale diretamente com Jaguaretê Dicas de Foz pelo WhatsApp ou e-mail.": {
+    "en": "Explore our services and contact Jaguaretê Dicas de Foz directly by WhatsApp or email.",
+    "es": "Consulta los servicios y habla directamente con Jaguaretê Dicas de Foz por WhatsApp o correo electrónico."
+  },
+  "Voltar ao site": {
+    "en": "Back to the website",
+    "es": "Volver al sitio"
+  },
+  "Como posso ajudar?": {
+    "en": "How can I help?",
+    "es": "¿Cómo puedo ayudarte?"
+  },
+  "Escolha seu serviço ou fale comigo pelo WhatsApp. Se preferir, envie um e-mail.": {
+    "en": "Choose a service or contact me on WhatsApp. You can also send an email.",
+    "es": "Elige un servicio o escríbeme por WhatsApp. También puedes enviar un correo."
+  },
+  "Falar com o Gio no WhatsApp →": {
+    "en": "Chat with Gio on WhatsApp →",
+    "es": "Hablar con Gio por WhatsApp →"
+  },
+  "Enviar e-mail": {
+    "en": "Send an email",
+    "es": "Enviar correo"
+  },
+  "Foz tem mais do que aparece nos roteiros. Descubra comigo.": {
+    "en": "There’s more to Foz than the usual itineraries. Come discover it with me.",
+    "es": "Foz tiene mucho más de lo que aparece en los itinerarios. Descúbrelo conmigo."
+  },
+  "Quero ficar por dentro →": {
+    "en": "Keep me in the loop →",
+    "es": "Quiero estar al tanto →"
+  },
+  "Sua seleção de passeios está pronta.": {
+    "en": "Your experience selection is ready.",
+    "es": "Tu selección de paseos está lista."
+  },
+  "Conferir seleção": {
+    "en": "Review selection",
+    "es": "Revisar selección"
+  },
+  "A seleção será incluída na mensagem. Revise e envie no aplicativo escolhido.": {
+    "en": "Your selection will be included in the message. Review and send it in your chosen app.",
+    "es": "La selección se incluirá en el mensaje. Revísalo y envíalo en la aplicación elegida."
+  },
+  "Consultoria online": {
+    "en": "Online consultation",
+    "es": "Consultoría online"
+  },
+  "Videochamada individual de até 1 hora.": {
+    "en": "Individual video call of up to 1 hour.",
+    "es": "Videollamada individual de hasta 1 hora."
+  },
+  "Roteiro em PDF": {
+    "en": "PDF itinerary",
+    "es": "Itinerario en PDF"
+  },
+  "Planejamento conforme seu perfil, tempo e orçamento.": {
+    "en": "Planning based on your profile, time and budget.",
+    "es": "Planificación según tu perfil, tiempo y presupuesto."
+  },
+  "Ver e contratar →": {
+    "en": "View details and book →",
+    "es": "Ver detalles y contratar →"
+  },
+  "Assessoria na viagem": {
+    "en": "Travel support",
+    "es": "Asistencia durante el viaje"
+  },
+  "Suporte pelo WhatsApp por até 5 dias.": {
+    "en": "WhatsApp support for up to 5 days.",
+    "es": "Asistencia por WhatsApp durante hasta 5 días."
+  },
+  "Consulta e planejamento inicial.": {
+    "en": "Initial consultation and planning.",
+    "es": "Consulta y planificación inicial."
+  },
+  "Momentos Especiais": {
+    "en": "Special occasions",
+    "es": "Momentos especiales"
+  },
+  "Planejamento inicial. Execução sob orçamento e autorização do hotel.": {
+    "en": "Initial planning. Execution subject to a quote and hotel permission.",
+    "es": "Planificación inicial. Ejecución sujeta a presupuesto y autorización del hotel."
+  },
+  "Guia de documentos": {
+    "en": "Document guide",
+    "es": "Guía de documentos"
+  },
+  "Informações para viagens à Argentina e ao Paraguai.": {
+    "en": "Information for trips to Argentina and Paraguay.",
+    "es": "Información para viajes a Argentina y Paraguay."
+  },
+  "Os serviços personalizados começam após a confirmação do pagamento. Ingressos, hospedagem, transporte e fornecedores são contratados separadamente.": {
+    "en": "Personalized services start after payment confirmation. Tickets, accommodation, transport and suppliers are contracted separately.",
+    "es": "Los servicios personalizados comienzan tras confirmar el pago. Entradas, alojamiento, transporte y proveedores se contratan por separado."
+  },
+  "Consultar condições da consultoria": {
+    "en": "Ask about consultation terms",
+    "es": "Consultar las condiciones de la consultoría"
+  },
+  "Contato por e-mail · +55 45 99989-6000": {
+    "en": "Contact by email · +55 45 99989-6000",
+    "es": "Contacto por correo · +55 45 99989-6000"
+  },
+  "Links oficiais | Jaguaretê Dicas de Foz Consultoria": {
+    "en": "Official links | Jaguaretê Dicas de Foz Consultoria",
+    "es": "Enlaces oficiales | Jaguaretê Dicas de Foz Consultoria"
+  },
+  "Serviços, passeios, roteiro personalizado e atendimento comercial da Jaguaretê Dicas de Foz Consultoria.": {
+    "en": "Services, tours, personalized itineraries and sales support from Jaguaretê Dicas de Foz Consultoria.",
+    "es": "Servicios, excursiones, itinerarios personalizados y atención comercial de Jaguaretê Dicas de Foz Consultoria."
+  },
+  "Consultoria · conhecimento local": {
+    "en": "Consultation · local knowledge",
+    "es": "Consultoría · conocimiento local"
+  },
+  "Foz tem mais do que aparece nos roteiros.": {
+    "en": "Foz has more than the usual itineraries reveal.",
+    "es": "Foz tiene más de lo que muestran los itinerarios."
+  },
+  "Conheça o destino com um olhar local.": {
+    "en": "Discover the destination through local eyes.",
+    "es": "Conoce el destino con una mirada local."
+  },
+  "Escolher passeios e experiências": {
+    "en": "Choose tours and experiences",
+    "es": "Elegir paseos y experiencias"
+  },
+  "Explore o catálogo e reúna sua seleção": {
+    "en": "Explore the catalogue and make your selection",
+    "es": "Explora el catálogo y reúne tu selección"
+  },
+  "Solicitar roteiro em PDF": {
+    "en": "Order a PDF itinerary",
+    "es": "Solicitar itinerario en PDF"
+  },
+  "Conhecer todos os serviços": {
+    "en": "Explore all services",
+    "es": "Conocer todos los servicios"
+  },
+  "Compare opções, valores e condições": {
+    "en": "Compare options, prices and conditions",
+    "es": "Compara opciones, precios y condiciones"
+  },
+  "Falar com o Gio": {
+    "en": "Contact Gio",
+    "es": "Hablar con Gio"
+  },
+  "Atendimento direto por WhatsApp ou e-mail": {
+    "en": "Direct contact via WhatsApp or email",
+    "es": "Atención directa por WhatsApp o correo"
+  },
+  "Quero ficar por dentro das novidades e experiências em Foz": {
+    "en": "Keep up with news and experiences in Foz",
+    "es": "Conoce las novedades y experiencias de Foz"
+  },
+  "Acompanhar no Instagram": {
+    "en": "Follow on Instagram",
+    "es": "Seguir en Instagram"
+  },
+  "Perfil fechado · peça para seguir e descubra Foz pelo meu olhar": {
+    "en": "Private profile · request to follow and discover Foz through my eyes",
+    "es": "Perfil privado · solicita seguirme y descubre Foz desde mi mirada"
+  },
+  "Visitar o site oficial": {
+    "en": "Visit the official website",
+    "es": "Visitar el sitio oficial"
+  },
+  "Foz do Iguaçu, no seu ritmo": {
+    "en": "Foz do Iguaçu, at your pace",
+    "es": "Foz do Iguaçu, a tu ritmo"
+  },
+  "Consultoria e planejamento personalizados são serviços pagos. Comunidade no WhatsApp e conteúdo no Instagram.": {
+    "en": "Personalized consultation and planning are paid services. Community on WhatsApp and content on Instagram.",
+    "es": "La consultoría y planificación personalizadas son servicios de pago. Comunidad en WhatsApp y contenido en Instagram."
+  },
+  "Gio Bernal · Foz do Iguaçu": {
+    "en": "Gio Bernal · Foz do Iguaçu",
+    "es": "Gio Bernal · Foz do Iguaçu"
+  },
+  "Contato por e-mail": {
+    "en": "Contact by email",
+    "es": "Contacto por correo"
+  },
+  "Minha seleção | Jaguaretê Dicas de Foz": {
+    "en": "My selection · Jaguaretê Dicas de Foz",
+    "es": "Mi selección · Jaguaretê Dicas de Foz"
+  },
+  "Catálogo de passeios": {
+    "en": "Tour catalog",
+    "es": "Catálogo de excursiones"
+  },
+  "Seu próximo passo": {
+    "en": "Your next step",
+    "es": "Tu próximo paso"
+  },
+  "Confirme seu pedido para organizar os detalhes do atendimento.": {
+    "en": "Confirm your order to organize your service details.",
+    "es": "Confirma tu pedido para organizar los detalles de tu atención."
+  },
+  "Consulte o comprovante da compra": {
+    "en": "Check your purchase receipt",
+    "es": "Consulta el comprobante de compra"
+  },
+  "E-mail utilizado na compra": {
+    "en": "Email used for your purchase",
+    "es": "Correo utilizado en la compra"
+  },
+  "Confirmar meu pedido": {
+    "en": "Confirm my order",
+    "es": "Confirmar mi pedido"
+  },
+  "O formulário só será liberado após a consulta do pagamento aprovado. Pix ou boleto gerado ainda não significa pagamento confirmado.": {
+    "en": "The form is unlocked only after approved payment is verified. A generated Pix or payment slip is not confirmation of payment.",
+    "es": "El formulario solo se habilita al verificar el pago aprobado. Generar Pix o boleto no confirma el pago."
+  },
+  "Preciso de ajuda com meu pedido": {
+    "en": "I need help with my order",
+    "es": "Necesito ayuda con mi pedido"
+  },
+  "Serviço contratado": {
+    "en": "Purchased service",
+    "es": "Servicio contratado"
+  },
+  "E-mail para contato": {
+    "en": "Contact email",
+    "es": "Correo de contacto"
+  },
+  "Datas e participantes": {
+    "en": "Dates and travelers",
+    "es": "Fechas y participantes"
+  },
+  "Data de chegada": {
+    "en": "Arrival date",
+    "es": "Fecha de llegada"
+  },
+  "Data de saída": {
+    "en": "Departure date",
+    "es": "Fecha de salida"
+  },
+  "Quantidade de adultos": {
+    "en": "Number of adults",
+    "es": "Cantidad de adultos"
+  },
+  "Quantidade de crianças": {
+    "en": "Number of children",
+    "es": "Cantidad de niños"
+  },
+  "Idades das crianças": {
+    "en": "Children’s ages",
+    "es": "Edades de los niños"
+  },
+  "Ex.: 5, 9": {
+    "en": "E.g. 5, 9",
+    "es": "Ej.: 5, 9"
+  },
+  "Necessidades de acessibilidade (opcional)": {
+    "en": "Accessibility requirements (optional)",
+    "es": "Necesidades de accesibilidad (opcional)"
+  },
+  "Descreva apenas a adaptação necessária, sem diagnósticos.": {
+    "en": "Describe only the accommodation you need. Please leave out medical diagnoses.",
+    "es": "Indica solo la adaptación que necesitas. Omite los diagnósticos médicos."
+  },
+  "Preferências e observações": {
+    "en": "Preferences and notes",
+    "es": "Preferencias y observaciones"
+  },
+  "Confirmo que revisei os dados informados.": {
+    "en": "I confirm I reviewed the information provided.",
+    "es": "Confirmo que revisé los datos proporcionados."
+  },
+  "Li o aviso de privacidade e desejo encaminhar estes dados ao atendimento comercial.": {
+    "en": "I have read the privacy notice and wish to forward this information to the commercial service.",
+    "es": "Leí el aviso de privacidad y deseo enviar estos datos al servicio comercial."
+  },
+  "Como seus dados serão tratados": {
+    "en": "How your data is handled",
+    "es": "Cómo se tratarán tus datos"
+  },
+  "Seus dados serão usados apenas para organizar o serviço contratado, com registro no ambiente Cloudflare da Jaguaretê Dicas de Foz. Ao enviar a mensagem, também serão tratados pelo WhatsApp/Meta. Informe somente idades das crianças e adaptações necessárias, sem documentos, cartões ou diagnósticos. Solicitações sobre dados: o canal de privacidade abaixo. Os registros de atendimento serão revisados em até 90 dias após a conclusão; comprovantes poderão ser mantidos para obrigações legais.": {
+    "en": "Your data is used only to organize the purchased service and stored in the Jaguaretê Dicas de Foz Cloudflare environment. When you send the message, WhatsApp/Meta also processes it. Provide only children’s ages and required adaptations, without documents, cards or diagnoses. Data requests: the privacy contact below. Service records are reviewed within 90 days after completion; receipts may be retained for legal obligations.",
+    "es": "Tus datos se usan solo para organizar el servicio contratado y se registran en Cloudflare de Jaguaretê Dicas de Foz. Al enviar el mensaje, WhatsApp/Meta también los trata. Indica solo edades de niños y adaptaciones necesarias, sin documentos, tarjetas ni diagnósticos. Consultas: el contacto de privacidad de abajo. Los registros se revisan hasta 90 días después de concluir; los comprobantes pueden conservarse por obligaciones legales."
+  },
+  "Na primeira confirmação, sua seleção será registrada uma única vez por pedido. Revise antes de continuar. Para corrigir depois, fale com Gio.": {
+    "en": "Your first confirmation records one selection per order. Review before continuing. Contact Gio for later corrections.",
+    "es": "La primera confirmación registra una selección por pedido. Revisa antes de continuar. Para corregir después, contacta a Gio."
+  },
+  "Revisar e preparar mensagem": {
+    "en": "Review and prepare message",
+    "es": "Revisar y preparar mensaje"
+  },
+  "Confira sua mensagem": {
+    "en": "Review your message",
+    "es": "Revisa tu mensaje"
+  },
+  "Abrir WhatsApp para enviar →": {
+    "en": "Open WhatsApp to send →",
+    "es": "Abrir WhatsApp para enviar →"
+  },
+  "Você precisa conferir a mensagem e tocar em Enviar no WhatsApp. O site não envia automaticamente nem confirma o recebimento.": {
+    "en": "Review the message and tap Send in WhatsApp. The site does not send it automatically or confirm receipt.",
+    "es": "Revisa el mensaje y pulsa Enviar en WhatsApp. El sitio no envía automáticamente ni confirma la recepción."
+  },
+  "Precisa de ajuda com a contratação?": {
+    "en": "Need help with your purchase?",
+    "es": "¿Necesitas ayuda con la contratación?"
+  },
+  "Ative o JavaScript para confirmar o pedido. Para ajuda, use o contato comercial.": {
+    "en": "Enable JavaScript to confirm your order. Contact the sales team if you need help.",
+    "es": "Activa JavaScript para confirmar tu pedido. Si necesitas ayuda, contacta con el equipo comercial."
+  },
+  "Página não encontrada | Jaguaretê Dicas de Foz": {
+    "en": "Page not found | Jaguaretê Dicas de Foz",
+    "es": "Página no encontrada | Jaguaretê Dicas de Foz"
+  },
+  "Página não encontrada": {
+    "en": "Page not found",
+    "es": "Página no encontrada"
+  },
+  "Voltar aos serviços": {
+    "en": "Back to services",
+    "es": "Volver a los servicios"
+  },
+  "Mostrar todos": {
+    "en": "Show all",
+    "es": "Mostrar todos"
+  },
+  "Todos": {
+    "en": "All",
+    "es": "Todos"
+  },
+  "Atrativos": {
+    "en": "Attractions",
+    "es": "Atracciones"
+  },
+  "Gastronomia": {
+    "en": "Dining",
+    "es": "Gastronomía"
+  },
+  "Transportes": {
+    "en": "Transport",
+    "es": "Transportes"
+  },
+  "Combos": {
+    "en": "Combos",
+    "es": "Combos"
+  },
+  "A partir de": {
+    "en": "From",
+    "es": "Desde"
+  },
+  "Ver detalhes": {
+    "en": "View details",
+    "es": "Ver detalles"
+  },
+  "Selecionar +": {
+    "en": "Select +",
+    "es": "Seleccionar +"
+  },
+  "Selecionado ✓": {
+    "en": "Selected ✓",
+    "es": "Seleccionado ✓"
+  },
+  "Nenhum resultado por aqui.": {
+    "en": "No results found.",
+    "es": "No se encontraron resultados."
+  },
+  "Tente outro nome ou escolha outra categoria.": {
+    "en": "Try another name or choose a different category.",
+    "es": "Prueba otro nombre o elige otra categoría."
+  },
+  "Ver todas as experiências": {
+    "en": "View all experiences",
+    "es": "Ver todas las experiencias"
+  },
+  "Nenhuma experiência selecionada ainda. Explore o catálogo e toque em “Selecionar +”.": {
+    "en": "No experiences selected yet. Explore the catalogue and tap “Select +”.",
+    "es": "Aún no hay experiencias seleccionadas. Explora el catálogo y toca “Seleccionar +”."
+  },
+  "Valor de referência": {
+    "en": "Reference price",
+    "es": "Precio de referencia"
+  },
+  "Horários": {
+    "en": "Opening times",
+    "es": "Horarios"
+  },
+  "Duração": {
+    "en": "Duration",
+    "es": "Duración"
+  },
+  "Inclusões": {
+    "en": "Inclusions",
+    "es": "Inclusiones"
+  },
+  "Meia-entrada": {
+    "en": "Reduced admission",
+    "es": "Entrada reducida"
+  },
+  "Consultar funcionamento para a data desejada.": {
+    "en": "Check opening times for your date.",
+    "es": "Consulta el funcionamiento para la fecha deseada."
+  },
+  "Conforme modalidade e programação.": {
+    "en": "Depending on the option and schedule.",
+    "es": "Según la modalidad y programación."
+  },
+  "Consultar inclusões e exclusões antes da contratação.": {
+    "en": "Check inclusions and exclusions before purchasing.",
+    "es": "Consulta inclusiones y exclusiones antes de contratar."
+  },
+  "Consultar regras e documentação do atrativo.": {
+    "en": "Check the attraction's rules and required documents.",
+    "es": "Consulta las reglas y los documentos requeridos por la atracción."
+  },
+  "Informações do catálogo fornecido em novembro de 2026. Confirme programação, regras e disponibilidade antes da contratação.": {
+    "en": "Information from the catalogue supplied in November 2026. Confirm schedules, rules and availability before purchasing.",
+    "es": "Información del catálogo proporcionado en noviembre de 2026. Confirma programación, reglas y disponibilidad antes de contratar."
+  },
+  "Retirar da seleção": {
+    "en": "Remove from selection",
+    "es": "Quitar de la selección"
+  },
+  "Adicionar à minha seleção": {
+    "en": "Add to my selection",
+    "es": "Agregar a mi selección"
+  },
+  "Seleção copiada.": {
+    "en": "Selection copied.",
+    "es": "Selección copiada."
+  },
+  "Todos os dias, 10h às 22h": {
+    "en": "Daily, 10:00–22:00",
+    "es": "Todos los días, de 10:00 a 22:00"
+  },
+  "Todos os dias, 10h às 19h30": {
+    "en": "Daily, 10:00–19:30",
+    "es": "Todos los días, de 10:00 a 19:30"
+  },
+  "Todos os dias, 9h às 21h": {
+    "en": "Daily, 09:00–21:00",
+    "es": "Todos los días, de 09:00 a 21:00"
+  },
+  "Todos os dias, 9h às 18h": {
+    "en": "Daily, 09:00–18:00",
+    "es": "Todos los días, de 09:00 a 18:00"
+  },
+  "Cerca de 30 minutos": {
+    "en": "About 30 minutes",
+    "es": "Aproximadamente 30 minutos"
+  },
+  "Cerca de 1 hora": {
+    "en": "About 1 hour",
+    "es": "Aproximadamente 1 hora"
+  },
+  "Cerca de 40 minutos": {
+    "en": "About 40 minutes",
+    "es": "Aproximadamente 40 minutos"
+  },
+  "Cerca de 2 horas": {
+    "en": "About 2 hours",
+    "es": "Aproximadamente 2 horas"
+  },
+  "Cerca de 3 horas": {
+    "en": "About 3 hours",
+    "es": "Aproximadamente 3 horas"
+  },
+  "Cerca de 10 horas": {
+    "en": "About 10 hours",
+    "es": "Aproximadamente 10 horas"
+  },
+  "Cerca de 2h30": {
+    "en": "About 2 hours 30 minutes",
+    "es": "Aproximadamente 2 horas y 30 minutos"
+  },
+  "Cerca de 1h30": {
+    "en": "About 1 hour 30 minutes",
+    "es": "Aproximadamente 1 hora y 30 minutos"
+  },
+  "Cerca de 20 minutos por volta": {
+    "en": "About 20 minutes per rotation",
+    "es": "Aproximadamente 20 minutos por vuelta"
+  },
+  "Consultar regras do atrativo, elegibilidade e documentação exigida.": {
+    "en": "Check the attraction's rules, eligibility and required documents.",
+    "es": "Consulta las reglas de la atracción, los requisitos y los documentos exigidos."
+  },
+  "Ingresso para o atrativo": {
+    "en": "Attraction admission",
+    "es": "Entrada a la atracción"
+  },
+  "Ingresso e bebidas alcoólicas e não alcoólicas conforme modalidade": {
+    "en": "Admission and alcoholic and non-alcoholic drinks, depending on the option",
+    "es": "Entrada y bebidas alcohólicas y sin alcohol según la modalidad"
+  },
+  "Saídas anunciadas às 8h30 ou 13h30": {
+    "en": "Advertised departures at 08:30 or 13:30",
+    "es": "Salidas anunciadas a las 08:30 o 13:30"
+  },
+  "Ingresso; transporte apenas na opção da tarde, conforme anúncio": {
+    "en": "Admission; transport only with the afternoon option, as advertised",
+    "es": "Entrada; transporte solo en la opción de la tarde, según el anuncio"
+  },
+  "Início anunciado às 8h": {
+    "en": "Advertised start at 08:00",
+    "es": "Inicio anunciado a las 08:00"
+  },
+  "Ingresso e transporte, conforme anúncio": {
+    "en": "Admission and transport, as advertised",
+    "es": "Entrada y transporte, según el anuncio"
+  },
+  "Saída anunciada às 11h30": {
+    "en": "Advertised departure at 11:30",
+    "es": "Salida anunciada a las 11:30"
+  },
+  "Saída anunciada às 16h30": {
+    "en": "Advertised departure at 16:30",
+    "es": "Salida anunciada a las 16:30"
+  },
+  "Passeio de barco e almoço": {
+    "en": "Boat tour and lunch",
+    "es": "Paseo en barco y almuerzo"
+  },
+  "Passeio de barco; almoço não incluído": {
+    "en": "Boat tour; lunch not included",
+    "es": "Paseo en barco; almuerzo no incluido"
+  },
+  "Passeio, jantar buffet e bebida de boas-vindas não alcoólica": {
+    "en": "Tour, buffet dinner and non-alcoholic welcome drink",
+    "es": "Paseo, cena buffet y bebida de bienvenida sin alcohol"
+  },
+  "Passeio de barco; jantar não incluído": {
+    "en": "Boat tour; dinner not included",
+    "es": "Paseo en barco; cena no incluida"
+  },
+  "Consultar horário da data": {
+    "en": "Check opening times for your date",
+    "es": "Consulta el horario para tu fecha"
+  },
+  "Ingresso para uma volta": {
+    "en": "Admission for one rotation",
+    "es": "Entrada para una vuelta"
+  },
+  "Ingresso da atividade; ingresso do Vale dos Dinossauros não incluído": {
+    "en": "Activity admission; Vale dos Dinossauros admission not included",
+    "es": "Entrada a la actividad; entrada al Vale dos Dinossauros no incluida"
+  },
+  "Todos os dias, a partir das 8h30; saídas sujeitas à reserva": {
+    "en": "Daily from 08:30; departures subject to reservation",
+    "es": "Todos los días desde las 08:30; salidas sujetas a reserva"
+  },
+  "Todos os dias, a partir das 8h30; reserva necessária": {
+    "en": "Daily from 08:30; reservation required",
+    "es": "Todos los días desde las 08:30; reserva necesaria"
+  },
+  "Passeio panorâmico pela usina": {
+    "en": "Panoramic tour of the power plant",
+    "es": "Visita panorámica a la central"
+  },
+  "Visita técnica interna; idade mínima anunciada de 14 anos": {
+    "en": "Interior technical tour; advertised minimum age 14",
+    "es": "Visita técnica interior; edad mínima anunciada de 14 años"
+  },
+  "Tarifa diferenciada anunciada para estudantes, idosos, PCDs, professores, doadores de sangue e ID Jovem, mediante requisitos e comprovação. Confirmar elegibilidade e tarifa atual.": {
+    "en": "A reduced rate is advertised for students, seniors, people with disabilities, teachers, blood donors and ID Jovem holders, subject to requirements and proof. Confirm eligibility and current prices.",
+    "es": "Se anuncia tarifa diferenciada para estudiantes, mayores, personas con discapacidad, docentes, donantes de sangre y titulares de ID Jovem, según requisitos y comprobación. Confirma elegibilidad y tarifa vigente."
+  },
+  "Saída": {
+    "en": "Departure",
+    "es": "Salida"
+  },
+  "Guia do Viajante AEB": {
+    "en": "AEB Traveler Guide",
+    "es": "Guía del Viajero AEB"
+  },
+  "Seu guia da Tríplice Fronteira": {
+    "en": "Your guide to the Triple Frontier",
+    "es": "Tu guía de la Triple Frontera"
+  },
+  "Leve Foz do Iguaçu, Ciudad del Este e Puerto Iguazú no celular. Consulte mapas, transportes, passeios e orientações de segurança no seu idioma.": {
+    "en": "Take Foz do Iguaçu, Ciudad del Este and Puerto Iguazú with you on your phone. Find maps, transportation, tours and travel safety tips in your language.",
+    "es": "Lleva Foz do Iguaçu, Ciudad del Este y Puerto Iguazú en tu celular. Consulta mapas, transporte, excursiones y consejos de seguridad en tu idioma."
+  },
+  "Conhecer o aplicativo": {
+    "en": "Explore the app",
+    "es": "Conocer la aplicación"
+  },
+  "Acesso individual para Android e iPhone. Pagamento único.": {
+    "en": "Individual access for Android and iPhone. One-time payment.",
+    "es": "Acceso individual para Android y iPhone. Pago único."
+  },
+  "Já tem um convite? Instalar o guia": {
+    "en": "Have an invitation? Install the guide",
+    "es": "¿Ya tienes una invitación? Instala la guía"
+  },
+  "Comprar com PayPal": {
+    "en": "Buy with PayPal",
+    "es": "Comprar con PayPal"
+  },
+  "Ver formas de pagamento": {
+    "en": "View payment options",
+    "es": "Ver formas de pago"
+  },
+  "Pagamento pelo PayPal": {
+    "en": "Pay with PayPal",
+    "es": "Pago con PayPal"
+  },
+  "País da sua conta PayPal": {
+    "en": "Country of your PayPal account",
+    "es": "País de tu cuenta PayPal"
+  },
+  "Brasil": {
+    "en": "Brazil",
+    "es": "Brasil"
+  },
+  "Outro país": {
+    "en": "Another country",
+    "es": "Otro país"
+  },
+  "Escolha a moeda da sua conta para ver o total antes de pagar.": {
+    "en": "Choose your account currency to view the total before paying.",
+    "es": "Elige la moneda de tu cuenta para ver el total antes de pagar."
+  },
+  "Continuar no PayPal": {
+    "en": "Continue to PayPal",
+    "es": "Continuar en PayPal"
+  },
+  "Aceito o preço e as condições deste serviço.": {
+    "en": "I accept the price and terms of this service.",
+    "es": "Acepto el precio y las condiciones de este servicio."
+  },
+  "O pagamento online está em configuração. Fale com a equipe antes de pagar.": {
+    "en": "We're setting up online payments. Contact Jaguaretê before paying.",
+    "es": "Estamos configurando los pagos en línea. Contacta con Jaguaretê antes de pagar."
+  },
+  "Falar com a Jaguaretê": {
+    "en": "Contact Jaguaretê",
+    "es": "Hablar con Jaguaretê"
+  },
+  "Voltar à compra": {
+    "en": "Back to your purchase",
+    "es": "Volver a la compra"
+  },
+  "Pagamento confirmado": {
+    "en": "Payment confirmed",
+    "es": "Pago confirmado"
+  },
+  "Abrir o aplicativo": {
+    "en": "Open the app",
+    "es": "Abrir la aplicación"
+  },
+  "Continuar para o atendimento": {
+    "en": "Continue to customer service",
+    "es": "Continuar a atención al cliente"
+  },
+  "Guarde a referência do seu pedido.": {
+    "en": "Keep your order reference.",
+    "es": "Guarda la referencia de tu pedido."
+  },
+  "Verificar pagamento": {
+    "en": "Check payment status",
+    "es": "Comprobar el pago"
+  },
+  "Aguardando confirmação do PayPal. Você pode consultar novamente.": {
+    "en": "Waiting for PayPal to confirm. You can check again.",
+    "es": "Esperando la confirmación de PayPal. Puedes volver a consultar."
+  },
+  "Pagamento cancelado. Você pode voltar e tentar novamente.": {
+    "en": "Payment canceled. You can go back and try again.",
+    "es": "Pago cancelado. Puedes volver e intentarlo de nuevo."
+  },
+  "Não foi possível confirmar o pagamento. Fale com a Jaguaretê com a referência do pedido.": {
+    "en": "We couldn't confirm your payment. Contact Jaguaretê with your order reference.",
+    "es": "No pudimos confirmar el pago. Contacta con Jaguaretê e indica la referencia de tu pedido."
+  },
+  "Referência do pedido": {
+    "en": "Order reference",
+    "es": "Referencia del pedido"
+  },
+  "Copiar referência": {
+    "en": "Copy reference",
+    "es": "Copiar referencia"
+  },
+  "Compra cancelada": {
+    "en": "Purchase canceled",
+    "es": "Compra cancelada"
+  },
+  "Já comprou ou recebeu um convite?": {
+    "en": "Already bought the guide or received an invitation?",
+    "es": "¿Ya compraste la guía o recibiste una invitación?"
+  },
+  "Abrir o instalador": {
+    "en": "Open the installer",
+    "es": "Abrir el instalador"
+  },
+  "Valor de referência em reais": {
+    "en": "Reference price in Brazilian reais",
+    "es": "Precio de referencia en reales brasileños"
+  },
+  "Preço internacional": {
+    "en": "International price",
+    "es": "Precio internacional"
+  },
+  "Pague em reais se a sua conta PayPal é brasileira.": {
+    "en": "Pay in Brazilian reais if your PayPal account is registered in Brazil.",
+    "es": "Paga en reales si tu cuenta PayPal está registrada en Brasil."
+  },
+  "Compra única": {
+    "en": "One-time purchase",
+    "es": "Compra única"
+  },
+  "Preços de referência. Confirme valores e disponibilidade com o fornecedor.": {
+    "en": "Indicative prices. Check prices and availability with the provider.",
+    "es": "Precios orientativos. Confirma los precios y la disponibilidad con el proveedor."
+  },
+  "Sob consulta": {
+    "en": "On request",
+    "es": "Consultar"
+  },
+  "Ver minha seleção": {
+    "en": "View my selection",
+    "es": "Ver mi selección"
+  },
+  "experiências encontradas": {
+    "en": "experiences found",
+    "es": "experiencias encontradas"
+  },
+  "selecionadas": {
+    "en": "selected",
+    "es": "seleccionadas"
+  },
+  "Retirar": {
+    "en": "Remove",
+    "es": "Quitar"
+  },
+  "Confirme a tarifa para sua data.": {
+    "en": "Confirm the price for your travel date.",
+    "es": "Confirma el precio para la fecha de tu viaje."
+  },
+  "Guia de bolso da Tríplice Fronteira": {
+    "en": "Triple Frontier pocket guide",
+    "es": "Guía de bolsillo de la Triple Frontera"
+  },
+  "Assistente pessoal do Jaguaretê Dicas de Foz": {
+    "en": "Jaguaretê Dicas de Foz's personal assistant",
+    "es": "Asistente personal de Jaguaretê Dicas de Foz"
+  },
+  "Sua mensagem": {
+    "en": "Your message",
+    "es": "Tu mensaje"
+  },
+  "Pergunte sobre Foz...": {
+    "en": "Ask about Foz...",
+    "es": "Pregunta sobre Foz..."
+  },
+  "Enviar": {
+    "en": "Send",
+    "es": "Enviar"
+  },
+  "Fechar conversa": {
+    "en": "Close chat",
+    "es": "Cerrar conversación"
+  },
+  "Conversar com Theo, concierge Jaguaretê Dicas de Foz": {
+    "en": "Chat with Theo, the Jaguaretê Dicas de Foz concierge",
+    "es": "Hablar con Theo, el concierge de Jaguaretê Dicas de Foz"
+  },
+  "Chat com Theo": {
+    "en": "Chat with Theo",
+    "es": "Chat con Theo"
+  },
+  "Descubra Foz com o olhar de quem vive aqui. ✨": {
+    "en": "Discover Foz through the eyes of a local. ✨",
+    "es": "Descubre Foz con la mirada de quien vive aquí. ✨"
+  },
+  "Falar com Gio pelo WhatsApp ↗": {
+    "en": "Chat with Gio on WhatsApp ↗",
+    "es": "Hablar con Gio por WhatsApp ↗"
+  },
+  "Consultar pedido": {
+    "en": "Check order",
+    "es": "Consultar pedido"
+  },
+  "Consultando seu pedido…": {
+    "en": "Checking your order…",
+    "es": "Consultando tu pedido…"
+  },
+  "Pagamento confirmado · Pedido": {
+    "en": "Payment confirmed · Order",
+    "es": "Pago confirmado · Pedido"
+  },
+  "Aceite registrado.": {
+    "en": "Acceptance recorded.",
+    "es": "Aceptación registrada."
+  },
+  "Enviando seu aceite…": {
+    "en": "Submitting your acceptance…",
+    "es": "Enviando tu aceptación…"
+  },
+  "Não foi possível confirmar o aceite. Tente novamente ou fale com Gio.": {
+    "en": "We couldn't confirm your acceptance. Try again or contact Gio.",
+    "es": "No pudimos confirmar tu aceptación. Inténtalo de nuevo o habla con Gio."
+  },
+  "Li e aceito o contrato e o preço apresentados.": {
+    "en": "I have read and accept the contract and the stated price.",
+    "es": "He leído y acepto el contrato y el precio indicados."
+  },
+  "O formulário é liberado após a confirmação do pagamento.": {
+    "en": "The form is available after payment is confirmed.",
+    "es": "El formulario estará disponible tras la confirmación del pago."
+  },
+  "Solicitar informações": {
+    "en": "Request information",
+    "es": "Solicitar información"
+  },
+  "App do viajante": {
+    "en": "Traveler app",
+    "es": "App del viajero"
+  },
+  "Como instalar": {
+    "en": "How to install",
+    "es": "Cómo instalar"
+  },
+  "Instale no celular que você vai usar na viagem. Escolha o idioma e siga as instruções do seu aparelho.": {
+    "en": "Install it on the phone you'll use during your trip. Choose your language and follow the instructions for your device.",
+    "es": "Instálala en el celular que usarás durante el viaje. Elige tu idioma y sigue las instrucciones para tu dispositivo."
+  },
+  "Referência de câmbio": {
+    "en": "Exchange rate reference",
+    "es": "Referencia de cambio"
+  },
+  "Moeda de cobrança": {
+    "en": "Payment currency",
+    "es": "Moneda de cobro"
+  },
+  "Aguardando o PayPal": {
+    "en": "Waiting for PayPal",
+    "es": "Esperando a PayPal"
+  },
+  "Abrir o PayPal": {
+    "en": "Open PayPal",
+    "es": "Abrir PayPal"
+  },
+  "Pedidos e acesso": {
+    "en": "Orders and access",
+    "es": "Pedidos y acceso"
+  },
+  "O recebimento pode levar alguns instantes. Guarde este endereço e consulte novamente.": {
+    "en": "Confirmation may take a few moments. Save this link and check again.",
+    "es": "La confirmación puede tardar unos instantes. Guarda este enlace y vuelve a consultar."
+  },
+  "Valor sob consulta": {
+    "en": "Price on request",
+    "es": "Precio a consultar"
+  },
+  "Ver serviços": {
+    "en": "View services",
+    "es": "Ver servicios"
+  },
+  "Idioma": {
+    "en": "Language",
+    "es": "Idioma"
+  },
+  "Oi! Sou o Theo. Posso ajudar a escolher passeios, combinar os dois lados das Cataratas ou encontrar um programa para hoje. O que você tem em mente?": {
+    "en": "Hi, I'm Theo. I can help you choose tours, plan a visit to both sides of the falls or find something to do today. What do you have in mind?",
+    "es": "¡Hola! Soy Theo. Puedo ayudarte a elegir excursiones, combinar ambos lados de las Cataratas o encontrar algo para hacer hoy. ¿Qué tienes en mente?"
+  },
+  "Pergunte sobre Foz…": {
+    "en": "Ask about Foz…",
+    "es": "Pregunta sobre Foz…"
+  },
+  "Pensando na sua pergunta…": {
+    "en": "Thinking about your question…",
+    "es": "Estoy pensando en tu pregunta…"
+  },
+  "A conexão falhou. Tente enviar novamente.": {
+    "en": "Connection lost. Please try sending again.",
+    "es": "Falló la conexión. Intenta enviarlo de nuevo."
+  },
+  "Roteiro de 2 dias": {
+    "en": "What can I do in two days?",
+    "es": "¿Qué puedo ver en dos días?"
+  },
+  "O que fazer com chuva?": {
+    "en": "What can I do on a rainy day?",
+    "es": "¿Qué puedo hacer si llueve?"
+  },
+  "Como ir às Cataratas?": {
+    "en": "How do I get to the falls?",
+    "es": "¿Cómo llego a las Cataratas?"
+  },
+  "Instale primeiro no celular em que deseja viajar e abra o guia pelo ícone. Ative uma única vez com o e-mail da compra e o número completo do pedido.": {
+    "en": "Install the guide on the phone you'll use for your trip, then open it from its icon. Activate it once using the email address from your purchase and your full order number.",
+    "es": "Instala la guía en el celular que usarás para viajar y ábrela desde su icono. Actívala una sola vez con el correo de la compra y el número completo del pedido."
+  },
+  "Conferindo pagamento e preparando mensagem…": {
+    "en": "Checking your payment and preparing your message…",
+    "es": "Comprobando el pago y preparando tu mensaje…"
+  },
+  "Confira as datas de chegada e saída.": {
+    "en": "Check your arrival and departure dates.",
+    "es": "Revisa las fechas de llegada y salida."
+  },
+  "Não foi possível confirmar o pedido.": {
+    "en": "We couldn't confirm your order.",
+    "es": "No pudimos confirmar tu pedido."
+  },
+  "Atendimento em configuração. Fale com Gio pelo contato comercial.": {
+    "en": "We're setting up this service. Please use the business contact details to reach Gio.",
+    "es": "Estamos configurando la atención. Comunícate con Gio por el canal comercial."
+  },
+  "Selecione uma experiência ou pergunte ao Gio sobre sua viagem.": {
+    "en": "Choose an experience or ask Gio about your trip.",
+    "es": "Elige una experiencia o pregúntale a Gio sobre tu viaje."
+  },
+  "Guia do Viajante AEB | Jaguaretê Dicas de Foz": {
+    "en": "AEB Traveler Guide | Jaguaretê Dicas de Foz",
+    "es": "Guía del Viajero AEB | Jaguaretê Dicas de Foz"
+  },
+  "Pedidos e acesso | Jaguaretê Dicas de Foz": {
+    "en": "Orders and access | Jaguaretê Dicas de Foz",
+    "es": "Pedidos y acceso | Jaguaretê Dicas de Foz"
+  },
+  "Consulte": {
+    "en": "Ask for details",
+    "es": "Consulta los detalles"
+  },
+  "Olá, Gio! Gostaria de informações e disponibilidade para estas experiências:": {
+    "en": "Hi, Gio! Could you send me details and availability for these experiences?",
+    "es": "¡Hola, Gio! ¿Podrías darme información y disponibilidad para estas experiencias?"
+  },
+  "Data e quantidade de pessoas: a combinar.": {
+    "en": "Date and group size to be confirmed.",
+    "es": "Fecha y número de personas por acordar."
+  },
+  "Olá, Gio! Gostaria de conhecer os serviços da Jaguaretê Dicas de Foz Consultoria.": {
+    "en": "Hi, Gio! I'd like to learn more about Jaguaretê Dicas de Foz Consultoria's services.",
+    "es": "¡Hola, Gio! Me gustaría conocer los servicios de Jaguaretê Dicas de Foz Consultoria."
+  },
+  "Atendimento individual de até 1 hora": {
+    "en": "One-to-one consultation of up to one hour",
+    "es": "Atención individual de hasta una hora"
+  },
+  "Planejamento personalizado": {
+    "en": "Personalized planning",
+    "es": "Planificación personalizada"
+  },
+  "Solicitar roteiro personalizado": {
+    "en": "Request a personalized itinerary",
+    "es": "Solicitar un itinerario personalizado"
+  },
+  "Ver condições de compra": {
+    "en": "View purchase terms",
+    "es": "Ver las condiciones de compra"
+  },
+  "E-mail utilizado no PayPal": {
+    "en": "Email address used for PayPal",
+    "es": "Correo electrónico utilizado en PayPal"
+  },
+  "Idioma / Language": {
+    "en": "Language",
+    "es": "Idioma"
+  },
+  "Pagamento aprovado no PayPal. Para instalar, use o e-mail da conta que pagou e a referência exibida abaixo.": {
+    "en": "PayPal has approved your payment. To install the guide, use the email address of the account that paid and the reference shown below.",
+    "es": "PayPal aprobó tu pago. Para instalar la guía, usa el correo de la cuenta que realizó el pago y la referencia que aparece abajo."
+  },
+  "Consulte o preço atual no PayPal antes de confirmar.": {
+    "en": "Check the current price on PayPal before confirming.",
+    "es": "Comprueba el precio actual en PayPal antes de confirmar."
+  },
+  "Voltar às ofertas": {
+    "en": "Back to offers",
+    "es": "Volver a las ofertas"
+  },
+  "Amanhecer nas Cataratas": {
+    "en": "Sunrise at Iguazu Falls",
+    "es": "Amanecer en las Cataratas"
+  },
+  "Aquamania - Sábado e Domingo": {
+    "en": "Aquamania · Saturday and Sunday",
+    "es": "Aquamania · Sábados y domingos"
+  },
+  "Aquamania - Terça a Sexta": {
+    "en": "Aquamania · Tuesday to Friday",
+    "es": "Aquamania · De martes a viernes"
+  },
+  "Bike Poço Preto": {
+    "en": "Poço Preto · Bike ride",
+    "es": "Poço Preto · Paseo en bicicleta"
+  },
+  "Cabine Exclusiva - Yup Star Foz": {
+    "en": "Yup Star Foz · Private cabin",
+    "es": "Yup Star Foz · Cabina privada"
+  },
+  "Cataratas Brasileiras - Brasileiros/Mercosul": {
+    "en": "Iguazu Falls (Brazil) · Brazilian and Mercosur visitors",
+    "es": "Cataratas del Iguazú (Brasil) · Visitantes de Brasil y del Mercosur"
+  },
+  "Cataratas Brasileiras - Estrangeiros": {
+    "en": "Iguazu Falls (Brazil) · Foreign visitors",
+    "es": "Cataratas del Iguazú (Brasil) · Visitantes extranjeros"
+  },
+  "Céu das Cataratas - Astroturismo": {
+    "en": "Céu das Cataratas · Stargazing at Iguazu Falls",
+    "es": "Céu das Cataratas · Observación de estrellas en las Cataratas"
+  },
+  "Dreams Park Show - Maravilhas do Mundo": {
+    "en": "Dreams Park Show · Wonders of the World",
+    "es": "Dreams Park Show · Maravillas del Mundo"
+  },
+  "Dreams Park Show - Museu de Cera": {
+    "en": "Dreams Park Show · Wax museum",
+    "es": "Dreams Park Show · Museo de cera"
+  },
+  "Dreams Park Show - Vale dos Dinossauros": {
+    "en": "Dreams Park Show · Dinosaur Valley",
+    "es": "Dreams Park Show · Valle de los Dinosaurios"
+  },
+  "Expedição Aguaray": {
+    "en": "Aguaray · Expedition",
+    "es": "Aguaray · Expedición"
+  },
+  "Ingresso Museu Foz Cars": {
+    "en": "Foz Cars · Museum admission",
+    "es": "Foz Cars · Entrada al museo"
+  },
+  "Itaipu - Circuito Especial": {
+    "en": "Itaipu · Special circuit",
+    "es": "Itaipu · Circuito especial"
+  },
+  "Itaipu Panorâmica": {
+    "en": "Itaipu panoramic tour",
+    "es": "Visita panorámica a Itaipú"
+  },
+  "Macuco Selva": {
+    "en": "Macuco Selva · Forest tour",
+    "es": "Macuco Selva · Recorrido por la selva"
+  },
+  "Marco das 3 Fronteiras": {
+    "en": "Three Borders Landmark",
+    "es": "Hito de las Tres Fronteras"
+  },
+  "Mesquita Árabe": {
+    "en": "Arab Mosque",
+    "es": "Mezquita Árabe"
+  },
+  "Parque das Aves": {
+    "en": "Parque das Aves · Bird park",
+    "es": "Parque das Aves · Parque de las Aves"
+  },
+  "Passeio de Balão com Vista Panorâmica": {
+    "en": "Panoramic balloon ride",
+    "es": "Paseo panorámico en globo"
+  },
+  "Ponto Certo - Rodízio de Carnes": {
+    "en": "Ponto Certo · All-you-can-eat rodízio barbecue",
+    "es": "Ponto Certo · Rodizio de carnes"
+  },
+  "Pôr do Sol nas Cataratas": {
+    "en": "Sunset at Iguazu Falls",
+    "es": "Atardecer en las Cataratas"
+  },
+  "Refúgio Biológico": {
+    "en": "Biological refuge",
+    "es": "Refugio biológico"
+  },
+  "Roda Gigante - Yup Star Foz": {
+    "en": "Yup Star Foz · Ferris wheel",
+    "es": "Yup Star Foz · Noria panorámica"
+  },
+  "Secret Falls - Meio Período": {
+    "en": "Secret Falls · Half-day tour",
+    "es": "Secret Falls · Tour de medio día"
+  },
+  "Secret Falls - Tour Completo": {
+    "en": "Secret Falls · Full tour",
+    "es": "Secret Falls · Recorrido completo"
+  },
+  "Show das Águas - Wonder": {
+    "en": "Wonder · Water show",
+    "es": "Wonder · Espectáculo de aguas"
+  },
+  "Tour Pumuckl - Parque das Aves": {
+    "en": "Pumuckl · Tour · Parque das Aves",
+    "es": "Pumuckl · Recorrido · Parque das Aves"
+  },
+  "Trilha Única - Iguassu Secret Falls": {
+    "en": "Iguassu Secret Falls · Single-trail hike",
+    "es": "Iguassu Secret Falls · Caminata por un sendero"
+  },
+  "Voo de Helicóptero - 10 Minutos": {
+    "en": "Helicopter flight · 10 minutes",
+    "es": "Vuelo en helicóptero · 10 minutos"
+  },
+  "Almoço Black Bill Smokehouse": {
+    "en": "Black Bill Smokehouse · Lunch",
+    "es": "Black Bill Smokehouse · Almuerzo"
+  },
+  "Almoço Churrascaria Premium - Rodízio de Carnes": {
+    "en": "Churrascaria Premium · Lunch · All-you-can-eat rodízio barbecue",
+    "es": "Churrascaria Premium · Almuerzo · Rodizio de carnes"
+  },
+  "Almoço Rafain Churrascaria": {
+    "en": "Rafain Churrascaria · Lunch",
+    "es": "Rafain Churrascaria · Almuerzo"
+  },
+  "Bonnies Burguer - Almoço": {
+    "en": "Bonnies Burguer · Lunch",
+    "es": "Bonnies Burguer · Almuerzo"
+  },
+  "Café da Manhã no Belmond": {
+    "en": "Belmond · Breakfast",
+    "es": "Belmond · Desayuno"
+  },
+  "Ceia de Natal Encantada no Cataratas Park Hotel": {
+    "en": "Cataratas Park Hotel · Enchanted Christmas Eve dinner",
+    "es": "Cataratas Park Hotel · Cena de Nochebuena Encantada"
+  },
+  "Jantar Cabeza de Vaca - Menu 3 Passos": {
+    "en": "Cabeza de Vaca · Dinner · Three-course set menu",
+    "es": "Cabeza de Vaca · Cena · Menú de tres pasos"
+  },
+  "Jantar Cabeza de Vaca - Prato Individual": {
+    "en": "Cabeza de Vaca · Dinner · Individual dish",
+    "es": "Cabeza de Vaca · Cena · Plato individual"
+  },
+  "Jantar Cabeza de Vaca - Prato Infantil": {
+    "en": "Cabeza de Vaca · Dinner · Children's dish",
+    "es": "Cabeza de Vaca · Cena · Plato infantil"
+  },
+  "Jantar e Show Latino - Rafain": {
+    "en": "Rafain · Dinner and Latin American show",
+    "es": "Rafain · Cena y espectáculo latinoamericano"
+  },
+  "Jurassic Pizza - Rodízio sem Bebidas": {
+    "en": "Jurassic Pizza · All-you-can-eat pizza · Drinks excluded",
+    "es": "Jurassic Pizza · Rodizio de pizza · Sin bebidas"
+  },
+  "Kattamaram 2 - Passeio com Almoço": {
+    "en": "Kattamaram 2 · Boat trip + Lunch",
+    "es": "Kattamaram 2 · Paseo en barco + Almuerzo"
+  },
+  "Kattamaram 2 - Passeio sem Almoço": {
+    "en": "Kattamaram 2 · Boat trip · Lunch excluded",
+    "es": "Kattamaram 2 · Paseo en barco · Sin almuerzo"
+  },
+  "Kattamaram 2 - Pôr do Sol com Jantar": {
+    "en": "Kattamaram 2 · Sunset + Dinner",
+    "es": "Kattamaram 2 · Atardecer + Cena"
+  },
+  "Kattamaram 2 - Pôr do Sol sem Jantar": {
+    "en": "Kattamaram 2 · Sunset · Dinner excluded",
+    "es": "Kattamaram 2 · Atardecer · Sin cena"
+  },
+  "Ponto Certo - Rodízio de Pizza": {
+    "en": "Ponto Certo · All-you-can-eat pizza",
+    "es": "Ponto Certo · Rodizio de pizza"
+  },
+  "Restaurante 4 Sorelle - Jantar Rodízio Principale": {
+    "en": "4 Sorelle · Rodízio dinner “Principale”",
+    "es": "4 Sorelle · Cena tipo rodizio “Principale”"
+  },
+  "Restaurante Aipim": {
+    "en": "Aipim · Restaurant",
+    "es": "Aipim · Restaurante"
+  },
+  "Restaurante Canoas Mirim - Buffet Almoço": {
+    "en": "Canoas Mirim · Lunch buffet",
+    "es": "Canoas Mirim · Almuerzo bufé"
+  },
+  "Restaurante Canoas Mirim - Buffet Completo Almoço": {
+    "en": "Canoas Mirim · Full lunch buffet",
+    "es": "Canoas Mirim · Bufé completo de almuerzo"
+  },
+  "Restaurante Cocar": {
+    "en": "Cocar · Restaurant",
+    "es": "Cocar · Restaurante"
+  },
+  "Réveillon 2027 - Neverland no Cataratas Park Hotel": {
+    "en": "Neverland · Cataratas Park Hotel · New Year's Eve 2027 celebration",
+    "es": "Neverland · Cataratas Park Hotel · Fiesta de Año Nuevo 2027"
+  },
+  "Réveillon Quinta das Marias 2027": {
+    "en": "Quinta das Marias · New Year's Eve 2027 celebration",
+    "es": "Quinta das Marias · Fiesta de Año Nuevo 2027"
+  },
+  "Réveillon Rafain 2027": {
+    "en": "Rafain · New Year's Eve 2027 celebration",
+    "es": "Rafain · Fiesta de Año Nuevo 2027"
+  },
+  "Réveillon das Águas 2027 - Kattamaram II": {
+    "en": "Réveillon das Águas · Kattamaram II · New Year's Eve 2027 celebration",
+    "es": "Réveillon das Águas · Kattamaram II · Fiesta de Año Nuevo 2027"
+  },
+  "Show Rafain Churrascaria - Sem Jantar": {
+    "en": "Rafain Churrascaria · Show · Dinner excluded",
+    "es": "Rafain Churrascaria · Espectáculo · Sin cena"
+  },
+  "Óga Restaurante - Menu 3 Passos": {
+    "en": "Óga · Three-course set menu",
+    "es": "Óga · Menú de tres pasos"
+  },
+  "Transporte para o Parque do Caracol": {
+    "en": "Transfer · Parque do Caracol",
+    "es": "Traslado · Parque do Caracol"
+  },
+  "Transfer hotéis de Foz para aeroporto de Puerto Iguazú": {
+    "en": "Transfer · Foz do Iguaçu hotels → Puerto Iguazú airport",
+    "es": "Traslado · Hoteles de Foz do Iguaçu → Aeropuerto de Puerto Iguazú"
+  },
+  "Transporte para restaurantes em Foz": {
+    "en": "Transfer · Restaurants in Foz",
+    "es": "Traslado · Restaurantes de Foz"
+  },
+  "Tour Cataratas Brasileiras sem guia": {
+    "en": "Iguazu Falls (Brazil) · Tour · Without a guide",
+    "es": "Cataratas del Iguazú (Brasil) · Recorrido · Sin guía"
+  },
+  "Tour Cataratas Brasileiras": {
+    "en": "Iguazu Falls (Brazil) · Tour",
+    "es": "Cataratas del Iguazú (Brasil) · Recorrido"
+  },
+  "Transfer aeroporto IGU para aeroporto IGR": {
+    "en": "Transfer · Airport IGU → Airport IGR",
+    "es": "Traslado · Aeropuerto IGU → Aeropuerto IGR"
+  },
+  "Transfer Refúgio Biológico": {
+    "en": "Transfer · Biological refuge",
+    "es": "Traslado · Refugio biológico"
+  },
+  "Transporte Café da Manhã no Hotel Belmond": {
+    "en": "Transfer · Hotel Belmond · Breakfast",
+    "es": "Traslado · Hotel Belmond · Desayuno"
+  },
+  "Transporte para voo de helicóptero": {
+    "en": "Transfer · Helicopter flight",
+    "es": "Traslado · Vuelo en helicóptero"
+  },
+  "Transfer hotéis Foz para hotéis Puerto Iguazú": {
+    "en": "Transfer · Foz do Iguaçu hotels → Puerto Iguazú hotels",
+    "es": "Traslado · Hoteles de Foz do Iguaçu → Hoteles de Puerto Iguazú"
+  },
+  "Transporte Itaipu Iluminada com jantar": {
+    "en": "Transfer · Itaipu illuminated at night · Dinner",
+    "es": "Traslado · Itaipú Iluminada · Cena"
+  },
+  "Transporte City Tour Foz": {
+    "en": "Transfer · Foz city tour",
+    "es": "Traslado · Recorrido por la ciudad de Foz"
+  },
+  "Transporte amanhecer nas Cataratas sem guia": {
+    "en": "Transfer · Sunrise at Iguazu Falls · Without a guide",
+    "es": "Traslado · Amanecer en las Cataratas · Sin guía"
+  },
+  "Transporte Restaurante 4 Sorelle": {
+    "en": "Transfer · 4 Sorelle",
+    "es": "Traslado · 4 Sorelle"
+  },
+  "Transfer apoio de malas": {
+    "en": "Luggage assistance transfer",
+    "es": "Traslado de apoyo para equipaje"
+  },
+  "Meia diária de veículo (5 horas)": {
+    "en": "Vehicle for half a day (5 hours)",
+    "es": "Vehículo por medio día (5 horas)"
+  },
+  "Diária de veículo (10 horas)": {
+    "en": "Vehicle for a full day (10 hours)",
+    "es": "Vehículo por un día (10 horas)"
+  },
+  "Transporte Itaipu Panorâmica": {
+    "en": "Transfer · Itaipu panoramic tour",
+    "es": "Traslado · Visita panorámica a Itaipú"
+  },
+  "Transporte amanhecer nas Cataratas com guia": {
+    "en": "Transfer · Sunrise at Iguazu Falls · With a guide",
+    "es": "Traslado · Amanecer en las Cataratas · Con guía"
+  },
+  "Transporte Itaipu Iluminada sem jantar": {
+    "en": "Transfer · Itaipu illuminated at night · Dinner excluded",
+    "es": "Traslado · Itaipú Iluminada · Sin cena"
+  },
+  "Transporte pôr do sol nas Cataratas": {
+    "en": "Transfer · Sunset at Iguazu Falls",
+    "es": "Traslado · Atardecer en las Cataratas"
+  },
+  "Transporte Wonder Park": {
+    "en": "Transfer · Wonder Park",
+    "es": "Traslado · Wonder Park"
+  },
+  "Transporte AquaFoz ou Parque das Aves": {
+    "en": "Transfer · AquaFoz or Parque das Aves",
+    "es": "Traslado · AquaFoz o Parque das Aves"
+  },
+  "Transporte Cataratas BR + Parque das Aves + AquaFoz": {
+    "en": "Transfer · Iguazu Falls (Brazil) + Parque das Aves + AquaFoz",
+    "es": "Traslado · Cataratas del Iguazú (Brasil) + Parque das Aves + AquaFoz"
+  },
+  "Excursão Cataratas Brasileiras e Argentinas": {
+    "en": "Brazilian and Argentine falls excursion",
+    "es": "Excursión a las Cataratas de Brasil y Argentina"
+  },
+  "Transporte Kattamaram 2": {
+    "en": "Transfer · Kattamaram 2",
+    "es": "Traslado · Kattamaram 2"
+  },
+  "Transporte jantar Rafain": {
+    "en": "Transfer · Rafain · Dinner",
+    "es": "Traslado · Rafain · Cena"
+  },
+  "Transporte Itaipu Circuito Especial": {
+    "en": "Transfer · Itaipu · Special circuit",
+    "es": "Traslado · Itaipu · Circuito especial"
+  },
+  "Transporte Blue Park Foz": {
+    "en": "Transfer · Blue Park Foz",
+    "es": "Traslado · Blue Park Foz"
+  },
+  "Transporte Complexo Dreams Park Show": {
+    "en": "Transfer · Dreams Park Show",
+    "es": "Traslado · Dreams Park Show"
+  },
+  "Transporte Marco das 3 Fronteiras": {
+    "en": "Transfer · Three Borders Landmark",
+    "es": "Traslado · Hito de las Tres Fronteras"
+  },
+  "Passaporte Zoo Park Foz": {
+    "en": "Zoo Park Foz · Admission pass",
+    "es": "Zoo Park Foz · Pase de acceso"
+  },
+  "Wonder Park: 4 atrações + transporte": {
+    "en": "Wonder Park · 4 attractions + Transfer",
+    "es": "Wonder Park · 4 atracciones + Traslado"
+  },
+  "Cataratas Brasileiras para estrangeiros + transporte": {
+    "en": "Iguazu Falls (Brazil) · Foreign visitors + Transfer",
+    "es": "Cataratas del Iguazú (Brasil) · Visitantes extranjeros + Traslado"
+  },
+  "Jantar no El Jardin": {
+    "en": "El Jardin · Dinner",
+    "es": "El Jardin · Cena"
+  },
+  "By Night Argentina + jantar Parrilla Pizza Color": {
+    "en": "Argentina by night + Parrilla Pizza Color · Dinner",
+    "es": "Argentina de noche + Parrilla Pizza Color · Cena"
+  },
+  "Cataratas Brasileiras + parada AquaFoz": {
+    "en": "Iguazu Falls (Brazil) + Stop at AquaFoz",
+    "es": "Cataratas del Iguazú (Brasil) + Parada en AquaFoz"
+  },
+  "Cataratas Brasileiras + Parque das Aves": {
+    "en": "Iguazu Falls (Brazil) + Parque das Aves",
+    "es": "Cataratas del Iguazú (Brasil) + Parque das Aves"
+  },
+  "Cataratas Brasileiras + transporte": {
+    "en": "Iguazu Falls (Brazil) + Transfer",
+    "es": "Cataratas del Iguazú (Brasil) + Traslado"
+  },
+  "Kattamaram 2 pôr do sol + jantar + transporte": {
+    "en": "Kattamaram 2 · Sunset + Dinner + Transfer",
+    "es": "Kattamaram 2 · Atardecer + Cena + Traslado"
+  },
+  "Marco das Três Fronteiras + ingresso + transporte + jantar": {
+    "en": "Three Borders Landmark + Admission + Transfer + Dinner",
+    "es": "Hito de las Tres Fronteras + Entrada + Traslado + Cena"
+  },
+  "Jantar Rafain + transporte": {
+    "en": "Rafain · Dinner + Transfer",
+    "es": "Rafain · Cena + Traslado"
+  },
+  "Wonder Park: 3 atrações + transporte": {
+    "en": "Wonder Park · 3 attractions + Transfer",
+    "es": "Wonder Park · 3 atracciones + Traslado"
+  },
+  "Combo Dreams: 5 atrativos + transporte": {
+    "en": "Dreams Combo · 5 attractions + Transfer",
+    "es": "Dreams Combo · 5 atracciones + Traslado"
+  },
+  "Dreams Day: 6 atrativos + transporte": {
+    "en": "Dreams Day · 6 attractions + Transfer",
+    "es": "Dreams Day · 6 atracciones + Traslado"
+  },
+  "Dreams Day: 6 atrativos": {
+    "en": "Dreams Day · 6 attractions",
+    "es": "Dreams Day · 6 atracciones"
+  },
+  "Roda Gigante + Marco das 3 Fronteiras": {
+    "en": "Ferris wheel + Three Borders Landmark",
+    "es": "Noria panorámica + Hito de las Tres Fronteras"
+  },
+  "City Tour Foz + Mesquita Árabe": {
+    "en": "Foz city tour + Arab Mosque",
+    "es": "Recorrido por la ciudad de Foz + Mezquita Árabe"
+  },
+  "Itaipu Panorâmica + transporte": {
+    "en": "Itaipu panoramic tour + Transfer",
+    "es": "Visita panorámica a Itaipú + Traslado"
+  },
+  "By Night Argentina + jantar El Quincho del Tio Querido": {
+    "en": "Argentina by night + El Quincho del Tio Querido · Dinner",
+    "es": "Argentina de noche + El Quincho del Tio Querido · Cena"
+  },
+  "Marco das 3 Fronteiras + transporte": {
+    "en": "Three Borders Landmark + Transfer",
+    "es": "Hito de las Tres Fronteras + Traslado"
+  },
+  "Foz do Iguaçu": {
+    "en": "Foz do Iguaçu",
+    "es": "Foz do Iguaçu"
+  },
+  "Jaguaretê Dicas de Foz": {
+    "en": "Jaguaretê Dicas de Foz",
+    "es": "Jaguaretê Dicas de Foz"
+  },
+  "Livro digital": {
+    "en": "Digital book",
+    "es": "Libro digital"
+  },
+  "Um olhar sobre a pedra, a mata e a água do Iguaçu.": {
+    "en": "A close look at the rock, forest and water of Iguazu.",
+    "es": "Una mirada a la roca, la selva y el agua del Iguazú."
+  },
+  "Consultar o livro pelo WhatsApp": {
+    "en": "Ask about the book on WhatsApp",
+    "es": "Consultar por el libro en WhatsApp"
+  },
+  "Continuar na Stripe": {
+    "en": "Continue to Stripe",
+    "es": "Continuar a Stripe"
+  },
+  "Pagamento online disponível apenas para compras fora do Brasil.": {
+    "en": "Online payment is available only for purchases outside Brazil.",
+    "es": "El pago en línea está disponible solo para compras fuera de Brasil."
+  },
+  "Ir para o pagamento": {
+    "en": "Continue to payment",
+    "es": "Ir al pago"
+  },
+  "O preço é definido em reais. O valor em dólares é aproximado. Confira a moeda e o total na Kiwify antes de pagar.": {
+    "en": "The price is set in Brazilian reais. The US dollar amount is an estimate. Check the currency and total on Kiwify before paying.",
+    "es": "El precio se fija en reales brasileños. El importe en dólares es aproximado. Revisa la moneda y el total en Kiwify antes de pagar."
+  },
+  "Após pagar, envie o número do pedido pelo WhatsApp da Jaguaretê para combinar o atendimento.": {
+    "en": "After paying, send your order number to Jaguaretê on WhatsApp to arrange your service.",
+    "es": "Después de pagar, envía tu número de pedido a Jaguaretê por WhatsApp para coordinar el servicio."
+  },
+  "O preço é US$ 99. Confira o total na sua moeda antes de pagar.": {
+    "en": "The price is US$99. Check the total in your currency before paying.",
+    "es": "El precio es de US$ 99. Revisa el total en tu moneda antes de pagar."
+  },
+  "Já comprei o guia": {
+    "en": "I already bought the guide",
+    "es": "Ya compré la guía"
+  },
+  "Aguardando a confirmação do pagamento.": {
+    "en": "Waiting for payment confirmation.",
+    "es": "Esperando la confirmación del pago."
+  },
+  "O que você recebe": {
+    "en": "What’s included",
+    "es": "Qué incluye"
+  },
+  "Mapas das três cidades, orientações de transporte e indicações de passeios e hotéis para consultar durante a viagem.": {
+    "en": "Maps of all three cities, transport tips and suggestions for hotels and things to do during your trip.",
+    "es": "Mapas de las tres ciudades, consejos de transporte y sugerencias de paseos y hoteles para consultar durante el viaje."
+  },
+  "Ver preço e condições": {
+    "en": "View price and purchase details",
+    "es": "Ver precio y condiciones"
+  },
+  "Você paga uma única vez na Kiwify e pode conferir a moeda e o total antes de concluir.": {
+    "en": "Pay once through Kiwify. You can review the currency and total before you pay.",
+    "es": "El pago se realiza una sola vez en Kiwify. Podés revisar la moneda y el total antes de pagar."
+  },
+  "Após a aprovação, instale o guia no celular e ative o acesso com o e-mail da compra e o número completo do pedido.": {
+    "en": "Once payment is approved, install the guide on your phone. Use your purchase email and full order number to activate it.",
+    "es": "Una vez aprobado el pago, instalá la guía en tu celular y activala con el correo de la compra y el número completo del pedido."
+  },
+  "Ver um roteiro gratuito": {
+    "en": "Explore a free itinerary",
+    "es": "Ver un itinerario gratuito"
+  },
+  "Tirar dúvidas pelo WhatsApp": {
+    "en": "Ask a question on WhatsApp",
+    "es": "Consultar por WhatsApp"
+  },
+  "Conferindo a disponibilidade do pagamento…": {
+    "en": "Checking payment availability…",
+    "es": "Comprobando la disponibilidad del pago…"
+  },
+  "Retrato realista da Jaguaretê olhando de frente, com as Cataratas do Iguaçu ao fundo": {
+    "en": "Realistic portrait of Jaguaretê facing forward, with Cataratas do Iguaçu in the background",
+    "es": "Retrato realista de Jaguaretê mirando de frente, con las Cataratas do Iguaçu al fondo"
+  },
+  "A Tríplice Fronteira no seu celular": {
+    "en": "The Triple Frontier on your phone",
+    "es": "La Triple Frontera en tu celular"
+  },
+  "Destinos": {
+    "en": "Destinations",
+    "es": "Destinos"
+  },
+  "Conhecer o guia": {
+    "en": "Explore the guide",
+    "es": "Conocer la guía"
+  },
+  "Ver prévia do guia": {
+    "en": "Preview the guide",
+    "es": "Ver una muestra de la guía"
+  },
+  "Escolha o apoio que combina com você": {
+    "en": "Choose the support that suits you",
+    "es": "Elige el apoyo que mejor se adapte a ti"
+  },
+  "Como você quer planejar sua viagem?": {
+    "en": "How would you like to plan your trip?",
+    "es": "¿Cómo quieres planificar tu viaje?"
+  },
+  "Para consultar mapas, transportes e passeios no celular e organizar a viagem por conta própria.": {
+    "en": "To check maps, transport and activities on your phone and organise the trip yourself.",
+    "es": "Para consultar mapas, transportes y paseos en el celular y organizar el viaje por tu cuenta."
+  },
+  "Para receber um planejamento feito por Gio, conforme suas datas, seus interesses e seu ritmo.": {
+    "en": "To receive a plan prepared by Gio around your dates, interests and pace.",
+    "es": "Para recibir una planificación de Gio según tus fechas, intereses y ritmo."
+  },
+  "Conhecer o roteiro personalizado": {
+    "en": "Explore the personalised itinerary",
+    "es": "Conocer el itinerario personalizado"
+  },
+  "Atendimento com Gio": {
+    "en": "Personal assistance from Gio",
+    "es": "Atención con Gio"
+  },
+  "Para conversar sobre a viagem ou contratar orientação por WhatsApp durante a estada.": {
+    "en": "To discuss your trip or book guidance through WhatsApp during your stay.",
+    "es": "Para conversar sobre el viaje o contratar orientación por WhatsApp durante tu estancia."
+  },
+  "Comparar os serviços": {
+    "en": "Compare services",
+    "es": "Comparar los servicios"
+  },
+  "Planejar antes da viagem": {
+    "en": "Plan before you travel",
+    "es": "Planificar antes del viaje"
+  },
+  "Viajar com orientação": {
+    "en": "Travel with guidance",
+    "es": "Viajar con orientación"
+  },
+  "Organizar algo especial": {
+    "en": "Plan something special",
+    "es": "Organizar algo especial"
+  },
+  "Disponibilidade sob consulta. Fale com a equipe para conhecer as condições do livro.": {
+    "en": "Availability on request. Contact the team for details about the book.",
+    "es": "Disponibilidad a consultar. Habla con el equipo para conocer las condiciones del libro."
+  },
+  "Conheça o Guia do Viajante Jaguaretê: mapas, transportes e passeios da Tríplice Fronteira no celular, com acesso individual e pagamento único.": {
+    "en": "Discover Guia do Viajante Jaguaretê: maps, transport and activities across the Triple Frontier on your phone, with individual access and a one-time payment.",
+    "es": "Conoce Guia do Viajante Jaguaretê: mapas, transportes y paseos de la Triple Frontera en tu celular, con acceso individual y un único pago."
+  },
+  "Sua viagem no celular": {
+    "en": "Your trip on your phone",
+    "es": "Tu viaje en el celular"
+  },
+  "Experimentar uma amostra do guia": {
+    "en": "Try a sample of the guide",
+    "es": "Probar una muestra de la guía"
+  },
+  "Verificando a disponibilidade da compra…": {
+    "en": "Checking purchase availability…",
+    "es": "Comprobando la disponibilidad de compra…"
+  },
+  "Antes de comprar": {
+    "en": "Before you buy",
+    "es": "Antes de comprar"
+  },
+  "Acesso e aparelho": {
+    "en": "Access and device",
+    "es": "Acceso y dispositivo"
+  },
+  "Acesso individual em um celular. O acesso pago não tem vencimento programado. Para trocar de aparelho, fale com o suporte.": {
+    "en": "Individual access on one phone. Paid access has no scheduled expiry. Contact support to change devices.",
+    "es": "Acceso individual en un celular. El acceso de pago no tiene vencimiento programado. Para cambiar de dispositivo, contacta al soporte."
+  },
+  "Conexão": {
+    "en": "Connection",
+    "es": "Conexión"
+  },
+  "O guia precisa de internet para confirmar o acesso e carregar o conteúdo.": {
+    "en": "The guide needs an internet connection to verify access and load content.",
+    "es": "La guía necesita internet para verificar el acceso y cargar el contenido."
+  },
+  "O guia e o roteiro em PDF": {
+    "en": "The guide and the PDF itinerary",
+    "es": "La guía y el itinerario en PDF"
+  },
+  "No guia, você consulta o conteúdo e organiza sua viagem por conta própria. O roteiro em PDF é um planejamento personalizado feito por Gio, contratado separadamente.": {
+    "en": "With the guide, you browse the content and organise your own trip. The PDF itinerary is a personalised plan prepared by Gio and purchased separately.",
+    "es": "En la guía consultas el contenido y organizas el viaje por tu cuenta. El itinerario en PDF es una planificación personalizada de Gio que se contrata por separado."
+  },
+  "Ajuda com o acesso": {
+    "en": "Help with access",
+    "es": "Ayuda con el acceso"
+  },
+  "Fale com a equipe pelo WhatsApp se tiver dificuldade para localizar o pedido, instalar ou recuperar o acesso.": {
+    "en": "Contact the team through WhatsApp if you need help finding your order, installing the guide or restoring access.",
+    "es": "Contacta al equipo por WhatsApp si necesitas ayuda para localizar el pedido, instalar la guía o recuperar el acceso."
+  },
+  "Depois da aprovação do pagamento, abra a página de recuperação com o e-mail da compra e a referência ou ID completo do pedido Kiwify.": {
+    "en": "Once payment is approved, open the recovery page with the email used for the purchase and the reference or full Kiwify order ID.",
+    "es": "Después de aprobarse el pago, abre la página de recuperación con el correo de la compra y la referencia o el ID completo del pedido Kiwify."
+  },
+  "Abra o link de acesso no celular que você vai usar e siga as instruções de instalação na tela.": {
+    "en": "Open the access link on the phone you will use and follow the installation instructions on screen.",
+    "es": "Abre el enlace de acceso en el celular que utilizarás y sigue las instrucciones de instalación en pantalla."
+  },
+  "Abra o guia pelo ícone instalado e conclua a ativação nesse aparelho.": {
+    "en": "Open the guide from the installed icon and complete activation on that device.",
+    "es": "Abre la guía desde el icono instalado y completa la activación en ese dispositivo."
+  },
+  "Já comprei: recuperar acesso": {
+    "en": "Already purchased: restore access",
+    "es": "Ya compré: recuperar acceso"
+  },
+  "Jaguaretê diante das Cataratas do Iguaçu": {
+    "en": "Jaguaretê in front of Cataratas do Iguaçu",
+    "es": "Jaguaretê frente a las Cataratas do Iguaçu"
+  },
+  "Conheça o conteúdo antes de escolher.": {
+    "en": "Explore the content before you decide.",
+    "es": "Conoce el contenido antes de elegir."
+  },
+  "Recupere o acesso de uma compra já aprovada.": {
+    "en": "Restore access to an already approved purchase.",
+    "es": "Recupera el acceso de una compra ya aprobada."
+  },
+  "Referência ou ID completo do pedido Kiwify": {
+    "en": "Kiwify order reference or full ID",
+    "es": "Referencia o ID completo del pedido Kiwify"
+  },
+  "Use a referência do pedido ou o identificador completo da compra Kiwify. Se não localizar esse dado, peça ajuda pelo WhatsApp.": {
+    "en": "Use the order reference or full Kiwify purchase ID. If you cannot find it, ask for help through WhatsApp.",
+    "es": "Usa la referencia del pedido o el identificador completo de la compra Kiwify. Si no lo encuentras, pide ayuda por WhatsApp."
+  },
+  "Próximo passo": {
+    "en": "Next step",
+    "es": "Siguiente paso"
+  },
+  "Quando o pagamento for confirmado, abra o link neste celular, siga as instruções de instalação e conclua a ativação pelo ícone do guia.": {
+    "en": "Once payment is confirmed, open the link on this phone, follow the installation instructions and complete activation from the guide’s icon.",
+    "es": "Cuando se confirme el pago, abre el enlace en este celular, sigue las instrucciones de instalación y completa la activación desde el icono de la guía."
+  },
+  "Prévia do guia | Jaguaretê Dicas de Foz": {
+    "en": "Guide preview | Jaguaretê Dicas de Foz",
+    "es": "Muestra de la guía | Jaguaretê Dicas de Foz"
+  },
+  "Experimente uma amostra do conteúdo do Guia do Viajante Jaguaretê e conheça as orientações para viajar pela Tríplice Fronteira.": {
+    "en": "Try a sample of Guia do Viajante Jaguaretê and explore practical advice for travelling around the Triple Frontier.",
+    "es": "Prueba una muestra de Guia do Viajante Jaguaretê y conoce las orientaciones para viajar por la Triple Frontera."
+  },
+  "Conheça antes de comprar": {
+    "en": "Explore before you buy",
+    "es": "Conoce antes de comprar"
+  },
+  "Uma amostra do conteúdo que você consulta no guia. Escolha um destino para ver uma orientação de planejamento.": {
+    "en": "A sample of the content available in the guide. Choose a destination to see a planning tip.",
+    "es": "Una muestra del contenido que puedes consultar en la guía. Elige un destino para ver un consejo de planificación."
+  },
+  "Amostra gratuita": {
+    "en": "Free sample",
+    "es": "Muestra gratuita"
+  },
+  "Antes de sair": {
+    "en": "Before you head out",
+    "es": "Antes de salir"
+  },
+  "Consultar a fonte oficial": {
+    "en": "Check the official source",
+    "es": "Consultar la fuente oficial"
+  },
+  "Trechos do conteúdo do aplicativo. Esta prévia não inclui todos os mapas e recursos do guia.": {
+    "en": "Excerpts from the app’s content. This preview does not include all the guide’s maps and features.",
+    "es": "Fragmentos del contenido de la aplicación. Esta muestra no incluye todos los mapas y funciones de la guía."
+  },
+  "O guia acompanha seu planejamento": {
+    "en": "The guide supports your planning",
+    "es": "La guía acompaña tu planificación"
+  },
+  "Mapas e lugares da Tríplice Fronteira.": {
+    "en": "Maps and places across the Triple Frontier.",
+    "es": "Mapas y lugares de la Triple Frontera."
+  },
+  "Transportes e orientações para preparar os deslocamentos.": {
+    "en": "Transport information and advice for planning your journeys.",
+    "es": "Transportes y orientaciones para planificar los desplazamientos."
+  },
+  "Passeios, hotéis e conteúdo para consultar durante a viagem.": {
+    "en": "Activities, hotels and content to consult during your trip.",
+    "es": "Paseos, hoteles y contenido para consultar durante el viaje."
+  },
+  "Prefere um roteiro feito para você?": {
+    "en": "Would you prefer an itinerary made for you?",
+    "es": "¿Prefieres un itinerario hecho para ti?"
+  },
+  "O roteiro em PDF é um planejamento personalizado de Gio para suas datas e interesses.": {
+    "en": "The PDF itinerary is a personalised plan by Gio based on your dates and interests.",
+    "es": "El itinerario en PDF es una planificación personalizada de Gio para tus fechas e intereses."
+  },
+  "Selecionar não efetua compra nem reserva. Confirme programação, inclusões e disponibilidade para sua data. Ingressos e transportes podem ser vendidos separadamente.": {
+    "en": "Selecting an experience does not make a purchase or reservation. Confirm the schedule, inclusions and availability for your date. Admission and transport may be sold separately.",
+    "es": "Seleccionar una experiencia no realiza una compra ni una reserva. Confirma la programación, lo que incluye y la disponibilidad para tu fecha. Las entradas y el transporte pueden venderse por separado."
+  },
+  "Fotografias preservadas do catálogo fornecido. As fichas revisadas indicam as fontes oficiais e a data da consulta.": {
+    "en": "Photos retained from the supplied catalogue. Updated listings show official sources and the date they were checked.",
+    "es": "Fotografías conservadas del catálogo proporcionado. Las fichas revisadas indican las fuentes oficiales y la fecha de consulta."
+  },
+  "Conheça o lado brasileiro das Cataratas em um percurso com trilha, mirantes e passarela, usando o transporte interno do parque.": {
+    "en": "Explore the Brazilian side of the falls along a trail, viewpoints and walkways, using the park’s internal transport.",
+    "es": "Conoce el lado brasileño de las cataratas por un recorrido con sendero, miradores y pasarelas, utilizando el transporte interno del parque."
+  },
+  "Transporte interno entre o Centro de Visitantes e a Trilha das Cataratas, acesso à trilha, aos mirantes e à passarela. Experiências adicionais podem exigir ingresso próprio.": {
+    "en": "Internal transport between the Visitor Centre and the Falls Trail, plus access to the trail, viewpoints and walkway. Additional experiences may require a separate ticket.",
+    "es": "Transporte interno entre el Centro de Visitantes y el Sendero de las Cataratas, con acceso al sendero, los miradores y la pasarela. Las experiencias adicionales pueden requerir una entrada aparte."
+  },
+  "Escolha a categoria de ingresso adequada ao visitante e confira o dia e o horário de entrada. Considere também o deslocamento até o Centro de Visitantes ao organizar seu roteiro.": {
+    "en": "Choose the ticket category that applies to the visitor and check the entry date and time. Allow for travel to the Visitor Centre when planning your day.",
+    "es": "Elige la categoría de entrada que corresponda al visitante y comprueba el día y la hora de acceso. Al organizar tu itinerario, considera también el traslado hasta el Centro de Visitantes."
+  },
+  "Contemple as Cataratas nas primeiras horas do dia, antes da abertura para a visitação convencional.": {
+    "en": "See the falls in the early morning, before regular visitor access begins.",
+    "es": "Contempla las cataratas a primera hora del día, antes de la apertura para las visitas habituales."
+  },
+  "Entrada antecipada, café da manhã no Restaurante Cocar e possibilidade de permanecer no parque durante o dia.": {
+    "en": "Early entry, breakfast at Restaurante Cocar and the option to stay in the park throughout the day.",
+    "es": "Acceso anticipado, desayuno en el Restaurante Cocar y la posibilidad de permanecer en el parque durante el día."
+  },
+  "Reserve antecipadamente e confira o horário de chegada no ingresso da data escolhida. Organize o transporte para chegar ao Centro de Visitantes antes do embarque da experiência.": {
+    "en": "Book in advance and check the arrival time on the ticket for your chosen date. Arrange transport to reach the Visitor Centre before boarding for the experience.",
+    "es": "Reserva con anticipación y comprueba la hora de llegada en la entrada de la fecha elegida. Organiza el transporte para llegar al Centro de Visitantes antes del embarque de la experiencia."
+  },
+  "Faça um passeio autoguiado por viveiros de imersão e pela Mata Atlântica, em um percurso acessível de aproximadamente 2 km.": {
+    "en": "Explore walk-through aviaries and the Atlantic Forest on a self-guided, accessible route of approximately 2 km.",
+    "es": "Recorre por tu cuenta los aviarios de inmersión y la Mata Atlántica, en un trayecto accesible de aproximadamente 2 km."
+  },
+  "Em média 3 horas, no ritmo do visitante.": {
+    "en": "An average of 3 hours, at your own pace.",
+    "es": "Un promedio de 3 horas, al ritmo del visitante."
+  },
+  "O Parque das Aves fica ao lado da entrada das Cataratas. Para combinar as duas visitas no mesmo dia, confira os horários de entrada e reserve tempo para aproveitar cada percurso.": {
+    "en": "Parque das Aves is next to the entrance to the falls. To visit both on the same day, check entry times and allow enough time to enjoy each route.",
+    "es": "El Parque das Aves está junto a la entrada de las cataratas. Para combinar ambas visitas en un mismo día, comprueba los horarios de acceso y reserva tiempo para disfrutar de cada recorrido."
+  },
+  "Combine um trecho pela mata em veículo elétrico, caminhada acompanhada e passeio de barco pelo Rio Iguaçu, com aproximação das quedas.": {
+    "en": "Combine an electric vehicle ride through the forest, a guided walk and a boat trip on the Iguaçu River that takes you close to the falls.",
+    "es": "Combina un tramo por la selva en vehículo eléctrico, una caminata acompañada y un paseo en barco por el río Iguazú que te acerca a las cataratas."
+  },
+  "Aproximadamente 2 horas.": {
+    "en": "Approximately 2 hours.",
+    "es": "Aproximadamente 2 horas."
+  },
+  "Experiência Macuco Safari. O ingresso do Parque Nacional do Iguaçu deve ser adquirido separadamente.": {
+    "en": "The Macuco Safari experience. Admission to Iguaçu National Park must be purchased separately.",
+    "es": "La experiencia Macuco Safari. La entrada al Parque Nacional do Iguaçu debe adquirirse por separado."
+  },
+  "Leve roupa extra e toalha para o passeio de barco. Se precisar de recursos de acessibilidade, confirme as condições com o operador antes da compra, pois elas podem variar conforme a navegação.": {
+    "en": "Bring a change of clothes and a towel for the boat trip. If you need accessibility arrangements, check with the operator before buying, as conditions may vary with navigation.",
+    "es": "Lleva ropa de cambio y una toalla para el paseo en barco. Si necesitas recursos de accesibilidad, confirma las condiciones con el operador antes de comprar, ya que pueden variar según la navegación."
+  },
+  "Conheça a área externa da usina em ônibus panorâmico, com explicações sobre a construção e o funcionamento de Itaipu.": {
+    "en": "Explore the outside of the power plant by panoramic bus, with explanations about Itaipu’s construction and operation.",
+    "es": "Conoce el exterior de la central en autobús panorámico, con explicaciones sobre la construcción y el funcionamiento de Itaipú."
+  },
+  "Cerca de 1h10.": {
+    "en": "About 1 hour and 10 minutes.",
+    "es": "Alrededor de 1 hora y 10 minutos."
+  },
+  "Percurso de ônibus pela área externa da usina, com paradas no Mirante Central e no Mirante Vertedouro.": {
+    "en": "A bus tour around the outside of the power plant, with stops at the Central and Spillway viewpoints.",
+    "es": "Recorrido en autobús por el exterior de la central, con paradas en el Mirador Central y el Mirador del Vertedero."
+  },
+  "Considere o tempo de chegada e de passagem pela barreira de segurança. Confira a programação oficial antes de sair; horários e trajeto podem mudar conforme a operação da usina.": {
+    "en": "Allow time for arrival and security screening. Check the official schedule before setting off; times and the route may change according to power plant operations.",
+    "es": "Calcula el tiempo de llegada y del control de seguridad. Consulta la programación oficial antes de salir; los horarios y el recorrido pueden cambiar según la operación de la central."
+  },
+  "Cataratas do Iguaçu — guia do visitante": {
+    "en": "Cataratas do Iguaçu — visitor guide",
+    "es": "Cataratas do Iguaçu — guía del visitante"
+  },
+  "Cataratas do Iguaçu — informações sobre ingresso": {
+    "en": "Cataratas do Iguaçu — ticket information",
+    "es": "Cataratas do Iguaçu — información sobre entradas"
+  },
+  "Parque das Aves — planeje sua visita": {
+    "en": "Parque das Aves — plan your visit",
+    "es": "Parque das Aves — planifica tu visita"
+  },
+  "Parque das Aves — duração do passeio": {
+    "en": "Parque das Aves — visit duration",
+    "es": "Parque das Aves — duración del paseo"
+  },
+  "Macuco Safari — a experiência": {
+    "en": "Macuco Safari — the experience",
+    "es": "Macuco Safari — la experiencia"
+  },
+  "Macuco Safari — informações práticas": {
+    "en": "Macuco Safari — practical information",
+    "es": "Macuco Safari — información práctica"
+  },
+  "Turismo Itaipu — Itaipu Panorâmica": {
+    "en": "Turismo Itaipu — Itaipu Panorâmica",
+    "es": "Turismo Itaipu — Itaipu Panorâmica"
+  },
+  "Conferido em fonte oficial em": {
+    "en": "Official sources checked on",
+    "es": "Fuentes oficiales consultadas el"
+  },
+  "Fontes oficiais": {
+    "en": "Official sources",
+    "es": "Fuentes oficiales"
+  },
+  "Para planejar sua visita": {
+    "en": "Plan your visit",
+    "es": "Planifica tu visita"
+  },
+  "Para organizar esta experiência, informe a data desejada e a quantidade de pessoas. Confirme programação, inclusões e condições antes de contratar. Adicionar à seleção apenas guarda sua preferência.": {
+    "en": "To plan this experience, provide your preferred date and the number of people. Confirm the schedule, inclusions and conditions before booking. Adding it to your selection only saves your preference.",
+    "es": "Para organizar esta experiencia, indica la fecha deseada y la cantidad de personas. Confirma la programación, lo que incluye y las condiciones antes de contratar. Añadirla a tu selección solo guarda tu preferencia."
+  },
+  "Confirme disponibilidade, regras e programação para a data da visita.": {
+    "en": "Check availability, rules and the schedule for your visit date.",
+    "es": "Confirma la disponibilidad, las normas y la programación para la fecha de tu visita."
+  },
+  "(horário de Brasília)": {
+    "en": "(Brasília time)",
+    "es": "(hora de Brasília)"
+  },
+  "Não foi possível abrir a compra agora. Fale com a equipe para receber orientação.": {
+    "en": "Purchasing is unavailable right now. Contact the team for guidance.",
+    "es": "No se pudo abrir la compra en este momento. Contacta al equipo para recibir orientación."
+  }
 }

@@ -6,7 +6,9 @@
   const install=document.getElementById('install'),recover=document.getElementById('recover');
   const form=document.getElementById('recover-form');
   // Provedores podem incluir referências ou dados de compra na URL de retorno.
-  history.replaceState(null,'',url.pathname+(stripe?'#'+session:''));
+  const language=url.searchParams.get('lang');
+  const safeLanguage=/^(pt|es|en|gn|de|fr|it|zh|ja|ko)$/.test(language||'')?'?lang='+language:'';
+  history.replaceState(null,'',url.pathname+safeLanguage+(stripe?'#'+session:''));
   let attempts=0,timer;
   async function check(details) {
     if(retry.disabled)return;

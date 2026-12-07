@@ -9,6 +9,72 @@ const source = await readFile(new URL("../_worker.js", import.meta.url));
 const { default: worker, validate } = await import("data:text/javascript;base64," + source.toString("base64"));
 const vars = ["KIWIFY_CLIENT_ID","KIWIFY_CLIENT_SECRET","KIWIFY_ACCOUNT_ID",
   "KIWIFY_PRODUCTS_JSON","KIWIFY_WEBHOOK_TOKEN","DATA_PEPPER"];
+
+test('a medição encaminha apenas dimensões agregadas e o domínio validado', async t => {
+  const origin='https://www.jaguaretedicasdefoz.com.br';
+  const payload={v:2,place:'contratar',event:'checkout_submit',product:'app',lang:'pt',source:'instagram'};
+  let received;
+  t.mock.method(globalThis,'fetch',async (url,options) => {
+    received={url,options}; return new Response(null,{status:204});
+  });
+  const result=await worker.fetch(new Request(origin+'/api/metricas',{method:'POST',headers:{Origin:origin,'Content-Type':'application/json',Cookie:'private=not-forwarded'},body:JSON.stringify(payload)}),{});
+  assert.equal(result.status,204);
+  assert.equal(received.url,'https://giodefoz.com.br/descobrir/medir');
+  assert.deepEqual(JSON.parse(received.options.body),payload);
+  assert.deepEqual(Object.keys(received.options.headers).sort(),['Content-Type','Origin']);
+  assert.equal(received.options.headers.Origin,origin);
+});
+
+test('medição rejeita origens externas, dados pessoais, eventos financeiros e dimensões livres',async t=>{
+  t.mock.method(globalThis,'fetch',()=>{throw new Error('Não deve encaminhar');});
+  const origin='https://www.jaguaretedicasdefoz.com.br';
+  const base={v:2,place:'contratar',event:'page_view',product:'app',lang:'pt',source:'direto'};
+  const send=(body,headerOrigin=origin,host=origin)=>worker.fetch(new Request(host+'/api/metricas',{method:'POST',headers:{Origin:headerOrigin,'Content-Type':'application/json'},body:JSON.stringify(body)}),{});
+  assert.equal((await send(base,'https://outro.example')).status,403);
+  assert.equal((await send(base,'https://preview.pages.dev','https://preview.pages.dev')).status,403);
+  for(const patch of [{email:'person@example.invalid'},{order:'private-order'},{event:'paid'},{event:'activation'},{source:'campaign-person@example.invalid'},{product:'custom-value'}])assert.equal((await send({...base,...patch})).status,400);
+});
+
+test('testes e preferências de privacidade não geram eventos de produção',async t=>{
+  let calls=0;t.mock.method(globalThis,'fetch',()=>{calls++;throw Error('unexpected');});
+  const origin='https://www.jaguaretedicasdefoz.com.br';
+  for(const [body,extra] of [[{test:true},{}],[{}, {DNT:'1'}],[{}, {'Sec-GPC':'1'}]]){
+    const result=await worker.fetch(new Request(origin+'/api/metricas',{method:'POST',headers:{Origin:origin,'Content-Type':'application/json',...extra},body:JSON.stringify(body)}),{});
+    assert.equal(result.status,204);
+  }
+  assert.equal(calls,0);
+});
+
+test('a oferta muda no instante final e um formulário promocional vencido volta à oferta',async t=>{
+  const end=Date.parse('2026-12-10T22:20:00.000Z');
+  const clock=t.mock.method(Date,'now',()=>end-1);
+  const html=await readFile(new URL('../contratar/app.html',import.meta.url),'utf8');
+  const env={ASSETS:{fetch:async()=>new Response(html,{headers:{'Content-Type':'text/html'}})}};
+  const origin='https://www.jaguaretedicasdefoz.com.br';
+  let response=await worker.fetch(new Request(origin+'/contratar/app'),env);
+  let page=await response.text();
+  assert.match(page,/R\$ 50 · US\$ 10/);
+  assert.match(page,/data-gdf-promo-time/);
+  clock.mock.mockImplementation(()=>end);
+  response=await worker.fetch(new Request(origin+'/contratar/app'),env);page=await response.text();
+  assert.match(page,/US\$ 99,00/);
+  assert.doesNotMatch(page,/name="promoGDF"/);
+  t.mock.method(globalThis,'fetch',async()=>Response.json({ready:true}));
+  response=await worker.fetch(new Request(origin+'/pagar/app',{method:'POST',headers:{Origin:origin},body:new URLSearchParams({consent:'yes',promoGDF:'BRL'})}),{});
+  assert.equal(response.status,303);assert.equal(response.headers.get('Location'),origin+'/contratar/app');
+});
+
+test('o convite continua privado e preserva a origem de instalação existente',async()=>{
+  const path='/invite/p'+'a'.repeat(32)+'/'+'b'.repeat(64)+'/';
+  const response=await worker.fetch(new Request('https://www.jaguaretedicasdefoz.com.br'+path+'?lang=es'),{});
+  assert.equal(response.status,302);
+  const target=new URL(response.headers.get('Location'));
+  assert.equal(target.origin,'https://gdf-guia-de-bolso-aeb.giovanilb1308.chatgpt.site');
+  assert.equal(target.pathname,path.replace('/invite/','/i/'));
+  assert.equal(target.searchParams.get('lang'),'es');
+  assert.match(response.headers.get('Cache-Control'),/private, no-store/);
+  assert.equal(response.headers.get('Referrer-Policy'),'no-referrer');
+});
 const project = { name: "gio-de-foz", domains: ["giodefoz.com.br"], production_branch: "main",
   canonical_deployment: { id: "live-1" }, deployment_configs: { production: {
     ai_bindings: { AI: {} }, d1_databases: { DB: {} }, env_vars: Object.fromEntries(vars.map(x=>[x,{}])) } } };

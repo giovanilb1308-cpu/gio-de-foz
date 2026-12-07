@@ -16,11 +16,11 @@
 <link rel="icon" type="image/webp" href="/assets/jaguarete-avatar.webp">
 <link rel="preload" as="image" href="/assets/jaguarete-cataratas-capa.webp" fetchpriority="high">
 <link href="style.css" rel="stylesheet">
-<script defer src="/pagamento/ofertas.js"></script></head>
+<script defer src="/pagamento/ofertas.js"></script><link rel="stylesheet" href="/assets/guia.css"><script defer src="/assets/metricas.js"></script></head>
 <body class="gdf-home">
 <a class="skip-link" href="#inicio">Ir para o conteúdo</a>
 <header class="site-header"><div class="top">
-<a class="brand" href="#inicio"><img alt="" src="assets/jaguarete-avatar.webp" width="48" height="48"><span>Jaguaretê <em>Dicas de Foz</em></span></a><nav aria-label="Navegação principal" class="nav"><a href="/contratar/app.html">App do viajante</a><a href="#livro">Livro digital</a><a href="#servicos">Serviços</a><a href="#roteiro">Passeios</a><a href="#como-funciona">Como funciona</a><a data-community-link href="/comunidade/">Comunidade</a></nav>
+<a class="brand" href="#inicio"><img alt="" src="assets/jaguarete-avatar.webp" width="48" height="48"><span>Jaguaretê <em>Dicas de Foz</em></span></a><nav aria-label="Navegação principal" class="nav"><a href="/contratar/app.html" data-guide-link>Guia do Viajante Jaguaretê</a><a href="#servicos">Serviços</a><a href="#roteiro">Passeios</a><a href="#livro">Livro digital</a><a href="#como-funciona">Como funciona</a><a data-community-link href="/comunidade/">Comunidade</a></nav>
 </div></header><main id="inicio" tabindex="-1"><section class="hero hero-daylight" aria-labelledby="hero-titulo">
   <div class="hero-visual">
     <img class="hero-jaguarete" src="/assets/jaguarete-cataratas-capa.webp" width="950" height="950" fetchpriority="high" alt="Retrato realista da Jaguaretê olhando de frente, com as Cataratas do Iguaçu ao fundo">
@@ -28,28 +28,19 @@
   </div>
   <div class="hero-inner">
 <p class="hero-wordmark" aria-hidden="true">Jaguaretê</p>
-<h1 id="hero-titulo">Seu guia da Tríplice Fronteira</h1><p>Leve Foz do Iguaçu, Ciudad del Este e Puerto Iguazú no celular. Consulte mapas, transportes, passeios e orientações de segurança no seu idioma.</p><ul class="hero-places" aria-label="Destinos"><li>Foz do Iguaçu</li><li>Puerto Iguazú</li><li>Ciudad del Este</li></ul><div class="hero-price"><span class="gdf-money" data-gdf-no-translate><span>US$ 99,00</span></span><small>Compra única</small></div><div class="hero-actions"><a class="btn" href="/contratar/app.html">Ver preço e condições</a><a class="btn outline" href="/passeios/">Explorar catálogo de passeios</a></div></div></section>
-<section class="section wrap book-feature" id="livro" aria-labelledby="livro-titulo">
-  <img src="/assets/cataratas-por-dentro-capa.webp" width="1200" height="750" alt="Cataratas por Dentro · Jaguaretê Dicas de Foz">
-  <div>
-    <span class="kicker">Livro digital</span>
-    <h2 id="livro-titulo">Cataratas por Dentro</h2>
-    <p>Um olhar sobre a pedra, a mata e a água do Iguaçu.</p>
-    <p class="price"><span data-gdf-no-translate>US$ 50</span> <small>Compra única</small></p>
-    <div data-stripe-offer="livro">
- <form action="https://painel.giodefoz.com.br/api/stripe/livraria" method="post" hidden>
-  <input type="hidden" name="attempt"><input type="hidden" name="lang">
-  <label><input type="checkbox" name="consent" value="yes" required> <span>Aceito o preço e as condições deste serviço.</span></label>
-  <button class="btn dark" type="submit">Continuar na Stripe</button>
- </form>
- <p class="note" data-stripe-status role="status">O pagamento online está em configuração. Fale com a equipe antes de pagar.</p>
-</div>
-    <a class="btn" href="https://wa.me/5545999896000?text=Cataratas%20por%20Dentro%20%7C%20Jaguaret%C3%AA%20Dicas%20de%20Foz">Consultar o livro pelo WhatsApp</a>
-  </div>
-</section>
+<h1 id="hero-titulo">A Tríplice Fronteira no seu celular</h1><p>Leve Foz do Iguaçu, Ciudad del Este e Puerto Iguazú no celular. Consulte mapas, transportes, passeios e orientações de segurança no seu idioma.</p><ul class="hero-places" aria-label="Destinos"><li>Foz do Iguaçu</li><li>Puerto Iguazú</li><li>Ciudad del Este</li></ul><div class="hero-price"><span class="gdf-money" data-gdf-no-translate><span>US$ 99,00</span></span><small>Compra única</small></div><div class="hero-actions"><a class="btn" href="/contratar/app.html" data-guide-link>Conhecer o guia</a><a class="btn outline" href="/guia/previa/" data-guide-link>Ver prévia do guia</a></div></div></section>
+
+<section class="section wrap guide-choices" aria-labelledby="choices-title">
+<span class="kicker">Escolha o apoio que combina com você</span><h2 id="choices-title">Como você quer planejar sua viagem?</h2>
+<div class="choice-grid">
+<article><span class="choice-number" aria-hidden="true">01</span><h3>Guia do Viajante Jaguaretê</h3><p>Para consultar mapas, transportes e passeios no celular e organizar a viagem por conta própria.</p><a href="/contratar/app.html" data-guide-link>Conhecer o guia</a></article>
+<article><span class="choice-number" aria-hidden="true">02</span><h3>Roteiro personalizado em PDF</h3><p>Para receber um planejamento feito por Gio, conforme suas datas, seus interesses e seu ritmo.</p><a href="/contratar/roteiro.html">Conhecer o roteiro personalizado</a></article>
+<article><span class="choice-number" aria-hidden="true">03</span><h3>Atendimento com Gio</h3><p>Para conversar sobre a viagem ou contratar orientação por WhatsApp durante a estada.</p><a href="#servicos">Comparar os serviços</a></article>
+</div></section>
 <section class="section wrap" id="servicos"><span class="kicker">Planeje do seu jeito</span><h2>Nossos serviços para sua próxima viagem</h2>
 <p class="sub">Do roteiro sob medida à orientação para cruzar a fronteira. Escolha o serviço que faz sentido para sua viagem. A contratação é feita antes do atendimento.</p>
 <div class="cards">
+<h3 class="service-group-title">Planejar antes da viagem</h3>
 <article class="card" id="servico-roteiro"><img alt="Paisagem de Foz do Iguaçu para roteiro personalizado" loading="lazy" src="assets/p-92c5c292b9f093.jpg"><div class="card-body">
 <h3>Roteiro personalizado em PDF</h3>
 <p>Selecione seus passeios e receba um planejamento conforme seu tempo, interesses e perfil.</p>
@@ -63,12 +54,20 @@
 <div class="price"><span class="gdf-money" data-gdf-no-translate><span>US$ 53,94</span><span>R$ 299,00</span></span></div>
 <a class="btn" href="/contratar/">Consultar horários e contrato</a>
 </div></article>
+<h3 class="service-group-title">Viajar com orientação</h3>
 <article class="card" id="servico-assessoria"><img alt="Assessoria durante a viagem" loading="lazy" src="assets/p-94f83659b8d661.jpg"><div class="card-body">
 <h3>Assessoria durante a viagem</h3>
 <p>Orientação remota por WhatsApp durante até cinco dias consecutivos, conforme condições contratadas.</p>
 <div class="price"><span class="gdf-money" data-gdf-no-translate><span>US$ 35,90</span><span>R$ 199,00</span></span></div>
 <a class="btn" href="/contratar/assessoria.html">Contratar assessoria</a>
 </div></article>
+<article class="card" id="servico-documentos"><img alt="Documentos para Argentina e Paraguai" loading="lazy" src="assets/p-bf4e38e5e278b1.jpg"><div class="card-body">
+<h3>Documentos para Argentina e Paraguai</h3>
+<p>Guia informativo sobre documentação, crianças, autorizações e orientações para viagens internacionais.</p>
+<div class="price"><span class="gdf-money" data-gdf-no-translate><span>US$ 9,02</span><span>R$ 50,00</span></span></div>
+<a class="btn" href="/contratar/documentos.html">Comprar guia</a>
+</div></article>
+<h3 class="service-group-title">Organizar algo especial</h3>
 <article class="card" id="servico-grupos"><img alt="Planejamento de grupos e excursões" loading="lazy" src="assets/p-92a9e5de48f9ab.jpg"><div class="card-body">
 <h3>Grupos e excursões</h3>
 <p>Análise inicial de opções de roteiro, hospedagem e logística. Serviços adicionais sob orçamento.</p>
@@ -80,12 +79,6 @@
 <p>Ideias para experiências românticas e celebrações. Execução e itens são cobrados à parte, conforme disponibilidade.</p>
 <div class="price"><span class="gdf-money" data-gdf-no-translate><span>US$ 9,02</span><span>R$ 50,00</span></span></div>
 <a class="btn" href="/contratar/momentos.html">Planejar surpresa</a>
-</div></article>
-<article class="card" id="servico-documentos"><img alt="Documentos para Argentina e Paraguai" loading="lazy" src="assets/p-bf4e38e5e278b1.jpg"><div class="card-body">
-<h3>Documentos para Argentina e Paraguai</h3>
-<p>Guia informativo sobre documentação, crianças, autorizações e orientações para viagens internacionais.</p>
-<div class="price"><span class="gdf-money" data-gdf-no-translate><span>US$ 9,02</span><span>R$ 50,00</span></span></div>
-<a class="btn" href="/contratar/documentos.html">Comprar guia</a>
 </div></article>
 </div></section><section class="section feature"><div class="wrap feature-grid">
 <div>
@@ -117,7 +110,25 @@
 <span class="kicker">Argentina e Paraguai</span><h3>Viaje preparado para cruzar a fronteira</h3>
 <p>Orientações para quem planeja visitar a Argentina ou o Paraguai, com atenção a documentos e viagens com crianças.</p>
 <a class="btn" href="/contratar/documentos.html">Comprar guia</a><p class="note">Após a confirmação do pagamento, receba por e-mail as orientações para acessar seu material. As exigências de entrada devem ser verificadas junto às autoridades competentes.</p>
-</div></section><section class="section" id="comunidade"><div class="wrap">
+</div></section><section class="section wrap book-feature" id="livro" aria-labelledby="livro-titulo">
+  <img src="/assets/cataratas-por-dentro-capa.webp" width="1200" height="750" alt="Cataratas por Dentro · Jaguaretê Dicas de Foz">
+  <div>
+    <span class="kicker">Livro digital</span>
+    <h2 id="livro-titulo">Cataratas por Dentro</h2>
+    <p>Um olhar sobre a pedra, a mata e a água do Iguaçu.</p>
+    <p class="price"><span data-gdf-no-translate>US$ 50</span> <small>Compra única</small></p>
+    <div data-stripe-offer="livro">
+ <form action="https://painel.giodefoz.com.br/api/stripe/livraria" method="post" hidden>
+  <input type="hidden" name="attempt"><input type="hidden" name="lang">
+  <label><input type="checkbox" name="consent" value="yes" required> <span>Aceito o preço e as condições deste serviço.</span></label>
+  <button class="btn dark" type="submit">Continuar na Stripe</button>
+ </form>
+ <p class="note" data-stripe-status role="status">Disponibilidade sob consulta. Fale com a equipe para conhecer as condições do livro.</p>
+</div>
+    <a class="btn" href="https://wa.me/5545999896000?text=Cataratas%20por%20Dentro%20%7C%20Jaguaret%C3%AA%20Dicas%20de%20Foz">Consultar o livro pelo WhatsApp</a>
+  </div>
+</section>
+<section class="section" id="comunidade"><div class="wrap">
 <div class="kicker" style="color:#d6a75e">Um olhar local, novas descobertas</div>
 <h2>Comunidade Jaguaretê Dicas de Foz</h2>
 <p style="max-width:720px;margin:auto;line-height:1.7">Foz tem mais do que aparece nos roteiros. Descubra comigo. Turistas e moradores de Foz estão convidados a participar do nosso grupo no WhatsApp e acompanhar indicações de hospedagem, passeios e experiências.</p>

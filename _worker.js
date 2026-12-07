@@ -274,7 +274,7 @@ async function answerVisitor(req,env){
    const fallback={answer:labels.fallback,offer:{url:'/contratar/app.html',label:labels.app+(guideOfferLive()?' · R$ 50 · US$ 10':' · US$ 99 / R$ 548,76')},sources:[],needsHuman:false,mode:'local'};
    if(env.AI&&canGenerate(req)){
      try{
-       const result=await env.AI.run(env.THEO_AI_MODEL||'@cf/meta/llama-3.3-70b-instruct-fp8-fast',{messages:[{role:'system',content:'You are Jaguaretê, concierge of Jaguaretê Dicas de Foz. Answer in this language: '+({gn:'Paraguayan Guarani',de:'German',fr:'French',it:'Italian',zh:'Simplified Chinese',ja:'Japanese',ko:'Korean'})[requested]+'. Answer the actual question about Foz in a few sentences. Verified Jaguaretê prices in USD / BRL: AEB 99 / 548.76; online consultation 53.94 / 299; five-day support 35.90 / 199; PDF itinerary, group planning, occasions or document guide 9.02 / 50. Domestic PayPal accounts pay BRL. Do not claim a payment, booking or real-time safety information. Do not invent external prices or links.'},...history.map(({role,content})=>({role,content})),{role:'user',content:question}],max_tokens:350,temperature:.45});
+       const result=await env.AI.run(env.THEO_AI_MODEL||'@cf/meta/llama-3.3-70b-instruct-fp8-fast',{messages:[{role:'system',content:'You are Jaguaretê, concierge of Jaguaretê Dicas de Foz. Answer in this language: '+({gn:'Paraguayan Guarani',de:'German',fr:'French',it:'Italian',zh:'Simplified Chinese',ja:'Japanese',ko:'Korean'})[requested]+'. Answer the actual question about Foz in a few sentences. Verified Jaguaretê prices: Traveler Guide '+(guideOfferLive()?'BRL 50 for Brazil or USD 10 internationally':'USD 99')+'; online consultation 53.94 / 299; five-day support 35.90 / 199; PDF itinerary, group planning, occasions or document guide 9.02 / 50. Guide checkout is through Kiwify; visitors confirm currency and total before paying. Do not claim a payment, booking or real-time safety information. Do not invent external prices or links.'},...history.map(({role,content})=>({role,content})),{role:'user',content:question}],max_tokens:350,temperature:.45});
        if(result?.response?.trim())return json({...fallback,answer:result.response.trim().slice(0,3400),offer:null,mode:'workers-ai'});
      }catch{}
    }
@@ -282,8 +282,8 @@ async function answerVisitor(req,env){
  }
  const q=norm(question),lang=languageFor(q,String(raw.locale||'pt')),intent=directIntent(q,lang,history);
  if(/\b(aeb|aplicativo|aplicacion|travel app|guia de bolso|app do viajante)\b/.test(q)){
-   const answer=({pt:'O Guia do Viajante AEB custa US$ 99 (R$ 548,76) em pagamento único. Inclui mapas, passeios, transportes e orientações de segurança para os três lados da fronteira.',en:'The AEB Traveler Guide is US$99 (R$548.76), paid once. It includes maps, experiences, transport and safety information for all three sides of the border.',es:'La guía AEB cuesta US$ 99 (R$ 548,76) en un pago único. Incluye mapas, paseos, transporte e información de seguridad para los tres lados de la frontera.'})[lang].replace(/US\$ ?99 \(R\$ ?548[.,]76\)/,m=>guideOfferLive()?'R$ 50 · US$ 10':m);
-   return json({answer,offer:{url:'/contratar/app.html',label:'Jaguaretê Dicas de Foz · AEB'},needsHuman:false,sources:[],mode:'local'});
+   const answer=({pt:'O Guia do Viajante Jaguaretê custa US$ 99 (R$ 548,76) em pagamento único. Inclui mapas, passeios, transportes e orientações de segurança para os três lados da fronteira.',en:'The Jaguaretê Traveler Guide is US$99 (R$548.76), paid once. It includes maps, experiences, transport and safety information for all three sides of the border.',es:'La guía Jaguaretê cuesta US$ 99 (R$ 548,76) en un pago único. Incluye mapas, paseos, transporte e información de seguridad para los tres lados de la frontera.'})[lang].replace(/US\$ ?99 \(R\$ ?548[.,]76\)/,m=>guideOfferLive()?'R$ 50 · US$ 10':m);
+   return json({answer,offer:{url:'/contratar/app.html',label:'Guia do Viajante Jaguaretê'},needsHuman:false,sources:[],mode:'local'});
  }
 
  if(!intent.reply)return json(intent);
@@ -581,7 +581,38 @@ async function stripeStorefront(request, env, url) {
   return new Response(null, { status: 303, headers: { ...headers, Location: destination } });
 }
 
+const metricOrigins = new Set(['https://www.jaguaretedicasdefoz.com.br','https://jaguaretedicasdefoz.com.br','https://giodefoz.com.br','https://www.giodefoz.com.br']);
+const metricEvents = new Set(['page_view','offer_click','demo_open','checkout_submit','whatsapp_click']);
+const metricProducts = new Set(['app','roteiro','assessoria','grupos','momentos','documentos','consultoria','livro','catalogo','outro']);
+const metricSources = new Set(['direto','instagram','facebook','telegram','whatsapp','google','organico','indicacao','outro']);
+async function storefrontMetric(request,url) {
+  const headers={'Cache-Control':'no-store','Referrer-Policy':'no-referrer'};
+  const done=status=>new Response(null,{status,headers});
+  if(request.method!=='POST')return done(405);
+  if(!metricOrigins.has(url.origin)||request.headers.get('Origin')!==url.origin)return done(403);
+  if(request.headers.get('DNT')==='1'||request.headers.get('Sec-GPC')==='1')return done(204);
+  if(request.headers.get('Content-Type')?.split(';')[0]!=='application/json')return done(415);
+  if(Number(request.headers.get('Content-Length'))>1024)return done(413);
+  let data;
+  try {
+    const raw=await readBookPayload(request);
+    if(!raw||raw.byteLength>1024)return done(413);
+    data=JSON.parse(new TextDecoder().decode(raw));
+  } catch {return done(400);}
+  if(!data||Array.isArray(data)||typeof data!=='object')return done(400);
+  const fields=new Set(['v','place','event','product','lang','source','test']);
+  if(Object.keys(data).some(key=>!fields.has(key)))return done(400);
+  if(data.test===true)return done(204);
+  if(data.v!==2||!['vitrine','contratar','demo'].includes(data.place)||!metricEvents.has(data.event)||!metricProducts.has(data.product)||!metricSources.has(data.source)||!['pt','es','en','gn','de','fr','it','zh','ja','ko'].includes(data.lang))return done(400);
+  const payload={v:2,place:data.place,event:data.event,product:data.product,lang:data.lang,source:data.source};
+  try {
+    const response=await fetch('https://giodefoz.com.br/descobrir/medir',{method:'POST',headers:{'Content-Type':'application/json','Origin':url.origin},body:JSON.stringify(payload),redirect:'error',signal:AbortSignal.timeout(2500)});
+    return done(response.ok?204:502);
+  } catch {return done(502);}
+}
+
 const pagesGDFOriginal = {async fetch(req,env){const url=new URL(req.url);try{
+ if(url.pathname==='/api/metricas')return await storefrontMetric(req,url);
  if(url.pathname==='/pagar/app' || url.pathname==='/api/guia/instalar')return await guidePayment(req,url);
  if(url.pathname==='/api/guia/disponibilidade' && req.method==='GET')return json({ready:await guideDeliveryReady()});
  if (url.pathname.startsWith('/pagar/')) return servicePayment(req, env, url);
@@ -643,7 +674,7 @@ function guideOfferLive(now=Date.now()){return now>=Date.parse("2026-12-03T22:20
 
 function guideHTML(html,br){
  const amount="R$ 50 · US$ 10";
- let out=html.replace('<span>US$ 99,00</span>','<b>'+amount+'</b>').replace('O preço é US$ 99. Confira o total na sua moeda antes de pagar.', 'Promoção até <time data-gdf-no-translate datetime="2026-12-10T22:20:00.000Z">2026-12-10 19:20 UTC−3</time>. Valores à vista. O total pode mudar com parcelamento ou conversão para outra moeda. Confira o país e o total antes de pagar.');
+ let out=html.replace('<span>US$ 99,00</span>','<b>'+amount+'</b>').replace('O preço é US$ 99. Confira o total na sua moeda antes de pagar.', 'Promoção até <time data-gdf-promo-time data-gdf-no-translate datetime="2026-12-10T22:20:00.000Z">10/12/2026, 19h20</time> <span>(horário de Brasília)</span>. Valores à vista. O total pode mudar com parcelamento ou conversão para outra moeda. Confira o país e o total antes de pagar.');
  const selector='<label data-gdf-no-translate style="display:block;margin-bottom:1em"><select aria-label="BRL / USD" style="font:inherit;padding:.6em" name="promoGDF"><option value="BRL"'+(br?' selected':'')+'>Brasil · R$ 50 (BRL)</option><option value="USD"'+(!br?' selected':'')+'>International · US$ 10 (USD)</option></select></label>';
  return out.replace('<form action="/pagar/app" method="post" hidden>','<form action="/pagar/app" method="post" hidden>'+selector);
 }
