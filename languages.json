@@ -2362,5 +2362,13 @@
   "Não foi possível abrir a compra agora. Fale com a equipe para receber orientação.": {
     "en": "Purchasing is unavailable right now. Contact the team for guidance.",
     "es": "No se pudo abrir la compra en este momento. Contacta al equipo para recibir orientación."
+  },
+  "Promoção até": {
+    "en": "Offer valid until",
+    "es": "Oferta válida hasta"
+  },
+  "Valores à vista. O total pode mudar com parcelamento ou conversão para outra moeda. Confira o país e o total antes de pagar.": {
+    "en": "Prices for payment in full. The total may vary with instalments or conversion to another currency. Check the country and total before paying.",
+    "es": "Precios de pago único. El total puede cambiar con cuotas o la conversión a otra moneda. Comprueba el país y el total antes de pagar."
   }
 }

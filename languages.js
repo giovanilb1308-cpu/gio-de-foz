@@ -75,7 +75,7 @@
       link.href = destination.pathname + destination.search + destination.hash;
     }
     for (const stamp of document.querySelectorAll('time[data-gdf-promo-time]')) {
-      stamp.textContent = new Intl.DateTimeFormat(language, {dateStyle:'short', timeStyle:'short', timeZone:'America/Sao_Paulo', hour12:false}).format(new Date(stamp.dateTime));
+      stamp.textContent = new Intl.DateTimeFormat(language, {dateStyle:'medium', timeStyle:'short', timeZone:'America/Sao_Paulo', hour12:false}).format(new Date(stamp.dateTime));
     }
     const sample = document.querySelector('[data-guide-sample]');
     if (sample) {
