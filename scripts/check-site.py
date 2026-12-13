@@ -13,10 +13,10 @@ LANGUAGES = set("en es gn de fr it zh ja ko".split())
 
 
 class Page(HTMLParser):
-    def __init__(self, path):
+    def __init__(self, path=None, *, fragment=None):
         super().__init__()
         self.refs, self.tags, self.text, self.ids = [], [], [], set()
-        self.feed(path.read_text())
+        self.feed(path.read_text() if fragment is None else fragment)
         self.close()
 
     def handle_starttag(self, tag, attrs):
@@ -46,6 +46,9 @@ def check():
             dest = (base / unquote(url.path).lstrip("/")).resolve() if url.path else path
             if dest.is_dir():
                 dest /= "index.html"
+            elif url.path == "/contratar/app" and not dest.exists():
+                # Pages serves this exact clean URL from the app offer file.
+                dest = dest.with_suffix(".html").resolve()
             assert dest.is_relative_to(SITE) and dest.is_file(), (path, ref)
             if url.fragment and dest in pages:
                 assert unquote(url.fragment) in pages[dest].ids, (path, ref)
@@ -56,6 +59,14 @@ def check():
                 assert (css.parent / ref).is_file(), (css, ref)
 
     home, concierge = pages[SITE / "index.html"], pages[SITE / "concierge/index.html"]
+    # Both Guide controls must be in the hero, in preview-first order.
+    hero = (SITE / "index.html").read_text().split('aria-labelledby="hero-titulo">', 1)[1].split('</section>', 1)[0]
+    actions = Page(fragment=hero)
+    assert [a["href"] for tag, a in actions.tags if tag == "a" and "data-guide-link" in a] == [
+        "/guia/previa/", "/contratar/app.html"
+    ]
+    assert "Testar a prévia grátis" in actions.text and "Comprar guia" in actions.text
+    assert "US$ " + OFFERS["app"] in actions.text and "Compra única" in actions.text
     for slug, price in OFFERS.items():
         link = f"/contratar/{slug}.html"
         assert link in home.refs, link
@@ -79,7 +90,21 @@ def check():
         assert any(tag == "link" and attrs.get("rel") == "icon" and attrs.get("href") == "/assets/jaguarete-avatar.webp" for tag, attrs in page.tags), path
         assert not any("instagram.com/giodefoz" in ref for ref in page.refs), path
         assert not any("pay.kiwify" in ref.lower() for ref in page.refs), path
-        if path.relative_to(SITE).as_posix() not in {
+        route = path.relative_to(SITE).as_posix()
+        if route == "planejar/cataratas/index.html":
+            # The calculator owns its three translations and its selector.
+            assert any(tag == "select" and a.get("id") == "lang" for tag, a in page.tags)
+            assert {"pt", "es", "en"} <= {a.get("value") for tag, a in page.tags if tag == "option"}
+            assert "document.documentElement.lang" in path.read_text()
+            assert "/guia/previa/?lang=pt" in page.refs and "/contratar/app?lang=pt" in page.refs
+        elif route in {"profissionais/resposta-ao-preco/index.html", "familia/bingo-de-natal/index.html"}:
+            # Standalone Portuguese samples must return to the Portuguese storefront.
+            assert ("html", {"lang": "pt-BR"}) in page.tags, path
+            assert "/?lang=pt" in page.refs, path
+            assert any(tag == "link" and a.get("rel") == "canonical" and
+                       a.get("href") == "https://www.jaguaretedicasdefoz.com.br/" + route.removesuffix("index.html")
+                       for tag, a in page.tags), path
+        elif route not in {
             "roteiros/foz-sem-carro/index.html",
             "en/iguazu-falls-without-a-car/index.html",
             "es/cataratas-del-iguazu-sin-auto/index.html",
@@ -111,6 +136,7 @@ def check():
     translations = json.loads((SITE / "languages.json").read_text())
     packs={f.stem:json.loads(f.read_text()) for f in (SITE/"locales").glob("*.json")}
     assert set(packs)==LANGUAGES
+    assert "Testar a prévia grátis" in translations and "Comprar guia" in translations
     assert len(translations)>340 and all(set(pack)==set(translations) and all(isinstance(v,str) and v.strip() for v in pack.values()) for pack in packs.values())
     for filename in [SITE/"languages.json", *(SITE/"locales").glob("*.json")]:
         content = filename.read_text()
