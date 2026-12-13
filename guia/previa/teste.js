@@ -150,7 +150,12 @@ if(location.hostname!==canonical && !['localhost','127.0.0.1'].includes(location
 }
 const cities=['Foz do Iguaçu','Ciudad del Este','Puerto Iguazú'];
 let lang,words,current=null,until=0,wall=0,refresh=0,serial=0,busy=false,mode='ready',timer=0;
-const choose=()=>{lang=window.GDFLocale?.language||'pt';words=copy[lang]||copy.pt;put('buy',words.buy);put('badge',words.title);put('recover',words.recover)};
+const guideName=()=>window.GDFLocale?.tr('Guia do Viajante Jaguaretê')||words.title;
+const choose=()=>{
+ lang=window.GDFLocale?.language||'pt';
+ words=copy[lang]||copy.pt;
+ put('buy',words.buy);put('badge',guideName());put('recover',words.recover);
+};
 function selectCities(){
  for(const name of ['origin','dest'])cities.forEach((s,i)=>$(name).add(new Option(s,String(i))));
 }
@@ -198,7 +203,7 @@ function active(data,elapsed){
  current=data.guide;until=performance.now()+left;wall=Date.now()+left;refresh=performance.now()+30000;
  const {l}=current;if(mode!=='active' && mode!=='away')window.scrollTo(0,0);mode='active';
  $('intro').hidden=true;$('guide').hidden=false;
- put('mode',words.title);
+ put('mode',guideName());
  for(const [id,k] of Object.entries({how:'how',originLabel:'origin',destLabel:'dest',currencyLabel:'currency',paxLabel:'pax',unitLabel:'unit',carLabel:'carquote',hint:'pricehelp',costTitle:'pricecompare'}))put(id,l[k]);
  route();calculate();clearInterval(timer);timer=setInterval(tick,250);tick();
 }

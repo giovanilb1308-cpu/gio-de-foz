@@ -2084,8 +2084,8 @@
     "es": "Disponibilidad a consultar. Habla con el equipo para conocer las condiciones del libro."
   },
   "Conheça o Guia do Viajante Jaguaretê: mapas, transportes e passeios da Tríplice Fronteira no celular, com acesso individual e pagamento único.": {
-    "en": "Discover Guia do Viajante Jaguaretê: maps, transport and activities across the Triple Frontier on your phone, with individual access and a one-time payment.",
-    "es": "Conoce Guia do Viajante Jaguaretê: mapas, transportes y paseos de la Triple Frontera en tu celular, con acceso individual y un único pago."
+    "en": "Discover the Jaguaretê Travel Guide: maps, transport and activities across the Triple Frontier on your phone, with individual access and a one-time payment.",
+    "es": "Conoce la Guía del Viajero Jaguaretê: mapas, transportes y paseos de la Triple Frontera en tu celular, con acceso individual y un único pago."
   },
   "Sua viagem no celular": {
     "en": "Your trip on your phone",
@@ -2184,8 +2184,8 @@
     "es": "Muestra de la guía | Jaguaretê Dicas de Foz"
   },
   "Experimente uma amostra do conteúdo do Guia do Viajante Jaguaretê e conheça as orientações para viajar pela Tríplice Fronteira.": {
-    "en": "Try a sample of Guia do Viajante Jaguaretê and explore practical advice for travelling around the Triple Frontier.",
-    "es": "Prueba una muestra de Guia do Viajante Jaguaretê y conoce las orientaciones para viajar por la Triple Frontera."
+    "en": "Try a sample of the Jaguaretê Travel Guide and explore practical advice for travelling around the Triple Frontier.",
+    "es": "Prueba una muestra de la Guía del Viajero Jaguaretê y conoce las orientaciones para viajar por la Triple Frontera."
   },
   "Conheça antes de comprar": {
     "en": "Explore before you buy",
@@ -2374,5 +2374,13 @@
   "Valores à vista. O total pode mudar com parcelamento ou conversão para outra moeda. Confira o país e o total antes de pagar.": {
     "en": "Prices for payment in full. The total may vary with instalments or conversion to another currency. Check the country and total before paying.",
     "es": "Precios de pago único. El total puede cambiar con cuotas o la conversión a otra moneda. Comprueba el país y el total antes de pagar."
+  },
+  "Guia do Viajante Jaguaretê": {
+    "en": "Jaguaretê Travel Guide",
+    "es": "Guía del Viajero Jaguaretê"
+  },
+  "Planeje um trajeto pela Tríplice Fronteira e compare os custos de transporte com uma prévia grátis do Guia do Viajante Jaguaretê.": {
+    "en": "Plan a trip across the Triple Frontier and compare transport costs with a free preview of the Jaguaretê Travel Guide.",
+    "es": "Planea un recorrido por la Triple Frontera y compara los costos de transporte con la vista previa gratuita de la Guía del Viajero Jaguaretê."
   }
 }

@@ -520,7 +520,7 @@
   "Viajar com orientação": "Eviaha ñemoñe'ẽ reheve",
   "Organizar algo especial": "Emohenda peteĩ mba'e ijojaha'ỹva",
   "Disponibilidade sob consulta. Fale com a equipe para conhecer as condições do livro.": "Eporandu oĩpa. Eñe'ẽ aty ndive reikuaa hag̃ua aranduka rehegua hekorã.",
-  "Conheça o Guia do Viajante Jaguaretê: mapas, transportes e passeios da Tríplice Fronteira no celular, com acesso individual e pagamento único.": "Eikuaa Guia do Viajante Jaguaretê: mapa, mba'yrumýi ha jeguataha Mbohapy Tetã Rembe rehegua nde celular-pe, ndéve g̃uarã ha peteĩ jehepyme'ẽme.",
+  "Conheça o Guia do Viajante Jaguaretê: mapas, transportes e passeios da Tríplice Fronteira no celular, com acesso individual e pagamento único.": "Eikuaa Jaguaretê · Ñande raperegua: mapa, mba'yrumýi ha jeguataha Mbohapy Tetã Rembe rehegua nde celular-pe, ndéve g̃uarã ha peteĩ jehepyme'ẽme.",
   "Sua viagem no celular": "Nde viáhe nde celular-pe",
   "Experimentar uma amostra do guia": "Eipuru pe guía techapyrã",
   "Verificando a disponibilidade da compra…": "Ojehecha ikatúpa ojejogua…",
@@ -545,7 +545,7 @@
   "Próximo passo": "Mba’e rejapótava upe rire",
   "Quando o pagamento for confirmado, abra o link neste celular, siga as instruções de instalação e conclua a ativação pelo ícone do guia.": "Oñemoañete rire jehepyme'ẽ, eipe'a pe joajuha ko celular-pe, ejapo umi tembiaporã emoĩ hag̃ua pe guía ha emomba'apopa pe ta'ãnga'i rupive.",
   "Prévia do guia | Jaguaretê Dicas de Foz": "Guía techapyrã | Jaguaretê Dicas de Foz",
-  "Experimente uma amostra do conteúdo do Guia do Viajante Jaguaretê e conheça as orientações para viajar pela Tríplice Fronteira.": "Eipuru Guia do Viajante Jaguaretê techapyrã ha eikuaa ñemoñe'ẽ reho hag̃ua Mbohapy Tetã Rembe rehe.",
+  "Experimente uma amostra do conteúdo do Guia do Viajante Jaguaretê e conheça as orientações para viajar pela Tríplice Fronteira.": "Eipuru Jaguaretê · Ñande raperegua techapyrã ha eikuaa ñemoñe'ẽ reho hag̃ua Mbohapy Tetã Rembe rehe.",
   "Conheça antes de comprar": "Eikuaa rejogua mboyve",
   "Uma amostra do conteúdo que você consulta no guia. Escolha um destino para ver uma orientação de planejamento.": "Peteĩ techapyrã marandu reipurukuaáva pe guía-pe. Eiporavo tenda rehecha hag̃ua ñemoñe'ẽ nde viáhe ñemohendarã.",
   "Amostra gratuita": "Techapyrã rei",
@@ -592,5 +592,7 @@
   "(horário de Brasília)": "(Brasília aravo)",
   "Não foi possível abrir a compra agora. Fale com a equipe para receber orientação.": "Ndaikatúi ojepe'a pe jogua ko'ág̃a. Eñe'ẽ aty ndive rehupyty hag̃ua ñepytyvõ.",
   "Promoção até": "Tepy ñemboguejy ko ára peve",
-  "Valores à vista. O total pode mudar com parcelamento ou conversão para outra moeda. Confira o país e o total antes de pagar.": "Ko’ã tepy peteĩ jehepyme’ẽme g̃uarã. Pe total ikatu iñambue rehepyme’ẽramo vore vorépe térã oñembohasávo ambue virúpe. Ehecha pe tetã ha pe total rehepyme’ẽ mboyve."
+  "Valores à vista. O total pode mudar com parcelamento ou conversão para outra moeda. Confira o país e o total antes de pagar.": "Ko’ã tepy peteĩ jehepyme’ẽme g̃uarã. Pe total ikatu iñambue rehepyme’ẽramo vore vorépe térã oñembohasávo ambue virúpe. Ehecha pe tetã ha pe total rehepyme’ẽ mboyve.",
+  "Guia do Viajante Jaguaretê": "Jaguaretê · Ñande raperegua",
+  "Planeje um trajeto pela Tríplice Fronteira e compare os custos de transporte com uma prévia grátis do Guia do Viajante Jaguaretê.": "Emohenda nde rape Mbohapy Tetã Rembe’ýpe ha embojoja mba’yrumýi repy ko techapyrã reípe, Jaguaretê · Ñande raperegua."
 }

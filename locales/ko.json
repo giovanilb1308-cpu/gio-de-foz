@@ -520,7 +520,7 @@
   "Viajar com orientação": "안내와 함께 여행하기",
   "Organizar algo especial": "특별한 경험 준비하기",
   "Disponibilidade sob consulta. Fale com a equipe para conhecer as condições do livro.": "구매 가능 여부는 문의해 주세요. 책의 구매 조건은 팀에 확인하실 수 있습니다.",
-  "Conheça o Guia do Viajante Jaguaretê: mapas, transportes e passeios da Tríplice Fronteira no celular, com acesso individual e pagamento único.": "Guia do Viajante Jaguaretê를 만나보세요. 삼국 국경 지역의 지도, 교통, 관광 정보를 휴대전화에서 확인할 수 있는 개인용 가이드로, 한 번만 결제합니다.",
+  "Conheça o Guia do Viajante Jaguaretê: mapas, transportes e passeios da Tríplice Fronteira no celular, com acesso individual e pagamento único.": "Jaguaretê 여행 가이드를 만나보세요. 삼국 국경 지역의 지도, 교통, 관광 정보를 휴대전화에서 확인할 수 있는 개인용 가이드로, 한 번만 결제합니다.",
   "Sua viagem no celular": "휴대전화 속 여행",
   "Experimentar uma amostra do guia": "가이드 샘플 체험하기",
   "Verificando a disponibilidade da compra…": "구매 가능 여부를 확인하고 있습니다…",
@@ -545,7 +545,7 @@
   "Próximo passo": "다음 단계",
   "Quando o pagamento for confirmado, abra o link neste celular, siga as instruções de instalação e conclua a ativação pelo ícone do guia.": "결제가 확인되면 이 휴대전화에서 링크를 열어 설치 안내를 따르고, 가이드 아이콘으로 활성화를 완료하세요.",
   "Prévia do guia | Jaguaretê Dicas de Foz": "가이드 미리 보기 | Jaguaretê Dicas de Foz",
-  "Experimente uma amostra do conteúdo do Guia do Viajante Jaguaretê e conheça as orientações para viajar pela Tríplice Fronteira.": "Guia do Viajante Jaguaretê의 샘플을 체험하고 삼국 국경 지역 여행에 도움이 되는 안내를 확인하세요.",
+  "Experimente uma amostra do conteúdo do Guia do Viajante Jaguaretê e conheça as orientações para viajar pela Tríplice Fronteira.": "Jaguaretê 여행 가이드의 샘플을 체험하고 삼국 국경 지역 여행에 도움이 되는 안내를 확인하세요.",
   "Conheça antes de comprar": "구매 전에 살펴보세요",
   "Uma amostra do conteúdo que você consulta no guia. Escolha um destino para ver uma orientação de planejamento.": "가이드에서 확인할 수 있는 콘텐츠의 샘플입니다. 여행지를 선택하면 계획에 도움이 되는 안내가 표시됩니다.",
   "Amostra gratuita": "무료 샘플",
@@ -592,5 +592,7 @@
   "(horário de Brasília)": "(Brasília 시간)",
   "Não foi possível abrir a compra agora. Fale com a equipe para receber orientação.": "지금은 구매 페이지를 열 수 없습니다. 팀에 문의하여 안내를 받으세요.",
   "Promoção até": "프로모션 종료일",
-  "Valores à vista. O total pode mudar com parcelamento ou conversão para outra moeda. Confira o país e o total antes de pagar.": "일시불 결제 기준 가격입니다. 할부 결제나 다른 통화로 환산할 경우 총액이 달라질 수 있습니다. 결제 전에 국가와 총액을 확인하세요."
+  "Valores à vista. O total pode mudar com parcelamento ou conversão para outra moeda. Confira o país e o total antes de pagar.": "일시불 결제 기준 가격입니다. 할부 결제나 다른 통화로 환산할 경우 총액이 달라질 수 있습니다. 결제 전에 국가와 총액을 확인하세요.",
+  "Guia do Viajante Jaguaretê": "Jaguaretê 여행 가이드",
+  "Planeje um trajeto pela Tríplice Fronteira e compare os custos de transporte com uma prévia grátis do Guia do Viajante Jaguaretê.": "Jaguaretê 여행 가이드 무료 미리보기로 삼국 국경 지역의 이동 경로를 계획하고 교통비를 비교하세요."
 }
