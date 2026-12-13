@@ -520,7 +520,7 @@
   "Viajar com orientação": "旅行期间获得指导",
   "Organizar algo especial": "安排特别体验",
   "Disponibilidade sob consulta. Fale com a equipe para conhecer as condições do livro.": "供应情况请咨询。联系团队了解电子书的购买条件。",
-  "Conheça o Guia do Viajante Jaguaretê: mapas, transportes e passeios da Tríplice Fronteira no celular, com acesso individual e pagamento único.": "了解 Guia do Viajante Jaguaretê：在手机上查看三国边境的地图、交通和游览信息，个人使用，一次付款。",
+  "Conheça o Guia do Viajante Jaguaretê: mapas, transportes e passeios da Tríplice Fronteira no celular, com acesso individual e pagamento único.": "了解 Jaguaretê 旅行指南：在手机上查看三国边境的地图、交通和游览信息，个人使用，一次付款。",
   "Sua viagem no celular": "手机上的旅程",
   "Experimentar uma amostra do guia": "试用指南样本",
   "Verificando a disponibilidade da compra…": "正在检查是否可以购买…",
@@ -545,7 +545,7 @@
   "Próximo passo": "下一步",
   "Quando o pagamento for confirmado, abra o link neste celular, siga as instruções de instalação e conclua a ativação pelo ícone do guia.": "付款确认后，在这部手机上打开链接，按照说明安装，并通过指南图标完成激活。",
   "Prévia do guia | Jaguaretê Dicas de Foz": "指南预览 | Jaguaretê Dicas de Foz",
-  "Experimente uma amostra do conteúdo do Guia do Viajante Jaguaretê e conheça as orientações para viajar pela Tríplice Fronteira.": "试用 Guia do Viajante Jaguaretê 的内容样本，了解游览三国边境的实用建议。",
+  "Experimente uma amostra do conteúdo do Guia do Viajante Jaguaretê e conheça as orientações para viajar pela Tríplice Fronteira.": "试用 Jaguaretê 旅行指南 的内容样本，了解游览三国边境的实用建议。",
   "Conheça antes de comprar": "购买前先体验",
   "Uma amostra do conteúdo que você consulta no guia. Escolha um destino para ver uma orientação de planejamento.": "这是指南内容的样本。选择一个目的地，查看旅行规划建议。",
   "Amostra gratuita": "免费样本",
@@ -592,5 +592,7 @@
   "(horário de Brasília)": "（Brasília 时间）",
   "Não foi possível abrir a compra agora. Fale com a equipe para receber orientação.": "目前无法打开购买页面。请联系团队获取帮助。",
   "Promoção até": "优惠截至",
-  "Valores à vista. O total pode mudar com parcelamento ou conversão para outra moeda. Confira o país e o total antes de pagar.": "一次性付清的价格。分期付款或换算为其他货币可能改变总金额。付款前请核对国家和总金额。"
+  "Valores à vista. O total pode mudar com parcelamento ou conversão para outra moeda. Confira o país e o total antes de pagar.": "一次性付清的价格。分期付款或换算为其他货币可能改变总金额。付款前请核对国家和总金额。",
+  "Guia do Viajante Jaguaretê": "Jaguaretê 旅行指南",
+  "Planeje um trajeto pela Tríplice Fronteira e compare os custos de transporte com uma prévia grátis do Guia do Viajante Jaguaretê.": "使用 Jaguaretê 旅行指南的免费预览，规划三国交界地区的行程，比较交通费用。"
 }

@@ -385,3 +385,15 @@ test('a prévia cria um cookie próprio e só encaminha a escolha, o idioma e o 
  assert.equal(r.headers.get('cache-control'),'no-store');
  assert.deepEqual(delivered,{action:'start',lang:'es',device:id.split('=')[1]});
 });
+
+test('o nome do guia na foto, na prévia e na oferta acompanha o idioma', async () => {
+  const key = 'Guia do Viajante Jaguaretê';
+  const titles = new Set([key]);
+  for (const lang of ['en','es','gn','de','it','fr','zh','ja','ko']) {
+    const pack = JSON.parse(await readFile(new URL('../locales/' + lang + '.json', import.meta.url), 'utf8'));
+    assert.ok(pack[key]?.includes('Jaguaretê'), lang);
+    assert.ok(!Object.values(pack).some(value => value.includes(key)), lang);
+    titles.add(pack[key]);
+  }
+  assert.equal(titles.size, 10);
+});

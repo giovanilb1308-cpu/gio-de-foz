@@ -520,7 +520,7 @@
   "Viajar com orientação": "案内を受けながら旅する",
   "Organizar algo especial": "特別な体験を計画する",
   "Disponibilidade sob consulta. Fale com a equipe para conhecer as condições do livro.": "提供状況はお問い合わせください。電子書籍の購入条件はチームにご確認いただけます。",
-  "Conheça o Guia do Viajante Jaguaretê: mapas, transportes e passeios da Tríplice Fronteira no celular, com acesso individual e pagamento único.": "Guia do Viajante Jaguaretêをご紹介。三国国境地域の地図、交通、観光情報をスマートフォンで確認できる、個人向けの買い切りガイドです。",
+  "Conheça o Guia do Viajante Jaguaretê: mapas, transportes e passeios da Tríplice Fronteira no celular, com acesso individual e pagamento único.": "Jaguaretê 旅行ガイドをご紹介。三国国境地域の地図、交通、観光情報をスマートフォンで確認できる、個人向けの買い切りガイドです。",
   "Sua viagem no celular": "旅の情報をスマートフォンに",
   "Experimentar uma amostra do guia": "ガイドのサンプルを試す",
   "Verificando a disponibilidade da compra…": "購入できるか確認しています…",
@@ -545,7 +545,7 @@
   "Próximo passo": "次の手順",
   "Quando o pagamento for confirmado, abra o link neste celular, siga as instruções de instalação e conclua a ativação pelo ícone do guia.": "決済が確認されたら、このスマートフォンでリンクを開いて手順に従いインストールし、ガイドのアイコンから有効化を完了してください。",
   "Prévia do guia | Jaguaretê Dicas de Foz": "ガイドのプレビュー | Jaguaretê Dicas de Foz",
-  "Experimente uma amostra do conteúdo do Guia do Viajante Jaguaretê e conheça as orientações para viajar pela Tríplice Fronteira.": "Guia do Viajante Jaguaretêのサンプルを試して、三国国境地域を旅するための案内をご覧ください。",
+  "Experimente uma amostra do conteúdo do Guia do Viajante Jaguaretê e conheça as orientações para viajar pela Tríplice Fronteira.": "Jaguaretê 旅行ガイドのサンプルを試して、三国国境地域を旅するための案内をご覧ください。",
   "Conheça antes de comprar": "購入前に内容を確認",
   "Uma amostra do conteúdo que você consulta no guia. Escolha um destino para ver uma orientação de planejamento.": "ガイドで参照できる内容のサンプルです。目的地を選ぶと、計画のヒントが表示されます。",
   "Amostra gratuita": "無料サンプル",
@@ -592,5 +592,7 @@
   "(horário de Brasília)": "（Brasília時間）",
   "Não foi possível abrir a compra agora. Fale com a equipe para receber orientação.": "現在、購入ページを開けません。チームへお問い合わせください。",
   "Promoção até": "キャンペーン期限",
-  "Valores à vista. O total pode mudar com parcelamento ou conversão para outra moeda. Confira o país e o total antes de pagar.": "一括払いの価格です。分割払いや他の通貨への換算により、合計金額が変わる場合があります。支払う前に国と合計金額を確認してください。"
+  "Valores à vista. O total pode mudar com parcelamento ou conversão para outra moeda. Confira o país e o total antes de pagar.": "一括払いの価格です。分割払いや他の通貨への換算により、合計金額が変わる場合があります。支払う前に国と合計金額を確認してください。",
+  "Guia do Viajante Jaguaretê": "Jaguaretê 旅行ガイド",
+  "Planeje um trajeto pela Tríplice Fronteira e compare os custos de transporte com uma prévia grátis do Guia do Viajante Jaguaretê.": "Jaguaretê 旅行ガイドの無料プレビューで、三国国境地域のルートを計画し、交通費を比較できます。"
 }
