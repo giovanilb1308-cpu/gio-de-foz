@@ -1,236 +1,146 @@
 (() => {
 'use strict';
 const copy={
- "pt": [
-  "Guia do Viajante",
-  "De Foz, qual é o seu próximo destino?",
-  "Explore três trajetos e compare o custo do ônibus com o de um carro para o seu grupo.",
-  "Começar meus 5 minutos",
-  "5 minutos por navegador e mais 10 por WhatsApp confirmado. O relógio continua ao sair. Sem cobrança automática.",
-  "Comprar guia",
-  "Já comprei. Acessar o guia",
-  "Seus 5 minutos terminaram",
-  "Quer testar por mais 10 minutos?",
-  "Quero mais 10 minutos",
-  "Envie a mensagem pronta para a Jaguaretê e volte a esta tela. Os 10 minutos só começam após a confirmação.",
-  "Enviar pelo WhatsApp",
-  "Já enviei. Liberar 10 minutos",
-  "A mensagem ainda não chegou. Confira o envio e tente novamente.",
-  "Seu teste terminou",
-  "Para continuar, compre o guia completo ou recupere sua compra.",
-  "Este WhatsApp já usou os 10 minutos.",
-  "Tentar novamente",
-  "Confira a conexão e permita os cookies do site.",
-  "O teste usa um cookie por até um ano. Ao enviar, você compartilha seu número com a Jaguaretê. O teste registra um código protegido para limitar o benefício a uma vez por número.",
-  "Teste no navegador"
- ],
- "es": [
-  "Guía del Viajero",
-  "Desde Foz, ¿cuál es tu próximo destino?",
-  "Explorá tres recorridos y compará el costo del colectivo con el de un auto para tu grupo.",
-  "Empezar mis 5 minutos",
-  "5 minutos por navegador y 10 más por WhatsApp confirmado. El reloj sigue al salir. Sin cobro automático.",
-  "Comprar guía",
-  "Ya compré. Abrir la guía",
-  "Se acabaron tus 5 minutos",
-  "¿Querés probar 10 minutos más?",
-  "Preparar confirmación",
-  "Enviá el mensaje a Jaguaretê y volvé acá. Los 10 minutos empiezan después de confirmar.",
-  "Enviar por WhatsApp",
-  "Ya envié. Activar 10 minutos",
-  "Todavía no recibimos el mensaje. Revisá el envío y volvé a intentar.",
-  "Tu prueba terminó",
-  "Comprá la guía completa o recuperá tu compra para seguir.",
-  "Este WhatsApp ya usó los 10 minutos.",
-  "Volver a intentar",
-  "Revisá la conexión y permití las cookies del sitio.",
-  "Se usa una cookie por un año como máximo. Al enviar, compartís tu número con Jaguaretê. La prueba guarda un código protegido para limitar el beneficio a una vez por número.",
-  "Prueba en el navegador"
- ],
- "en": [
-  "Traveler’s Guide",
-  "Where will you go from Foz?",
-  "Explore three routes and compare bus fares with the cost of a car for your group.",
-  "Start my 5 minutes",
-  "5 minutes per browser and 10 more per confirmed WhatsApp number. Time keeps running when you leave. No automatic charge.",
-  "Buy guide",
-  "Already paid? Open the guide",
-  "Your 5 minutes are up",
-  "Want 10 more minutes?",
-  "Prepare confirmation",
-  "Send the message to Jaguaretê and return here. Your 10 minutes start only after confirmation.",
-  "Send via WhatsApp",
-  "Message sent. Start 10 minutes",
-  "No message received yet. Check that you sent it and try again.",
-  "Your trial is over",
-  "Buy the full guide or restore your purchase to continue.",
-  "This WhatsApp number has used its 10 minutes.",
-  "Try again",
-  "Check your connection and allow site cookies.",
-  "The trial uses a cookie for up to one year. Sending shares your number with Jaguaretê. The trial records a protected code to limit use to once per number.",
-  "Browser trial"
- ],
- "fr": [
-  "Guide de voyage",
-  "Après Foz, où allez-vous ?",
-  "Découvrez trois trajets et comparez le prix du bus à celui d’une voiture pour votre groupe.",
-  "Commencer mes 5 minutes",
-  "5 minutes par navigateur et 10 de plus par numéro WhatsApp confirmé. Le temps continue si vous partez. Aucun débit automatique.",
-  "Acheter le guide",
-  "Déjà acheté ? Ouvrir le guide",
-  "Vos 5 minutes sont écoulées",
-  "Vous voulez 10 minutes de plus ?",
-  "Préparer la confirmation",
-  "Envoyez le message à Jaguaretê puis revenez ici. Les 10 minutes commencent après confirmation.",
-  "Envoyer via WhatsApp",
-  "Message envoyé. Activer 10 minutes",
-  "Message pas encore reçu. Vérifiez l’envoi et réessayez.",
-  "Votre essai est terminé",
-  "Achetez le guide complet ou restaurez votre achat.",
-  "Ce numéro WhatsApp a déjà utilisé ses 10 minutes.",
-  "Réessayer",
-  "Vérifiez la connexion et autorisez les cookies du site.",
-  "Un cookie est utilisé pendant un an au maximum. L’envoi partage votre numéro avec Jaguaretê. L’essai conserve un code protégé pour limiter l’offre à une fois par numéro.",
-  "Essai sur navigateur"
- ],
- "it": [
-  "Guida del viaggiatore",
-  "Da Foz, dove vuoi andare?",
-  "Esplora tre percorsi e confronta il costo di autobus e auto per il tuo gruppo.",
-  "Inizia i miei 5 minuti",
-  "5 minuti per browser e altri 10 per numero WhatsApp confermato. Il tempo scorre anche se esci. Nessun addebito automatico.",
-  "Acquista la guida",
-  "Già acquistata? Apri la guida",
-  "I tuoi 5 minuti sono finiti",
-  "Vuoi altri 10 minuti?",
-  "Prepara conferma",
-  "Invia il messaggio a Jaguaretê e torna qui. I 10 minuti iniziano dopo la conferma.",
-  "Invia con WhatsApp",
-  "Messaggio inviato. Attiva 10 minuti",
-  "Messaggio non ancora ricevuto. Controlla l’invio e riprova.",
-  "La prova è finita",
-  "Acquista la guida completa o ripristina l’acquisto.",
-  "Questo numero WhatsApp ha già usato i 10 minuti.",
-  "Riprova",
-  "Verifica la connessione e consenti i cookie del sito.",
-  "Usiamo un cookie per un massimo di un anno. L’invio comunica il tuo numero a Jaguaretê. La prova registra un codice protetto per limitare il vantaggio a una volta per numero.",
-  "Prova nel browser"
- ],
- "de": [
-  "Reiseführer",
-  "Wohin geht es von Foz aus?",
-  "Entdecke drei Strecken und vergleiche Bus- und Autokosten für deine Gruppe.",
-  "Meine 5 Minuten starten",
-  "5 Minuten pro Browser und 10 weitere pro bestätigter WhatsApp-Nummer. Die Zeit läuft beim Verlassen weiter. Keine automatische Abbuchung.",
-  "Reiseführer kaufen",
-  "Schon gekauft? Zugang öffnen",
-  "Deine 5 Minuten sind um",
-  "Noch 10 Minuten testen?",
-  "Bestätigung vorbereiten",
-  "Sende die Nachricht an Jaguaretê und kehre hierher zurück. Die 10 Minuten starten erst nach der Bestätigung.",
-  "Per WhatsApp senden",
-  "Gesendet. 10 Minuten starten",
-  "Nachricht noch nicht erhalten. Prüfe den Versand und versuche es erneut.",
-  "Deine Testzeit ist vorbei",
-  "Kaufe den Reiseführer oder stelle deinen Kauf wieder her.",
-  "Diese WhatsApp-Nummer hat die 10 Minuten bereits genutzt.",
-  "Erneut versuchen",
-  "Prüfe die Verbindung und erlaube Cookies.",
-  "Ein Cookie wird bis zu ein Jahr genutzt. Mit dem Senden teilst du Jaguaretê deine Nummer mit. Ein geschützter Code begrenzt den Test auf eine Nutzung pro Nummer.",
-  "Browsertest"
- ],
- "zh": [
-  "旅行指南",
-  "从福斯出发，下一站去哪儿？",
-  "探索三条路线，为同行旅客比较公交和包车费用。",
-  "开始试用 5 分钟",
-  "每个浏览器可试用 5 分钟，每个已确认的 WhatsApp 号码可再试用 10 分钟。离开页面后仍计时。不会自动扣费。",
-  "购买指南",
-  "已购买？打开指南",
-  "5 分钟已结束",
-  "想再试用 10 分钟吗？",
-  "准备确认",
-  "向 Jaguaretê 发送预填消息，然后返回此页。确认后才开始 10 分钟计时。",
-  "通过 WhatsApp 发送",
-  "已发送，开始 10 分钟试用",
-  "尚未收到消息，请确认发送后重试。",
-  "试用已结束",
-  "购买完整指南或恢复购买即可继续。",
-  "该 WhatsApp 号码已使用过 10 分钟试用。",
-  "重试",
-  "请检查网络并允许本站使用 Cookie。",
-  "试用 Cookie 最长保存一年。发送消息会与 Jaguaretê 分享您的号码。试用系统记录受保护的代码，确保每个号码只能使用一次。",
-  "浏览器试用"
- ],
- "ja": [
-  "旅行ガイド",
-  "フォスから次はどこへ？",
-  "3 つのルートを見て、グループのバス代と車の料金を比べてみましょう。",
-  "5 分間の体験を開始",
-  "ブラウザごとに 5 分、確認済みの WhatsApp 番号ごとにさらに 10 分。ページを離れても時間は進みます。自動課金はありません。",
-  "ガイドを購入",
-  "購入済みの方はこちら",
-  "5 分経過しました",
-  "あと 10 分試しますか？",
-  "確認の準備",
-  "Jaguaretê にメッセージを送り、ここに戻ってください。確認後に 10 分が始まります。",
-  "WhatsApp で送信",
-  "送信済み。10 分間を開始",
-  "まだ届いていません。送信を確認して再度お試しください。",
-  "体験が終了しました",
-  "ガイドの購入または購入の復元で続けられます。",
-  "この WhatsApp 番号はすでに 10 分の体験を利用しました。",
-  "再試行",
-  "接続を確認し Cookie を許可してください。",
-  "Cookie は最長 1 年間使用します。送信すると番号が Jaguaretê に共有されます。体験を各番号 1 回に制限するため、保護されたコードを保存します。",
-  "ブラウザ体験"
- ],
- "ko": [
-  "여행 가이드",
-  "포스에서 다음 목적지는 어디인가요?",
-  "세 가지 경로를 살펴보고 일행의 버스 요금과 차량 비용을 비교하세요.",
-  "5분 체험 시작",
-  "브라우저당 5분, 확인된 WhatsApp 번호당 추가 10분입니다. 페이지를 떠나도 시간이 흐릅니다. 자동 결제는 없습니다.",
-  "가이드 구매",
-  "이미 구매하셨나요? 가이드 열기",
-  "5분이 지났습니다",
-  "10분 더 체험할까요?",
-  "확인 준비",
-  "Jaguaretê에 메시지를 보내고 여기로 돌아오세요. 확인 후에만 10분이 시작됩니다.",
-  "WhatsApp으로 보내기",
-  "전송 완료. 10분 시작",
-  "메시지를 아직 받지 못했습니다. 전송을 확인하고 다시 시도하세요.",
-  "체험이 종료되었습니다",
-  "전체 가이드를 구매하거나 구매를 복원하세요.",
-  "이 WhatsApp 번호는 이미 10분을 사용했습니다.",
-  "다시 시도",
-  "연결을 확인하고 사이트 쿠키를 허용하세요.",
-  "최대 1년 동안 쿠키를 사용합니다. 메시지를 보내면 Jaguaretê에 번호가 공유됩니다. 번호당 한 번만 사용하도록 보호된 코드를 저장합니다.",
-  "브라우저 체험"
- ],
- "gn": [
-  "Ñande raperegua",
-  "Foz guive, moõpa rehoséta?",
-  "Emaña mbohapy tapére ha embojoja mba’yru guasu ha mba’yrumýi repy nde aty peguarã.",
-  "Añepyrũ che 5 aravo’i",
-  "5 aravo’i peteĩteĩ kundahárape ha 10 aravo’i WhatsApp oñemoañetévare. Aravo osegi resẽramo jepe. Ndojekobrái ijehegui.",
-  "Ajogua pe guía",
-  "Ajoguáma. Aike",
-  "Opáma umi 5 aravo’i",
-  "Reipotápa 10 aravo’i avei?",
-  "Ambosako’i ñemoañete",
-  "Emondo pe marandu Jaguaretême ha ejevy ko’ápe. Oñemoañete rire oñepyrũ umi 10 aravo’i.",
-  "Amondo WhatsApp rupive",
-  "Amondóma. Añepyrũ 10 aravo’i",
-  "Noguahẽi gueteri marandu. Ehecha remondópa ha eha’ã jey.",
-  "Opáma nde aravo",
-  "Ejogua pe guía térã eike jey rejoguámava reheve.",
-  "Ko WhatsApp oiporúma 10 aravo’i.",
-  "Aha’ã jey",
-  "Ehecha ne ñanduti ha eheja cookies.",
-  "Peteĩ cookie ojeporu peteĩ ary peve. Remondóramo, Jaguaretê ohecha nde número. Oñongatu peteĩ kódigo oñeñangarekóva ijeporu hag̃ua peteĩ jeýnte peteĩteĩ númerore.",
-  "Kundahára"
- ]
+ "pt": {
+  "title": "Guia do Viajante",
+  "headline": "De Foz, qual é o seu próximo destino?",
+  "about": "Explore três trajetos e compare o custo do ônibus com o de um carro para o seu grupo.",
+  "start": "Começar meus 5 minutos",
+  "terms": "Um teste por navegador, sem cadastro e sem cobrança automática. O tempo continua correndo se você sair.",
+  "buy": "Comprar guia",
+  "recover": "Já comprei. Acessar o guia",
+  "finished": "Seu teste terminou",
+  "end": "Para continuar, compre o guia completo ou recupere sua compra.",
+  "retry": "Tentar novamente",
+  "error": "Confira a conexão e permita os cookies do site.",
+  "cookie": "Um cookie deste navegador registra o uso do teste por até um ano."
+ },
+ "es": {
+  "title": "Guía del Viajero",
+  "headline": "Desde Foz, ¿cuál es tu próximo destino?",
+  "about": "Explorá tres recorridos y compará el costo del colectivo con el de un auto para tu grupo.",
+  "start": "Empezar mis 5 minutos",
+  "terms": "Una prueba por navegador. Sin registro ni cobro automático. El tiempo sigue corriendo si salís.",
+  "buy": "Comprar guía",
+  "recover": "Ya compré. Abrir la guía",
+  "finished": "Tu prueba terminó",
+  "end": "Comprá la guía completa o recuperá tu compra para seguir.",
+  "retry": "Volver a intentar",
+  "error": "Revisá la conexión y permití las cookies del sitio.",
+  "cookie": "Una cookie recuerda el uso de la prueba en este navegador hasta por un año."
+ },
+ "en": {
+  "title": "Traveler’s Guide",
+  "headline": "Where will you go from Foz?",
+  "about": "Explore three routes and compare bus fares with the cost of a car for your group.",
+  "start": "Start my 5 minutes",
+  "terms": "One trial per browser. No sign-up or automatic charge. Time keeps running if you leave.",
+  "buy": "Buy guide",
+  "recover": "Already paid? Open the guide",
+  "finished": "Your trial is over",
+  "end": "Buy the full guide or restore your purchase to continue.",
+  "retry": "Try again",
+  "error": "Check your connection and allow site cookies.",
+  "cookie": "A cookie on this browser remembers your trial for up to one year."
+ },
+ "fr": {
+  "title": "Guide de voyage",
+  "headline": "Après Foz, où allez-vous ?",
+  "about": "Découvrez trois trajets et comparez le prix du bus à celui d’une voiture pour votre groupe.",
+  "start": "Commencer mes 5 minutes",
+  "terms": "Un essai par navigateur, sans inscription ni débit automatique. Le temps continue si vous partez.",
+  "buy": "Acheter le guide",
+  "recover": "Déjà acheté ? Ouvrir le guide",
+  "finished": "Votre essai est terminé",
+  "end": "Achetez le guide complet ou restaurez votre achat.",
+  "retry": "Réessayer",
+  "error": "Vérifiez la connexion et autorisez les cookies du site.",
+  "cookie": "Un cookie mémorise cet essai dans ce navigateur pendant un an au maximum."
+ },
+ "it": {
+  "title": "Guida del viaggiatore",
+  "headline": "Da Foz, dove vuoi andare?",
+  "about": "Esplora tre percorsi e confronta il costo di autobus e auto per il tuo gruppo.",
+  "start": "Inizia i miei 5 minuti",
+  "terms": "Una prova per browser. Senza registrazione o addebito automatico. Il tempo scorre anche se esci.",
+  "buy": "Acquista la guida",
+  "recover": "Già acquistata? Apri la guida",
+  "finished": "La prova è finita",
+  "end": "Acquista la guida completa o ripristina l’acquisto.",
+  "retry": "Riprova",
+  "error": "Verifica la connessione e consenti i cookie del sito.",
+  "cookie": "Un cookie ricorda la prova in questo browser per un massimo di un anno."
+ },
+ "de": {
+  "title": "Reiseführer",
+  "headline": "Wohin geht es von Foz aus?",
+  "about": "Entdecke drei Strecken und vergleiche Bus- und Autokosten für deine Gruppe.",
+  "start": "Meine 5 Minuten starten",
+  "terms": "Ein Test pro Browser. Ohne Registrierung oder automatische Abbuchung. Die Zeit läuft beim Verlassen weiter.",
+  "buy": "Reiseführer kaufen",
+  "recover": "Schon gekauft? Zugang öffnen",
+  "finished": "Deine Testzeit ist vorbei",
+  "end": "Kaufe den Reiseführer oder stelle deinen Kauf wieder her.",
+  "retry": "Erneut versuchen",
+  "error": "Prüfe die Verbindung und erlaube Cookies.",
+  "cookie": "Ein Cookie merkt sich die Nutzung in diesem Browser bis zu einem Jahr."
+ },
+ "zh": {
+  "title": "旅行指南",
+  "headline": "从福斯出发，下一站去哪儿？",
+  "about": "探索三条路线，为同行旅客比较公交和包车费用。",
+  "start": "开始试用 5 分钟",
+  "terms": "每个浏览器限试用一次，无需注册，不会自动扣费。离开后仍会计时。",
+  "buy": "购买指南",
+  "recover": "已购买？打开指南",
+  "finished": "试用已结束",
+  "end": "购买完整指南或恢复购买即可继续。",
+  "retry": "重试",
+  "error": "请检查网络并允许本站使用 Cookie。",
+  "cookie": "此浏览器通过 Cookie 记录试用状态，最长保存一年。"
+ },
+ "ja": {
+  "title": "旅行ガイド",
+  "headline": "フォスから次はどこへ？",
+  "about": "3 つのルートを見て、グループのバス代と車の料金を比べてみましょう。",
+  "start": "5 分間の体験を開始",
+  "terms": "ブラウザごとに 1 回。登録不要で自動課金はありません。ページを離れても時間は進みます。",
+  "buy": "ガイドを購入",
+  "recover": "購入済みの方はこちら",
+  "finished": "体験が終了しました",
+  "end": "ガイドの購入または購入の復元で続けられます。",
+  "retry": "再試行",
+  "error": "接続を確認し Cookie を許可してください。",
+  "cookie": "このブラウザでは Cookie により利用状況を最長 1 年間記録します。"
+ },
+ "ko": {
+  "title": "여행 가이드",
+  "headline": "포스에서 다음 목적지는 어디인가요?",
+  "about": "세 가지 경로를 살펴보고 일행의 버스 요금과 차량 비용을 비교하세요.",
+  "start": "5분 체험 시작",
+  "terms": "브라우저당 한 번만 체험할 수 있습니다. 가입과 자동 결제가 없으며 페이지를 나가도 시간은 계속 흐릅니다.",
+  "buy": "가이드 구매",
+  "recover": "이미 구매하셨나요? 가이드 열기",
+  "finished": "체험이 종료되었습니다",
+  "end": "전체 가이드를 구매하거나 구매를 복원하세요.",
+  "retry": "다시 시도",
+  "error": "연결을 확인하고 사이트 쿠키를 허용하세요.",
+  "cookie": "이 브라우저의 쿠키로 최대 1년간 체험 여부를 기록합니다."
+ },
+ "gn": {
+  "title": "Ñande raperegua",
+  "headline": "Foz guive, moõpa rehoséta?",
+  "about": "Emaña mbohapy tapére ha embojoja mba’yru guasu ha mba’yrumýi repy nde aty peguarã.",
+  "start": "Añepyrũ che 5 aravo’i",
+  "terms": "Peteĩ jeýnte káda kundahárape. Natekotevẽi reñemboheraguapy ha ndojekobrái ijehegui. Aravo osegi resẽramo jepe.",
+  "buy": "Ajogua pe guía",
+  "recover": "Ajoguáma. Aike",
+  "finished": "Opáma nde aravo",
+  "end": "Ejogua pe guía térã eike jey rejoguámava reheve.",
+  "retry": "Aha’ã jey",
+  "error": "Ehecha ne ñanduti ha eheja cookies.",
+  "cookie": "Peteĩ cookie imandu’a ko jeporúre peteĩ ary peve."
+ }
 };
 const $=id=>document.getElementById(id);
 const put=(id,s)=>{$(id).textContent=s};
@@ -240,7 +150,7 @@ if(location.hostname!==canonical && !['localhost','127.0.0.1'].includes(location
 }
 const cities=['Foz do Iguaçu','Ciudad del Este','Puerto Iguazú'];
 let lang,words,current=null,until=0,wall=0,refresh=0,serial=0,busy=false,mode='ready',timer=0;
-const choose=()=>{lang=window.GDFLocale?.language||'pt';words=copy[lang]||copy.pt;put('buy',words[5]);put('badge',words[0]);put('recover',words[6])};
+const choose=()=>{lang=window.GDFLocale?.language||'pt';words=copy[lang]||copy.pt;put('buy',words.buy);put('badge',words.title);put('recover',words.recover)};
 function selectCities(){
  for(const name of ['origin','dest'])cities.forEach((s,i)=>$(name).add(new Option(s,String(i))));
 }
@@ -277,34 +187,30 @@ function clearGuide(){
 }
 function tick(){
  const ms=Math.min(until-performance.now(),wall-Date.now());
- if(ms<=0){clearGuide();call('status');return}
+ if(ms<=0){render({state:'spent'});call('status');return}
  const secs=Math.ceil(ms/1000);
  put('clock',String(Math.floor(secs/60)).padStart(2,'0')+':'+String(secs%60).padStart(2,'0'));
  if(performance.now()>refresh&&!busy)call('status');
 }
 function active(data,elapsed){
  const left=data.remaining-elapsed;
- if(left<=0){clearGuide();setTimeout(()=>call('status'),100);return}
+ if(left<=0){render({state:'spent'});return}
  current=data.guide;until=performance.now()+left;wall=Date.now()+left;refresh=performance.now()+30000;
  const {l}=current;if(mode!=='active' && mode!=='away')window.scrollTo(0,0);mode='active';
  $('intro').hidden=true;$('guide').hidden=false;
- put('mode',data.phase===10?'WhatsApp · 10 min':words[20]+' · 5 min');
+ put('mode',words.title);
  for(const [id,k] of Object.entries({how:'how',originLabel:'origin',destLabel:'dest',currencyLabel:'currency',paxLabel:'pax',unitLabel:'unit',carLabel:'carquote',hint:'pricehelp',costTitle:'pricecompare'}))put(id,l[k]);
  route();calculate();clearInterval(timer);timer=setInterval(tick,250);tick();
 }
-function render(s,checked=false){
+function render(s){
  clearGuide();mode=s.state;$('intro').hidden=false;const c=words;
- const pending=mode==='pending',offer=mode==='offer',done=['spent','duplicate'].includes(mode),ready=mode==='ready';
- put('headline',ready?c[1]:done?c[14]:offer||pending?c[7]:c[0]);
- put('summary',ready?c[2]:done?c[15]:offer?c[8]:pending?c[10]:c[18]);
- put('action',ready?c[3]:done?c[5]+' · US$ 99':offer?c[9]:pending?c[12]:c[17]);
- put('terms',ready||offer?c[4]:pending?c[19]:'');
- put('privacy',offer||ready?c[19]:'');
- put('notice',mode==='duplicate'?c[16]:pending&&checked?c[13]:'');
- $('send').hidden=!pending;put('send',c[11]);$('send').removeAttribute('href');
- if(pending)$('send').href='https://wa.me/5545999896000?text='+encodeURIComponent(s.message);
- $('action').before($('send'));$('send').style.marginBottom=pending?'0.8rem':'';
- if(done||offer||pending)window.scrollTo(0,0);
+ const done=mode==='spent',ready=mode==='ready';
+ put('headline',ready?c.headline:done?c.finished:c.title);
+ put('summary',ready?c.about:done?c.end:c.error);
+ put('action',ready?c.start:done?c.buy+' · US$ 99':c.retry);
+ put('terms',ready?c.terms:'');
+ put('privacy',ready?c.cookie:'');
+ if(done)window.scrollTo(0,0);
 }
 async function call(action){
  const token=++serial,start=performance.now();
@@ -315,14 +221,14 @@ async function call(action){
   if(token!==serial)return;
   if(!response.ok)throw Error();
   if(data.state==='active')active(data,performance.now()-start);
-  else render(data,action==='confirm');
+  else render(data);
  }catch{if(token===serial)render({state:'unavailable'})}
  finally{if(token===serial){busy=false;$('action').disabled=false}}
 }
 $('action').addEventListener('click',()=>{
  if(busy)return;
- if(mode==='spent'||mode==='duplicate'){document.querySelector('a.buy').click();return}
- call(({ready:'start',offer:'request',pending:'confirm'})[mode]||'status');
+ if(mode==='spent'){document.querySelector('a.buy').click();return}
+ call(mode==='ready'?'start':'status');
 });
 for(const k of ['origin','dest'])$(k).addEventListener('change',()=>{route();$('unit').value=$('car').value='';calculate()});
 for(const k of ['currency','pax','unit','car'])$(k).addEventListener('input',calculate);

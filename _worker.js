@@ -617,7 +617,7 @@ async function previewAccess(req,env,url){
   if(url.origin!==site || req.headers.get('Origin')!==site)return json({state:'invalid'},403);
   if(req.method!=='POST')return json({state:'invalid'},405);
   const action=req.headers.get('X-Guia-Action'),lang=url.searchParams.get('lang');
-  if(!['status','start','request','confirm'].includes(action)||!/^(pt|es|en|gn|de|it|fr|zh|ja|ko)$/.test(lang||''))return json({state:'invalid'},400);
+  if(!['status','start'].includes(action)||!/^(pt|es|en|gn|de|it|fr|zh|ja|ko)$/.test(lang||''))return json({state:'invalid'},400);
   if(!env.GUIA_TRIAL)return json({state:'unavailable'},503);
   const id=(req.headers.get('Cookie')||'').match(/(?:^|;\s*)__Host-guia-teste=([a-f0-9]{64})(?:;|$)/)?.[1];
   if(!id){
