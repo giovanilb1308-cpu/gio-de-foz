@@ -10,3 +10,7 @@ binding = "AI"
 
 [env.production.ai]
 binding = "AI"
+
+[[env.production.services]]
+binding = "GUIA_TRIAL"
+service = "jaguarete-previa-guia"

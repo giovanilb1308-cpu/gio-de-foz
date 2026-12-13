@@ -611,7 +611,27 @@ async function storefrontMetric(request,url) {
   } catch {return done(502);}
 }
 
+// Isolated free preview. Never forward a paid session, order, or supplied phone number.
+async function previewAccess(req,env,url){
+  const site='https://www.jaguaretedicasdefoz.com.br';
+  if(url.origin!==site || req.headers.get('Origin')!==site)return json({state:'invalid'},403);
+  if(req.method!=='POST')return json({state:'invalid'},405);
+  const action=req.headers.get('X-Guia-Action'),lang=url.searchParams.get('lang');
+  if(!['status','start'].includes(action)||!/^(pt|es|en|gn|de|it|fr|zh|ja|ko)$/.test(lang||''))return json({state:'invalid'},400);
+  if(!env.GUIA_TRIAL)return json({state:'unavailable'},503);
+  const id=(req.headers.get('Cookie')||'').match(/(?:^|;\s*)__Host-guia-teste=([a-f0-9]{64})(?:;|$)/)?.[1];
+  if(!id){
+    if(action!=='status')return json({state:'cookies'},409);
+    const browser=hex(crypto.getRandomValues(new Uint8Array(32)));
+    return json({state:'ready'},200,{'Set-Cookie':'__Host-guia-teste='+browser+'; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age=31536000'});
+  }
+  const res=await env.GUIA_TRIAL.fetch('https://guia.internal/',{method:'POST',body:JSON.stringify({device:id,action,lang})});
+  if(!res.ok)return json({state:'unavailable'},503);
+  return json(await res.json());
+}
+
 const pagesGDFOriginal = {async fetch(req,env){const url=new URL(req.url);try{
+ if(url.pathname==='/api/guia/teste')return await previewAccess(req,env,url);
  if(url.pathname==='/api/metricas')return await storefrontMetric(req,url);
  if(url.pathname==='/pagar/app' || url.pathname==='/api/guia/instalar')return await guidePayment(req,url);
  if(url.pathname==='/api/guia/disponibilidade' && req.method==='GET')return json({ready:await guideDeliveryReady()});

@@ -363,3 +363,25 @@ test('o Guia liga o pagamento à instalação no mesmo navegador, no Brasil e no
     assert.equal(target.searchParams.get('sck'),createHash('sha256').update(ticket).digest('hex'));
   }
 });
+
+test('a prévia cria um cookie próprio e só encaminha a escolha, o idioma e o identificador do teste', async () => {
+ const site='https://www.jaguaretedicasdefoz.com.br';
+ let delivered;
+ const env={GUIA_TRIAL:{async fetch(url,o){
+   assert.equal(url,'https://guia.internal/');
+   delivered=JSON.parse(o.body);return Response.json({state:'ready'});
+ }}};
+ const page=(action,cookie='',origin=site)=>worker.fetch(new Request(site+'/api/guia/teste?lang=es',{
+   method:'POST',headers:{Origin:origin,'X-Guia-Action':action,Cookie:cookie}
+ }),env);
+ const ready=await page('status');
+ assert.equal((await ready.json()).state,'ready');
+ assert.match(ready.headers.get('Set-Cookie'),/^__Host-guia-teste=[a-f0-9]{64}; Path=\/; Secure; HttpOnly; SameSite=Lax;/);
+ assert.equal((await page('start')).status,409);
+ assert.equal((await page('start','','https://fixture.invalid')).status,403);
+ assert.equal((await page('other')).status,400);
+ const id=ready.headers.get('Set-Cookie').split(';')[0];
+ const r=await page('start',id+'; __Host-gdf-guia=fixture');
+ assert.equal(r.headers.get('cache-control'),'no-store');
+ assert.deepEqual(delivered,{action:'start',lang:'es',device:id.split('=')[1]});
+});
