@@ -2382,5 +2382,73 @@
   "Planeje um trajeto pela Tríplice Fronteira e compare os custos de transporte com uma prévia grátis do Guia do Viajante Jaguaretê.": {
     "en": "Plan a trip across the Triple Frontier and compare transport costs with a free preview of the Jaguaretê Travel Guide.",
     "es": "Planea un recorrido por la Triple Frontera y compara los costos de transporte con la vista previa gratuita de la Guía del Viajero Jaguaretê."
+  },
+  "Presente": {
+    "en": "Gift",
+    "es": "Regalo"
+  },
+  "Um presente da Jaguaretê pra você": {
+    "en": "A gift from Jaguaretê for you",
+    "es": "Un regalo de Jaguaretê para ti"
+  },
+  "Receber meu presente grátis": {
+    "en": "Get my free gift",
+    "es": "Recibir mi regalo gratis"
+  },
+  "Receber o presente grátis": {
+    "en": "Get the free gift",
+    "es": "Recibir el regalo gratis"
+  },
+  "De R$ 97 por R$ 0 · presente da Jaguaretê pra você": {
+    "en": "From R$ 97 to R$ 0 · a gift from Jaguaretê for you",
+    "es": "De R$ 97 a R$ 0 · un regalo de Jaguaretê para ti"
+  },
+  "Presente: Guia do Viajante Jaguaretê grátis": {
+    "en": "A gift: the free Jaguaretê Travel Guide",
+    "es": "De regalo: la Guía del Viajero Jaguaretê gratis"
+  },
+  "Acesso individual para Android e iPhone. Um guia completo da Tríplice Fronteira, com valor de referência de R$ 97 — hoje ele é nosso presente de boas-vindas pra quem viaja para Foz.": {
+    "en": "Individual access for Android and iPhone. A complete guide to the Triple Frontier, with a reference value of R$ 97 — today it is our welcome gift for travelers visiting Foz.",
+    "es": "Acceso individual para Android y iPhone. Una guía completa de la Triple Frontera, con un valor de referencia de R$ 97; hoy es nuestro regalo de bienvenida para quienes viajan a Foz."
+  },
+  "Conheça o Guia do Viajante Jaguaretê: mapas, transportes e passeios da Tríplice Fronteira no celular, de presente para quem viaja para Foz: mapas, transportes e passeios da Tríplice Fronteira no celular, grátis.": {
+    "en": "Discover the Jaguaretê Travel Guide: maps, transport and things to do across the Triple Frontier on your phone, as a free gift for travelers visiting Foz.",
+    "es": "Conoce la Guía del Viajero Jaguaretê: mapas, transporte y paseos por la Triple Frontera en tu celular, un regalo gratuito para quienes viajan a Foz."
+  },
+  "De": {
+    "en": "From ",
+    "es": "De "
+  },
+  "por": {
+    "en": " to",
+    "es": " a"
+  },
+  "R$ 97": {
+    "en": "R$ 97",
+    "es": "R$ 97"
+  },
+  "R$ 0 — presente": {
+    "en": "R$ 0 — a gift",
+    "es": "R$ 0 — de regalo"
+  },
+  "O Guia do Viajante Jaguaretê tem valor de referência de R$ 97. Hoje ele sai por R$ 0: um presente da Jaguaretê pra você. Baixe grátis e leve a Tríplice Fronteira no celular.": {
+    "en": "The Jaguaretê Travel Guide has a reference value of R$ 97. Today it costs R$ 0: a gift from Jaguaretê for you. Download it for free and take the Triple Frontier with you on your phone.",
+    "es": "La Guía del Viajero Jaguaretê tiene un valor de referencia de R$ 97. Hoy cuesta R$ 0: un regalo de Jaguaretê para ti. Descárgala gratis y lleva la Triple Frontera en tu celular."
+  },
+  "Abra o presente no celular que você vai usar na viagem.": {
+    "en": "Open the gift on the phone you will use during your trip.",
+    "es": "Abre el regalo en el celular que usarás durante el viaje."
+  },
+  "Siga as instruções de instalação na tela (Android ou iPhone).": {
+    "en": "Follow the installation instructions on the screen (Android or iPhone).",
+    "es": "Sigue las instrucciones de instalación en pantalla (Android o iPhone)."
+  },
+  "Abra o guia pelo ícone instalado e boa viagem!": {
+    "en": "Open the guide using the installed icon, and enjoy your trip!",
+    "es": "¡Abre la guía desde el ícono instalado y disfruta del viaje!"
+  },
+  "Acessar o guia": {
+    "en": "Open the guide",
+    "es": "Acceder a la guía"
   }
 }

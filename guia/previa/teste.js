@@ -7,10 +7,10 @@ const copy={
   "about": "Explore três trajetos e compare o custo do ônibus com o de um carro para o seu grupo.",
   "start": "Começar meus 5 minutos",
   "terms": "Um teste por navegador, sem cadastro e sem cobrança automática. O tempo continua correndo se você sair.",
-  "buy": "Comprar guia",
+  "buy": "Receber guia grátis",
   "recover": "Já comprei. Acessar o guia",
   "finished": "Seu teste terminou",
-  "end": "Para continuar, compre o guia completo ou recupere sua compra.",
+  "end": "Receba o guia completo grátis ou recupere o acesso de uma compra anterior.",
   "retry": "Tentar novamente",
   "error": "Confira a conexão e permita os cookies do site.",
   "cookie": "Um cookie deste navegador registra o uso do teste por até um ano."
@@ -21,10 +21,10 @@ const copy={
   "about": "Explorá tres recorridos y compará el costo del colectivo con el de un auto para tu grupo.",
   "start": "Empezar mis 5 minutos",
   "terms": "Una prueba por navegador. Sin registro ni cobro automático. El tiempo sigue corriendo si salís.",
-  "buy": "Comprar guía",
+  "buy": "Recibir la guía gratis",
   "recover": "Ya compré. Abrir la guía",
   "finished": "Tu prueba terminó",
-  "end": "Comprá la guía completa o recuperá tu compra para seguir.",
+  "end": "Recibí la guía completa gratis o recuperá el acceso de una compra anterior.",
   "retry": "Volver a intentar",
   "error": "Revisá la conexión y permití las cookies del sitio.",
   "cookie": "Una cookie recuerda el uso de la prueba en este navegador hasta por un año."
@@ -35,10 +35,10 @@ const copy={
   "about": "Explore three routes and compare bus fares with the cost of a car for your group.",
   "start": "Start my 5 minutes",
   "terms": "One trial per browser. No sign-up or automatic charge. Time keeps running if you leave.",
-  "buy": "Buy guide",
+  "buy": "Get the free guide",
   "recover": "Already paid? Open the guide",
   "finished": "Your trial is over",
-  "end": "Buy the full guide or restore your purchase to continue.",
+  "end": "Get the full guide for free or restore access to an earlier purchase.",
   "retry": "Try again",
   "error": "Check your connection and allow site cookies.",
   "cookie": "A cookie on this browser remembers your trial for up to one year."
@@ -49,10 +49,10 @@ const copy={
   "about": "Découvrez trois trajets et comparez le prix du bus à celui d’une voiture pour votre groupe.",
   "start": "Commencer mes 5 minutes",
   "terms": "Un essai par navigateur, sans inscription ni débit automatique. Le temps continue si vous partez.",
-  "buy": "Acheter le guide",
+  "buy": "Recevoir le guide gratuit",
   "recover": "Déjà acheté ? Ouvrir le guide",
   "finished": "Votre essai est terminé",
-  "end": "Achetez le guide complet ou restaurez votre achat.",
+  "end": "Recevez le guide complet gratuitement ou retrouvez l’accès à un achat précédent.",
   "retry": "Réessayer",
   "error": "Vérifiez la connexion et autorisez les cookies du site.",
   "cookie": "Un cookie mémorise cet essai dans ce navigateur pendant un an au maximum."
@@ -63,10 +63,10 @@ const copy={
   "about": "Esplora tre percorsi e confronta il costo di autobus e auto per il tuo gruppo.",
   "start": "Inizia i miei 5 minuti",
   "terms": "Una prova per browser. Senza registrazione o addebito automatico. Il tempo scorre anche se esci.",
-  "buy": "Acquista la guida",
+  "buy": "Ricevi la guida gratis",
   "recover": "Già acquistata? Apri la guida",
   "finished": "La prova è finita",
-  "end": "Acquista la guida completa o ripristina l’acquisto.",
+  "end": "Ricevi la guida completa gratis oppure recupera l’accesso a un acquisto precedente.",
   "retry": "Riprova",
   "error": "Verifica la connessione e consenti i cookie del sito.",
   "cookie": "Un cookie ricorda la prova in questo browser per un massimo di un anno."
@@ -77,10 +77,10 @@ const copy={
   "about": "Entdecke drei Strecken und vergleiche Bus- und Autokosten für deine Gruppe.",
   "start": "Meine 5 Minuten starten",
   "terms": "Ein Test pro Browser. Ohne Registrierung oder automatische Abbuchung. Die Zeit läuft beim Verlassen weiter.",
-  "buy": "Reiseführer kaufen",
+  "buy": "Reiseführer kostenlos erhalten",
   "recover": "Schon gekauft? Zugang öffnen",
   "finished": "Deine Testzeit ist vorbei",
-  "end": "Kaufe den Reiseführer oder stelle deinen Kauf wieder her.",
+  "end": "Erhalte den vollständigen Reiseführer kostenlos oder stelle den Zugang zu einem früheren Kauf wieder her.",
   "retry": "Erneut versuchen",
   "error": "Prüfe die Verbindung und erlaube Cookies.",
   "cookie": "Ein Cookie merkt sich die Nutzung in diesem Browser bis zu einem Jahr."
@@ -91,10 +91,10 @@ const copy={
   "about": "探索三条路线，为同行旅客比较公交和包车费用。",
   "start": "开始试用 5 分钟",
   "terms": "每个浏览器限试用一次，无需注册，不会自动扣费。离开后仍会计时。",
-  "buy": "购买指南",
+  "buy": "免费领取指南",
   "recover": "已购买？打开指南",
   "finished": "试用已结束",
-  "end": "购买完整指南或恢复购买即可继续。",
+  "end": "免费领取完整指南，或恢复此前购买的访问权限。",
   "retry": "重试",
   "error": "请检查网络并允许本站使用 Cookie。",
   "cookie": "此浏览器通过 Cookie 记录试用状态，最长保存一年。"
@@ -105,10 +105,10 @@ const copy={
   "about": "3 つのルートを見て、グループのバス代と車の料金を比べてみましょう。",
   "start": "5 分間の体験を開始",
   "terms": "ブラウザごとに 1 回。登録不要で自動課金はありません。ページを離れても時間は進みます。",
-  "buy": "ガイドを購入",
+  "buy": "ガイドを無料で受け取る",
   "recover": "購入済みの方はこちら",
   "finished": "体験が終了しました",
-  "end": "ガイドの購入または購入の復元で続けられます。",
+  "end": "完全版ガイドを無料で受け取るか、以前購入したガイドへのアクセスを復元してください。",
   "retry": "再試行",
   "error": "接続を確認し Cookie を許可してください。",
   "cookie": "このブラウザでは Cookie により利用状況を最長 1 年間記録します。"
@@ -119,10 +119,10 @@ const copy={
   "about": "세 가지 경로를 살펴보고 일행의 버스 요금과 차량 비용을 비교하세요.",
   "start": "5분 체험 시작",
   "terms": "브라우저당 한 번만 체험할 수 있습니다. 가입과 자동 결제가 없으며 페이지를 나가도 시간은 계속 흐릅니다.",
-  "buy": "가이드 구매",
+  "buy": "무료 가이드 받기",
   "recover": "이미 구매하셨나요? 가이드 열기",
   "finished": "체험이 종료되었습니다",
-  "end": "전체 가이드를 구매하거나 구매를 복원하세요.",
+  "end": "전체 가이드를 무료로 받거나 이전 구매에 대한 이용 권한을 복원하세요.",
   "retry": "다시 시도",
   "error": "연결을 확인하고 사이트 쿠키를 허용하세요.",
   "cookie": "이 브라우저의 쿠키로 최대 1년간 체험 여부를 기록합니다."
@@ -133,10 +133,10 @@ const copy={
   "about": "Emaña mbohapy tapére ha embojoja mba’yru guasu ha mba’yrumýi repy nde aty peguarã.",
   "start": "Añepyrũ che 5 aravo’i",
   "terms": "Peteĩ jeýnte káda kundahárape. Natekotevẽi reñemboheraguapy ha ndojekobrái ijehegui. Aravo osegi resẽramo jepe.",
-  "buy": "Ajogua pe guía",
+  "buy": "Ahupyty pe guía reiete",
   "recover": "Ajoguáma. Aike",
   "finished": "Opáma nde aravo",
-  "end": "Ejogua pe guía térã eike jey rejoguámava reheve.",
+  "end": "Ehupyty pe guía oĩmbáva reiete térã eike jey rejoguámava reheve.",
   "retry": "Aha’ã jey",
   "error": "Ehecha ne ñanduti ha eheja cookies.",
   "cookie": "Peteĩ cookie imandu’a ko jeporúre peteĩ ary peve."
@@ -212,7 +212,7 @@ function render(s){
  const done=mode==='spent',ready=mode==='ready';
  put('headline',ready?c.headline:done?c.finished:c.title);
  put('summary',ready?c.about:done?c.end:c.error);
- put('action',ready?c.start:done?c.buy+' · US$ 99':c.retry);
+ put('action',ready?c.start:done?c.buy:c.retry);
  put('terms',ready?c.terms:'');
  put('privacy',ready?c.cookie:'');
  if(done)window.scrollTo(0,0);

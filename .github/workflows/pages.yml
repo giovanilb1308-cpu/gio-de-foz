@@ -1,5 +1,7 @@
 name: Site Gio de Foz
 on:
+  push:
+    branches: [main, 'fix/ci-guia-*']
   pull_request:
   workflow_dispatch:
     inputs:
@@ -28,8 +30,13 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+      - run: python3 -m unittest discover -s scripts -p 'test_*.py'
       - run: python3 scripts/check-site.py
-      - run: node --test scripts/site.test.mjs
+      - run: node --import ./scripts/test-no-network.mjs --test scripts/site.test.mjs scripts/languages.test.mjs scripts/trial-ui.test.mjs
+      - run: node --import ./scripts/test-no-network.mjs scripts/previa/test.mjs
   deploy:
     if: github.event_name == 'workflow_dispatch' && github.ref_name == github.event.repository.default_branch
     needs: check

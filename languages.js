@@ -72,7 +72,9 @@
     for (const link of document.querySelectorAll('a[data-guide-link]')) {
       const destination = new URL(link.href);
       destination.searchParams.set('lang', language);
-      link.href = destination.pathname + destination.search + destination.hash;
+      link.href = destination.origin === location.origin
+        ? destination.pathname + destination.search + destination.hash
+        : destination.href;
     }
     for (const stamp of document.querySelectorAll('time[data-gdf-promo-time]')) {
       stamp.textContent = new Intl.DateTimeFormat(language, {dateStyle:'medium', timeStyle:'short', timeZone:'America/Sao_Paulo', hour12:false}).format(new Date(stamp.dateTime));

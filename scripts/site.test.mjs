@@ -48,7 +48,9 @@ test('testes e preferências de privacidade não geram eventos de produção',as
 test('a oferta muda no instante final e um formulário promocional vencido volta à oferta',async t=>{
   const end=Date.parse('2026-12-10T22:20:00.000Z');
   const clock=t.mock.method(Date,'now',()=>end-1);
-  const html=await readFile(new URL('../contratar/app.html',import.meta.url),'utf8');
+  // Keep the expired promotion tied to the HTML that existed at the time.
+  // The current gift page must not be changed to satisfy a historical test.
+  const html=await readFile(new URL('./fixtures/guide-offer-legacy.html.fixture',import.meta.url),'utf8');
   const env={ASSETS:{fetch:async()=>new Response(html,{headers:{'Content-Type':'text/html'}})}};
   const origin='https://www.jaguaretedicasdefoz.com.br';
   let response=await worker.fetch(new Request(origin+'/contratar/app'),env);
@@ -62,6 +64,28 @@ test('a oferta muda no instante final e um formulário promocional vencido volta
   t.mock.method(globalThis,'fetch',async()=>Response.json({ready:true}));
   response=await worker.fetch(new Request(origin+'/pagar/app',{method:'POST',headers:{Origin:origin},body:new URLSearchParams({consent:'yes',promoGDF:'BRL'})}),{});
   assert.equal(response.status,303);assert.equal(response.headers.get('Location'),origin+'/contratar/app');
+});
+
+test('a oferta gratuita atual é servida sem cobrança e conserva o destino do presente e a prévia', async t => {
+  t.mock.method(Date,'now',()=>Date.parse('2026-12-17T12:00:00Z'));
+  const origin='https://www.jaguaretedicasdefoz.com.br';
+  for (const [route,filename] of [['/','index.html'],['/contratar/app','contratar/app.html']]) {
+    const html=await readFile(new URL('../'+filename,import.meta.url),'utf8');
+    const env={ASSETS:{fetch:async()=>new Response(html,{headers:{'Content-Type':'text/html'}})}};
+    for (const country of ['BR','US']) {
+      const request=new Request(origin+route);
+      Object.defineProperty(request,'cf',{value:{country}});
+      const response=await worker.fetch(request,env);
+      assert.equal(response.status,200);
+      const page=await response.text();
+      assert.equal(page,html,'O Worker preserva a página atual; preços não são reescritos.');
+      assert.match(page,/R\$ 0/);
+      assert.match(page,/href="https:\/\/app\.jaguaretedicasdefoz\.com\.br\/"/);
+      assert.match(page,/href="\/guia\/previa\/"/);
+      assert.doesNotMatch(page,/<form\b[^>]*action="\/pagar\/app"/);
+      assert.equal(response.headers.get('Set-Cookie'),null);
+    }
+  }
 });
 
 test('o convite continua privado e preserva a origem de instalação existente',async()=>{

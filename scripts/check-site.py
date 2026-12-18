@@ -8,7 +8,8 @@ import sqlite3
 import re
 
 SITE = Path(__file__).resolve().parents[1]
-OFFERS = {"app": "99,00", "roteiro": "9,02", "assessoria": "35,90", "grupos": "9,02", "momentos": "9,02", "documentos": "9,02"}
+OFFERS = {"roteiro": "9,02", "assessoria": "35,90", "grupos": "9,02", "momentos": "9,02", "documentos": "9,02"}
+GUIDE_GIFT_URL = "https://app.jaguaretedicasdefoz.com.br/"
 LANGUAGES = set("en es gn de fr it zh ja ko".split())
 
 
@@ -30,6 +31,50 @@ class Page(HTMLParser):
         self.text.append(data.strip())
 
 
+def check_guide_offer(hero, offer, *, mode, expected_price=None):
+    """Validate an explicit offer contract; never infer the expected price from HTML.
+
+    The current storefront uses gift. Paid contracts are retained for isolated
+    historical regression tests, without reintroducing a checkout into the gift.
+    """
+    assert mode in {"gift", "paid"}, "Guia: contrato de oferta desconhecido"
+    destination = GUIDE_GIFT_URL if mode == "gift" else "/contratar/app.html"
+    assert [a.get("href") for tag, a in hero.tags if tag == "a" and "data-guide-link" in a] == [
+        "/guia/previa/", destination
+    ], "Guia: a prévia e o destino da oferta devem permanecer no destaque, nesta ordem"
+    assert "Testar a prévia grátis" in hero.text, "Guia: chamada da prévia ausente"
+    assert "/guia/previa/" in offer.refs, "Guia: prévia ausente na página da oferta"
+    assert "Continuar no PayPal" not in offer.text, "Guia: chamada de pagamento incompatível"
+    forms = [attrs for tag, attrs in offer.tags if tag == "form"]
+    if mode == "gift":
+        assert expected_price is None, "Guia: presente não recebe preço de venda"
+        assert "Receber meu presente grátis" in hero.text and "Receber meu presente grátis" in offer.text, "Guia: chamada do presente ausente"
+        assert GUIDE_GIFT_URL in offer.refs, "Guia: destino do presente incorreto"
+        for label, page in [("destaque", hero), ("oferta", offer)]:
+            amounts = set(re.findall(r"(?:US\$|R\$)\s*\d+(?:[.,]\d+)*", " ".join(page.text)))
+            assert amounts == {"R$ 97", "R$ 0"}, f"Guia: {label} deve manter referência R$ 97 e presente R$ 0"
+        assert not forms, "Guia: o presente não deve conter formulário de cobrança"
+        assert not any(urlsplit(ref).path.startswith(("/pagar/", "/api/stripe/checkout/")) for ref in offer.refs), "Guia: o presente não deve encaminhar a uma cobrança"
+        assert "Comprar guia" not in hero.text and "Ir para o pagamento" not in offer.text, "Guia: presente não deve ser apresentado como compra"
+    else:
+        assert expected_price in {"US$ 99,00", "R$ 49,99", "R$ 50,00"}, "Guia: informe explicitamente o preço histórico esperado"
+        assert expected_price in hero.text and expected_price in offer.text, "Guia: preço divergente do contrato histórico"
+        assert "Comprar guia" in hero.text and "Compra única" in hero.text, "Guia: chamada de compra ausente"
+        assert any(f.get("action") == "/pagar/app" and f.get("method") == "post" for f in forms), "Guia: formulário de pagamento ausente"
+        assert "Ir para o pagamento" in offer.text, "Guia: botão de pagamento ausente"
+        assert any(tag == "input" and a.get("name") == "consent" and "required" in a for tag, a in offer.tags), "Guia: aceite obrigatório ausente"
+
+
+def check_service_offer(page, slug, price):
+    forms = [attrs for tag, attrs in page.tags if tag == "form"]
+    assert any(f.get("action") == f"/pagar/{slug}" and f.get("method") == "post" and "hidden" not in f for f in forms), f"{slug}: formulário de pagamento ausente"
+    assert any(tag == "input" and a.get("name") == "consent" and "required" in a for tag, a in page.tags), f"{slug}: aceite obrigatório ausente"
+    assert any(ref.startswith("https://wa.me/") for ref in page.refs), f"{slug}: contato ausente"
+    assert "Continuar no PayPal" not in page.text, slug
+    assert "US$ " + price in page.text, f"{slug}: preço USD divergente"
+    assert any(part.startswith("R$ ") for part in page.text), f"{slug}: preço BRL ausente"
+
+
 def check():
     pages = {path: Page(path) for path in SITE.rglob("*.html")}
     # This asset is served by the existing Cloudflare Worker for /descobrir/*.
@@ -40,7 +85,7 @@ def check():
             if url.netloc or url.scheme or url.path in worker_assets or url.path in {"/invite/", "/gestao/paypal", "/api/stripe/checkout/app", "/api/stripe/checkout/livro"}:
                 continue
             if url.path.startswith("/pagar/"):
-                assert url.path.split("/")[-1] in set(OFFERS) | {"consultoria"}, ref
+                assert url.path.split("/")[-1] in set(OFFERS) | {"app", "consultoria"}, ref
                 continue
             base = SITE if url.path.startswith("/") else path.parent
             dest = (base / unquote(url.path).lstrip("/")).resolve() if url.path else path
@@ -59,30 +104,15 @@ def check():
                 assert (css.parent / ref).is_file(), (css, ref)
 
     home, concierge = pages[SITE / "index.html"], pages[SITE / "concierge/index.html"]
-    # Both Guide controls must be in the hero, in preview-first order.
+    # The gift is the current public offer; historical paid flows stay tested separately.
     hero = (SITE / "index.html").read_text().split('aria-labelledby="hero-titulo">', 1)[1].split('</section>', 1)[0]
-    actions = Page(fragment=hero)
-    assert [a["href"] for tag, a in actions.tags if tag == "a" and "data-guide-link" in a] == [
-        "/guia/previa/", "/contratar/app.html"
-    ]
-    assert "Testar a prévia grátis" in actions.text and "Comprar guia" in actions.text
-    assert "US$ " + OFFERS["app"] in actions.text and "Compra única" in actions.text
+    assert "/contratar/app.html" in home.refs, "Guia: página da oferta ausente na navegação"
+    check_guide_offer(Page(fragment=hero), pages[SITE / "contratar/app.html"], mode="gift")
     for slug, price in OFFERS.items():
         link = f"/contratar/{slug}.html"
         assert link in home.refs, link
         page = pages[SITE / link.lstrip("/")]
-        forms = [attrs for tag, attrs in page.tags if tag == "form"]
-        if slug == "app":
-            assert any(f.get("action") == "/pagar/app" and f.get("method") == "post" for f in forms)
-            assert "Ir para o pagamento" in page.text
-            assert any(tag == "input" and attrs.get("name") == "consent" and "required" in attrs for tag, attrs in page.tags)
-        else:
-            assert any(f.get("action") == f"/pagar/{slug}" and f.get("method") == "post" and "hidden" not in f for f in forms)
-            assert any(ref.startswith("https://wa.me/") for ref in page.refs)
-        assert "Continuar no PayPal" not in page.text
-        assert "US$ " + price in page.text, slug
-        if slug != "app":
-            assert any(part.startswith("R$ ") for part in page.text), slug
+        check_service_offer(page, slug, price)
     assert "https://painel.giodefoz.com.br/api/stripe/livraria" in home.refs
     legacy_brand = re.compile(r"gio[\s_.-]*(?:de[\s_.-]*)?foz|\bGDF\b(?!-)", re.I)
     for path,page in pages.items():
