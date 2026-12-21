@@ -16,7 +16,9 @@
     "/scripts*",
     "/wrangler*",
     "/gestao/paypal",
-    "/"
+    "/",
+    "/app",
+    "/app/*"
   ],
   "exclude": []
 }

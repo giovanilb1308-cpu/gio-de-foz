@@ -631,11 +631,13 @@ async function inviteGate(req,env,url){
   const setCookie=device?null:'__Host-guia-teste='+hex(crypto.getRandomValues(new Uint8Array(32)))+'; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age=31536000';
   if(!device)device=setCookie.match(/=([a-f0-9]{64});/)[1];
   const cookieHeaders=setCookie?{'Set-Cookie':setCookie}:{};
-  const target=new URL('https://gdf-guia-de-bolso-aeb.giovanilb1308.chatgpt.site/');
-  target.pathname='/i/'+gift[1]+'/'+gift[2]+'/';
+  const target=new URL('https://app.jaguaretedicasdefoz.com.br/');
   const language=url.searchParams.get('lang');
   if(['pt','es','en','gn','de','fr','zh','it','ja','ko'].includes(language))target.searchParams.set('lang',language);
-  const go=()=>new Response(null,{status:302,headers:{Location:target.href,'Cache-Control':'private, no-store','Referrer-Policy':'no-referrer','X-Robots-Tag':'noindex, nofollow, noarchive',...cookieHeaders}});
+  // Convite "p" = acesso de quem já comprou (integral, sem trava de 30 min).
+  // Demais convites = cortesia/amostra de 30 minutos vinculada a e-mail + aparelho.
+  const paid=gift[1].startsWith('p');
+  const go=()=>new Response(null,{status:302,headers:{Location:target.href,'Cache-Control':'private, no-store','Referrer-Policy':'no-referrer','X-Robots-Tag':'noindex, nofollow, noarchive',...cookieHeaders,'Set-Cookie':appCookie(url,paid?'full':'cortesia',device,inviteHash)}});
   const form=(msg='')=>invitePage('App de cuidado e segurança do viajante',
     '<p class="offer-description">Você ganhou uma cortesia da Jaguaretê: <strong>30 minutos</strong> de uso do app que cuida de você e da sua segurança na Tríplice Fronteira.</p>'
     +'<p>A cortesia é <strong>intransferível</strong> e fica vinculada ao seu e-mail e a este aparelho. O tempo continua correndo se você sair; ao fim dos 30 minutos, o acesso trava.</p>'
@@ -664,11 +666,60 @@ async function inviteGate(req,env,url){
     if(data.state==='email_invalid')return form('Esse e-mail não parece válido. Confira e tente de novo.');
     return invitePage('Cortesia temporariamente indisponível','<p>Tente de novo em alguns minutos ou fale com a Jaguaretê.</p>'+inviteWhats,503,cookieHeaders);
   }
+  if(paid)return go();
   const data=await trial('invite_check');
   if(data.state==='active')return go();
   if(data.state==='spent')return spent();
   if(data.state==='email_used')return used();
   return form();
+}
+
+
+// App migrado para a nossa infra: app.jaguaretedicasdefoz.com.br só abre com
+// sessão válida emitida pelo gate (amostra/cortesia de 30 min ou acesso integral
+// de quem já comprou). Endereço direto sem sessão cai na página da amostra.
+function appCookie(url,type,device,inviteHash){
+  const domain=url.hostname.endsWith('jaguaretedicasdefoz.com.br')?'; Domain=.jaguaretedicasdefoz.com.br':'';
+  return 'gdf-app=v1.'+type+'.'+device+'.'+inviteHash+'; Path=/'+domain+'; Secure; HttpOnly; SameSite=Lax; Max-Age=2592000';
+}
+async function appSession(req,env){
+  const raw=(req.headers.get('Cookie')||'').match(/(?:^|;\s*)gdf-app=v1\.(amostra|cortesia|full)\.([a-f0-9]{64})\.([a-f0-9]{64}|-)(?:;|$)/);
+  if(!raw)return {state:'none'};
+  const [,type,device,inviteHash]=raw;
+  if(type==='full')return {state:'full'};
+  if(!env.GUIA_TRIAL)return {state:'unavailable'};
+  const action=type==='cortesia'?'invite_check':'status';
+  const res=await env.GUIA_TRIAL.fetch('https://guia.internal/',{method:'POST',body:JSON.stringify({device,action,lang:'pt',email:'',invite:inviteHash==='-'?'':inviteHash})});
+  if(!res.ok)return {state:'unavailable'};
+  const data=await res.json();
+  if(data.state==='active')return {state:'active',remaining:data.remaining};
+  return {state:data.state==='spent'?'spent':'none'};
+}
+async function appGate(req,env,url){
+  const session=await appSession(req,env);
+  if(url.pathname==='/app/status'){
+    if(session.state==='full')return json({state:'full'});
+    if(session.state==='active')return json({state:'active',remaining:session.remaining});
+    return json({state:session.state},session.state==='unavailable'?503:403);
+  }
+  if(session.state==='spent'){
+    return invitePage('Sua amostra terminou','<p>Os 30 minutos acabaram e o acesso travou. Para continuar com a Jaguaretê cuidando da sua viagem e da sua segurança, fale com a gente pelo WhatsApp.</p>'+inviteWhats);
+  }
+  if(session.state!=='active'&&session.state!=='full'){
+    return new Response(null,{status:302,headers:{Location:'https://www.jaguaretedicasdefoz.com.br/contratar/app','Cache-Control':'private, no-store','Referrer-Policy':'no-referrer','X-Robots-Tag':'noindex, nofollow, noarchive'}});
+  }
+  const path=url.pathname==='/'?'/app/index.html':url.pathname;
+  if(!path.startsWith('/app/')&&path!=='/assets/jaguarete-avatar.webp'&&path!=='/assets/jaguarete-cataratas-capa.webp'){
+    return new Response(null,{status:302,headers:{Location:'https://app.jaguaretedicasdefoz.com.br/','Cache-Control':'private, no-store'}});
+  }
+  const assetUrl=new URL(path,url.origin);
+  const res=await env.ASSETS.fetch(new Request(assetUrl,{method:req.method,headers:req.headers}));
+  const headers=new Headers(res.headers);
+  headers.set('Cache-Control','private, no-store');
+  headers.set('Referrer-Policy','no-referrer');
+  headers.set('X-Content-Type-Options','nosniff');
+  headers.set('X-Robots-Tag','noindex, nofollow, noarchive');
+  return new Response(req.method==='HEAD'?null:res.body,{status:res.status,headers});
 }
 
 // Isolated free preview. Never forward a paid session, order, or supplied phone number.
@@ -692,10 +743,13 @@ async function previewAccess(req,env,url){
   }
   const res=await env.GUIA_TRIAL.fetch('https://guia.internal/',{method:'POST',body:JSON.stringify({device:id,action,lang,email})});
   if(!res.ok)return json({state:'unavailable'},503);
-  return json(await res.json());
+  const data=await res.json();
+  const extra=data.state==='active'?{'Set-Cookie':appCookie(url,'amostra',id,'-')}:{};
+  return json(data,200,extra);
 }
 
 const pagesGDFOriginal = {async fetch(req,env){const url=new URL(req.url);try{
+ if(url.hostname==='app.jaguaretedicasdefoz.com.br')return await appGate(req,env,url);
  if(url.pathname==='/api/guia/teste')return await previewAccess(req,env,url);
  if(url.pathname==='/api/metricas')return await storefrontMetric(req,url);
  if(url.pathname==='/pagar/app' || url.pathname==='/api/guia/instalar')return await guidePayment(req,url);
