@@ -625,7 +625,12 @@ async function previewAccess(req,env,url){
     const browser=hex(crypto.getRandomValues(new Uint8Array(32)));
     return json({state:'ready'},200,{'Set-Cookie':'__Host-guia-teste='+browser+'; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age=31536000'});
   }
-  const res=await env.GUIA_TRIAL.fetch('https://guia.internal/',{method:'POST',body:JSON.stringify({device:id,action,lang})});
+  let email='';
+  if(action==='start'){
+    try{ const data=await req.json(); email=typeof data?.email==='string'?data.email.trim().toLowerCase():''; }catch{ email=''; }
+    if(!/^[a-z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)+$/.test(email)||email.length>254)return json({state:'email_invalid'},400);
+  }
+  const res=await env.GUIA_TRIAL.fetch('https://guia.internal/',{method:'POST',body:JSON.stringify({device:id,action,lang,email})});
   if(!res.ok)return json({state:'unavailable'},503);
   return json(await res.json());
 }

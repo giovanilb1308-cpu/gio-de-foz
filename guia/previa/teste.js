@@ -6,7 +6,9 @@ const copy={
   "headline": "De Foz, qual é o seu próximo destino?",
   "about": "Explore três trajetos e compare o custo do ônibus com o de um carro para o seu grupo.",
   "start": "Começar meus 30 minutos",
-  "terms": "Amostra intransferível: um teste por navegador, sem cadastro e sem cobrança automática. O tempo continua correndo se você sair; ao fim dos 30 minutos, trava.",
+  "terms": "Amostra intransferível: um teste por e-mail e navegador, com e-mail válido e sem cobrança automática. O tempo continua correndo se você sair; ao fim dos 30 minutos, trava.",
+  "email": "Informe um e-mail válido para começar.",
+  "emailUsed": "Este e-mail já usou a amostra. Ela é intransferível: fale com a Jaguaretê pelo WhatsApp para continuar.",
   "buy": "Falar com a Jaguaretê no WhatsApp",
   "recover": "Já comprei. Acessar o guia",
   "finished": "Sua amostra terminou",
@@ -214,6 +216,7 @@ function render(s){
  put('summary',ready?c.about:done?c.end:c.error);
  put('action',ready?c.start:done?c.buy:c.retry);
  put('terms',ready?c.terms:'');
+ const ew=$('emailWrap'); if(ew)ew.hidden=!ready;
  put('privacy',ready?c.cookie:'');
  if(done)window.scrollTo(0,0);
 }
@@ -221,9 +224,12 @@ async function call(action){
  const token=++serial,start=performance.now();
  $('action').disabled=true;busy=true;
  try{
-  const response=await fetch('/api/guia/teste?lang='+lang,{method:'POST',headers:{'X-Guia-Action':action},cache:'no-store',credentials:'same-origin',signal:AbortSignal.timeout(9000)});
+  const email=($('email')?.value||'').trim();
+  const response=await fetch('/api/guia/teste?lang='+lang,{method:'POST',headers:{'X-Guia-Action':action,'Content-Type':'application/json'},body:JSON.stringify(action==='start'?{email}:{}),cache:'no-store',credentials:'same-origin',signal:AbortSignal.timeout(9000)});
   const data=await response.json();
   if(token!==serial)return;
+  if(data.state==='email_invalid'||data.state==='email_required'){render({state:'ready'});put('terms',words.email||words.terms);$('email')?.focus();return}
+  if(data.state==='email_used'){render({state:'ready'});put('terms',words.emailUsed||words.terms);return}
   if(!response.ok)throw Error();
   if(data.state==='active')active(data,performance.now()-start);
   else render(data);
@@ -233,6 +239,7 @@ async function call(action){
 $('action').addEventListener('click',()=>{
  if(busy)return;
  if(mode==='spent'){document.querySelector('a.buy').click();return}
+ if(mode==='ready'){const input=$('email');if(!input||!input.checkValidity()){put('terms',words.email||words.terms);input?.focus();input?.reportValidity();return}}
  call(mode==='ready'?'start':'status');
 });
 for(const k of ['origin','dest'])$(k).addEventListener('change',()=>{route();$('unit').value=$('car').value='';calculate()});
