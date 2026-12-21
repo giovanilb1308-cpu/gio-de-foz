@@ -1959,9 +1959,9 @@
     "en": "Continue to payment",
     "es": "Ir al pago"
   },
-  "O preço é definido em reais. O valor em dólares é aproximado. Confira a moeda e o total na Kiwify antes de pagar.": {
-    "en": "The price is set in Brazilian reais. The US dollar amount is an estimate. Check the currency and total on Kiwify before paying.",
-    "es": "El precio se fija en reales brasileños. El importe en dólares es aproximado. Revisa la moneda y el total en Kiwify antes de pagar."
+  "O preço é definido em reais. O valor em dólares é aproximado. Confira a moeda e o total no link de pagamento antes de pagar.": {
+    "en": "The price is set in Brazilian reais. The US dollar amount is an estimate. Check the currency and total on the payment link before paying.",
+    "es": "El precio se fija en reales brasileños. El importe en dólares es aproximado. Revisa la moneda y el total en el enlace de pago antes de pagar."
   },
   "Após pagar, envie o número do pedido pelo WhatsApp da Jaguaretê para combinar o atendimento.": {
     "en": "After paying, send your order number to Jaguaretê on WhatsApp to arrange your service.",
@@ -1991,9 +1991,9 @@
     "en": "View price and purchase details",
     "es": "Ver precio y condiciones"
   },
-  "Você paga uma única vez na Kiwify e pode conferir a moeda e o total antes de concluir.": {
-    "en": "Pay once through Kiwify. You can review the currency and total before you pay.",
-    "es": "El pago se realiza una sola vez en Kiwify. Podés revisar la moneda y el total antes de pagar."
+  "Você paga uma única vez pelo link de pagamento e pode conferir a moeda e o total antes de concluir.": {
+    "en": "Pay once through the payment link. You can review the currency and total before you pay.",
+    "es": "El pago se realiza una sola vez en el enlace de pago. Podés revisar la moneda y el total antes de pagar."
   },
   "Após a aprovação, instale o guia no celular e ative o acesso com o e-mail da compra e o número completo do pedido.": {
     "en": "Once payment is approved, install the guide on your phone. Use your purchase email and full order number to activate it.",
@@ -2135,9 +2135,9 @@
     "en": "Contact the team through WhatsApp if you need help finding your order, installing the guide or restoring access.",
     "es": "Contacta al equipo por WhatsApp si necesitas ayuda para localizar el pedido, instalar la guía o recuperar el acceso."
   },
-  "Depois da aprovação do pagamento, abra a página de recuperação com o e-mail da compra e a referência ou ID completo do pedido Kiwify.": {
-    "en": "Once payment is approved, open the recovery page with the email used for the purchase and the reference or full Kiwify order ID.",
-    "es": "Después de aprobarse el pago, abre la página de recuperación con el correo de la compra y la referencia o el ID completo del pedido Kiwify."
+  "Depois da aprovação do pagamento, abra a página de recuperação com o e-mail da compra e a referência ou ID completo do pedido.": {
+    "en": "Once payment is approved, open the recovery page with the email used for the purchase and the reference or full order ID.",
+    "es": "Después de aprobarse el pago, abre la página de recuperación con el correo de la compra y la referencia o el ID completo del pedido."
   },
   "Abra o link de acesso no celular que você vai usar e siga as instruções de instalação na tela.": {
     "en": "Open the access link on the phone you will use and follow the installation instructions on screen.",
@@ -2163,13 +2163,13 @@
     "en": "Restore access to an already approved purchase.",
     "es": "Recupera el acceso de una compra ya aprobada."
   },
-  "Referência ou ID completo do pedido Kiwify": {
-    "en": "Kiwify order reference or full ID",
-    "es": "Referencia o ID completo del pedido Kiwify"
+  "Referência ou ID completo do pedido": {
+    "en": "order reference or full ID",
+    "es": "Referencia o ID completo del pedido"
   },
-  "Use a referência do pedido ou o identificador completo da compra Kiwify. Se não localizar esse dado, peça ajuda pelo WhatsApp.": {
-    "en": "Use the order reference or full Kiwify purchase ID. If you cannot find it, ask for help through WhatsApp.",
-    "es": "Usa la referencia del pedido o el identificador completo de la compra Kiwify. Si no lo encuentras, pide ayuda por WhatsApp."
+  "Use a referência do pedido ou o identificador completo da compra. Se não localizar esse dado, peça ajuda pelo WhatsApp.": {
+    "en": "Use the order reference or full purchase ID. If you cannot find it, ask for help through WhatsApp.",
+    "es": "Usa la referencia del pedido o el identificador completo de la compra. Si no lo encuentras, pide ayuda por WhatsApp."
   },
   "Próximo passo": {
     "en": "Next step",
@@ -2450,5 +2450,9 @@
   "Acessar o guia": {
     "en": "Open the guide",
     "es": "Acceder a la guía"
+  },
+  "App de cuidado e segurança do viajante": {
+    "en": "Traveler care and safety app",
+    "es": "App de cuidado y seguridad del viajero"
   }
 }

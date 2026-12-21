@@ -37,7 +37,22 @@ def check_guide_offer(hero, offer, *, mode, expected_price=None):
     The current storefront uses gift. Paid contracts are retained for isolated
     historical regression tests, without reintroducing a checkout into the gift.
     """
-    assert mode in {"gift", "paid"}, "Guia: contrato de oferta desconhecido"
+    assert mode in {"gift", "paid", "amostra"}, "Guia: contrato de oferta desconhecido"
+    if mode == "amostra":
+        assert expected_price is None, "Amostra: não recebe preço de venda"
+        assert [a.get("href") for tag, a in hero.tags if tag == "a" and "data-guide-link" in a] == [
+            "/guia/previa/", "/contratar/app.html"
+        ], "Amostra: prévia e página da amostra devem permanecer no destaque, nesta ordem"
+        assert "Começar amostra de 30 minutos" in hero.text, "Amostra: chamada ausente no destaque"
+        assert "/guia/previa/" in offer.refs, "Amostra: prévia ausente na página da oferta"
+        for label, page in [("destaque", hero), ("oferta", offer)]:
+            text = " ".join(page.text)
+            assert "30 minutos" in text and "intransferível" in text, f"Amostra: {label} deve citar 30 minutos e intransferível"
+            assert "Kiwify" not in text and "Guia do Viajante" not in text, f"Amostra: {label} sem nome do produto nem plataforma de pagamento"
+            assert not re.search(r"(?:US\$|R\$)\s*\d", text), f"Amostra: {label} não deve exibir preço"
+        assert not [attrs for tag, attrs in offer.tags if tag == "form"], "Amostra: não deve conter formulário de cobrança"
+        assert not any(urlsplit(ref).path.startswith(("/pagar/", "/api/stripe/checkout/")) for ref in offer.refs), "Amostra: não deve encaminhar a uma cobrança"
+        return
     destination = GUIDE_GIFT_URL if mode == "gift" else "/contratar/app.html"
     assert [a.get("href") for tag, a in hero.tags if tag == "a" and "data-guide-link" in a] == [
         "/guia/previa/", destination
@@ -104,10 +119,10 @@ def check():
                 assert (css.parent / ref).is_file(), (css, ref)
 
     home, concierge = pages[SITE / "index.html"], pages[SITE / "concierge/index.html"]
-    # The gift is the current public offer; historical paid flows stay tested separately.
+    # The free 30-minute sample is the current public offer; gift/paid flows stay tested separately.
     hero = (SITE / "index.html").read_text().split('aria-labelledby="hero-titulo">', 1)[1].split('</section>', 1)[0]
     assert "/contratar/app.html" in home.refs, "Guia: página da oferta ausente na navegação"
-    check_guide_offer(Page(fragment=hero), pages[SITE / "contratar/app.html"], mode="gift")
+    check_guide_offer(Page(fragment=hero), pages[SITE / "contratar/app.html"], mode="amostra")
     for slug, price in OFFERS.items():
         link = f"/contratar/{slug}.html"
         assert link in home.refs, link
@@ -120,6 +135,7 @@ def check():
         assert any(tag == "link" and attrs.get("rel") == "icon" and attrs.get("href") == "/assets/jaguarete-avatar.webp" for tag, attrs in page.tags), path
         assert not any("instagram.com/giodefoz" in ref for ref in page.refs), path
         assert not any("pay.kiwify" in ref.lower() for ref in page.refs), path
+        assert not any("kiwify" in part.lower() for part in page.text), path
         route = path.relative_to(SITE).as_posix()
         if route == "planejar/cataratas/index.html":
             # The calculator owns its three translations and its selector.
