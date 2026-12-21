@@ -611,6 +611,66 @@ async function storefrontMetric(request,url) {
   } catch {return done(502);}
 }
 
+
+// Cortesia: e-mail válido + 30 minutos de uso, intransferível, depois trava.
+// O relógio e o vínculo (convite + e-mail + navegador) ficam no worker da prévia.
+function invitePage(title,body,status=200,extraHeaders={}){
+  const html='<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>'+title+' | Jaguaretê Dicas de Foz</title><link rel="icon" href="/assets/jaguarete-avatar.webp"><link rel="stylesheet" href="/style.css"></head><body class="offer-page"><main class="offer-wrap"><a class="offer-back" href="/">Jaguaretê Dicas de Foz</a><div class="offer-copy"><p class="kicker">Cortesia · amostra gratuita e intransferível</p><h1>'+title+'</h1>'+body+'</div></main></body></html>';
+  return new Response(html,{status,headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'private, no-store','Referrer-Policy':'no-referrer','X-Robots-Tag':'noindex, nofollow, noarchive',...extraHeaders}});
+}
+const inviteWhats='<p><a class="btn dark" href="https://wa.me/5545999896000?text=Quero%20continuar%20com%20o%20app%20de%20cuidado%20e%20seguran%C3%A7a%20do%20viajante">Falar com a Jaguaretê no WhatsApp</a></p>';
+async function inviteGate(req,env,url){
+  const root=url.pathname==='/invite'||url.pathname==='/invite/';
+  if(root)return new Response(null,{status:302,headers:{Location:'/contratar/app','Cache-Control':'private, no-store','Referrer-Policy':'no-referrer','X-Robots-Tag':'noindex, nofollow, noarchive'}});
+  const gift=/^\/invite\/(00|0[1-9]|10|[cp][0-9a-f]{32})\/([0-9a-f]{64})\/?$/.exec(url.pathname);
+  if(!gift)return invitePage('Convite inválido','<p>Este link de cortesia não é válido. Confira o link que você recebeu ou fale com a Jaguaretê.</p>'+inviteWhats,404);
+  if(!['GET','HEAD','POST'].includes(req.method))return new Response('Method not allowed',{status:405,headers:{Allow:'GET, HEAD, POST'}});
+  if(!env.GUIA_TRIAL)return invitePage('Cortesia temporariamente indisponível','<p>Tente de novo em alguns minutos ou fale com a Jaguaretê.</p>'+inviteWhats,503);
+  const inviteHash=await digest('guia-cortesia-v1:'+gift[1]+'/'+gift[2]);
+  let device=(req.headers.get('Cookie')||'').match(/(?:^|;\s*)__Host-guia-teste=([a-f0-9]{64})(?:;|$)/)?.[1];
+  const setCookie=device?null:'__Host-guia-teste='+hex(crypto.getRandomValues(new Uint8Array(32)))+'; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age=31536000';
+  if(!device)device=setCookie.match(/=([a-f0-9]{64});/)[1];
+  const cookieHeaders=setCookie?{'Set-Cookie':setCookie}:{};
+  const target=new URL('https://gdf-guia-de-bolso-aeb.giovanilb1308.chatgpt.site/');
+  target.pathname='/i/'+gift[1]+'/'+gift[2]+'/';
+  const language=url.searchParams.get('lang');
+  if(['pt','es','en','gn','de','fr','zh','it','ja','ko'].includes(language))target.searchParams.set('lang',language);
+  const go=()=>new Response(null,{status:302,headers:{Location:target.href,'Cache-Control':'private, no-store','Referrer-Policy':'no-referrer','X-Robots-Tag':'noindex, nofollow, noarchive',...cookieHeaders}});
+  const form=(msg='')=>invitePage('App de cuidado e segurança do viajante',
+    '<p class="offer-description">Você ganhou uma cortesia da Jaguaretê: <strong>30 minutos</strong> de uso do app que cuida de você e da sua segurança na Tríplice Fronteira.</p>'
+    +'<p>A cortesia é <strong>intransferível</strong> e fica vinculada ao seu e-mail e a este aparelho. O tempo continua correndo se você sair; ao fim dos 30 minutos, o acesso trava.</p>'
+    +(msg?'<p role="alert"><strong>'+msg+'</strong></p>':'')
+    +'<form method="post"><label for="email" style="display:block;font-weight:600;margin:.8em 0 .3em">Seu e-mail válido</label>'
+    +'<input id="email" name="email" type="email" required autocomplete="email" inputmode="email" placeholder="voce@exemplo.com" style="font:inherit;padding:.7em;width:100%;max-width:26em;box-sizing:border-box;border:1px solid #999;border-radius:.5em">'
+    +'<p><button class="btn dark" type="submit">Começar meus 30 minutos</button></p></form>',200,cookieHeaders);
+  const spent=()=>invitePage('Sua cortesia terminou',
+    '<p>Os 30 minutos acabaram e o acesso travou. Para continuar com a Jaguaretê cuidando da sua viagem e da sua segurança, fale com a gente pelo WhatsApp.</p>'+inviteWhats,200,cookieHeaders);
+  const used=()=>invitePage('Cortesia já vinculada',
+    '<p>Esta cortesia já foi vinculada a outro e-mail ou aparelho e é intransferível. Se foi você, abra o link no mesmo aparelho e com o mesmo e-mail; senão, fale com a Jaguaretê.</p>'+inviteWhats,200,cookieHeaders);
+  async function trial(action,email){
+    const res=await env.GUIA_TRIAL.fetch('https://guia.internal/',{method:'POST',body:JSON.stringify({device,action,lang:'pt',email:email||'',invite:inviteHash})});
+    if(!res.ok)return {state:'unavailable'};
+    return await res.json();
+  }
+  if(req.method==='POST'){
+    if(req.headers.get('Origin')!==url.origin)return invitePage('Convite inválido','<p>Confira o link que você recebeu.</p>'+inviteWhats,403,cookieHeaders);
+    const formData=await req.formData().catch(()=>null);
+    const email=String(formData?.get('email')||'').trim().toLowerCase();
+    if(!/^[a-z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)+$/.test(email)||email.length>254)return form('Informe um e-mail válido para começar.');
+    const data=await trial('invite',email);
+    if(data.state==='active')return go();
+    if(data.state==='spent')return spent();
+    if(data.state==='email_used')return used();
+    if(data.state==='email_invalid')return form('Esse e-mail não parece válido. Confira e tente de novo.');
+    return invitePage('Cortesia temporariamente indisponível','<p>Tente de novo em alguns minutos ou fale com a Jaguaretê.</p>'+inviteWhats,503,cookieHeaders);
+  }
+  const data=await trial('invite_check');
+  if(data.state==='active')return go();
+  if(data.state==='spent')return spent();
+  if(data.state==='email_used')return used();
+  return form();
+}
+
 // Isolated free preview. Never forward a paid session, order, or supplied phone number.
 async function previewAccess(req,env,url){
   const site='https://www.jaguaretedicasdefoz.com.br';
@@ -662,15 +722,7 @@ const pagesGDFOriginal = {async fetch(req,env){const url=new URL(req.url);try{
    return json({ valid: await acceptedConsultation(req, env, b.reference) });
  }
  if(url.pathname==='/invite'||url.pathname.startsWith('/invite/')){
-   if(req.method!=='GET'&&req.method!=='HEAD')return new Response('Method not allowed',{status:405,headers:{Allow:'GET, HEAD'}});
-   const root=url.pathname==='/invite'||url.pathname==='/invite/';
-   const gift=/^\/invite\/(00|0[1-9]|10|[cp][0-9a-f]{32})\/([0-9a-f]{64})\/?$/.exec(url.pathname);
-   if(!root&&!gift)return new Response('Convite inválido',{status:404,headers:{'Cache-Control':'no-store'}});
-   const target=new URL('https://gdf-guia-de-bolso-aeb.giovanilb1308.chatgpt.site/');
-   if(gift)target.pathname='/i/'+gift[1]+'/'+gift[2]+'/';
-   const language=url.searchParams.get('lang');
-   if(['pt','es','en','gn','de','fr','zh','it','ja','ko'].includes(language))target.searchParams.set('lang',language);
-   return new Response(null,{status:302,headers:{'Location':target.href,'Cache-Control':'private, no-store','Referrer-Policy':'no-referrer','X-Robots-Tag':'noindex, nofollow, noarchive'}});
+   return await inviteGate(req,env,url);
  }
 
  const internal = ['/README.md', '/DEPLOY.md', '/.github', '/database', '/scripts'];
