@@ -637,10 +637,14 @@ async function inviteGate(req,env,url){
   // Convite "p" = acesso de quem já comprou (integral, sem trava de 30 min).
   // Demais convites = cortesia/amostra de 30 minutos vinculada a e-mail + aparelho.
   const paid=gift[1].startsWith('p');
-  const go=()=>new Response(null,{status:302,headers:{Location:target.href,'Cache-Control':'private, no-store','Referrer-Policy':'no-referrer','X-Robots-Tag':'noindex, nofollow, noarchive',...cookieHeaders,'Set-Cookie':appCookie(url,paid?'full':'cortesia',device,inviteHash)}});
+  const go=()=>{const headers=new Headers({Location:target.href,'Cache-Control':'private, no-store','Referrer-Policy':'no-referrer','X-Robots-Tag':'noindex, nofollow, noarchive'});
+    if(setCookie)headers.append('Set-Cookie',setCookie);
+    headers.append('Set-Cookie',appCookie(url,paid?'full':'cortesia',device,inviteHash));
+    return new Response(null,{status:302,headers});};
   const form=(msg='')=>invitePage('App de cuidado e segurança do viajante',
     '<p class="offer-description">Você ganhou uma cortesia da Jaguaretê: <strong>30 minutos</strong> de uso do app que cuida de você e da sua segurança na Tríplice Fronteira.</p>'
     +'<p>A cortesia é <strong>intransferível</strong> e fica vinculada ao seu e-mail e a este aparelho. O tempo continua correndo se você sair; ao fim dos 30 minutos, o acesso trava.</p>'
+    +'<p>Não enviamos e-mail de confirmação: informe um e-mail válido e o acesso abre na hora, neste aparelho.</p>'
     +(msg?'<p role="alert"><strong>'+msg+'</strong></p>':'')
     +'<form method="post"><label for="email" style="display:block;font-weight:600;margin:.8em 0 .3em">Seu e-mail válido</label>'
     +'<input id="email" name="email" type="email" required autocomplete="email" inputmode="email" placeholder="voce@exemplo.com" style="font:inherit;padding:.7em;width:100%;max-width:26em;box-sizing:border-box;border:1px solid #999;border-radius:.5em">'
@@ -655,7 +659,15 @@ async function inviteGate(req,env,url){
     return await res.json();
   }
   if(req.method==='POST'){
-    if(req.headers.get('Origin')!==url.origin)return invitePage('Convite inválido','<p>Confira o link que você recebeu.</p>'+inviteWhats,403,cookieHeaders);
+    // Webviews de apps (ex.: abrir o link dentro de outro aplicativo) nem sempre
+    // mandam Origin no POST do formulário. Rejeitar por ausência de Origin
+    // derrubava convite válido com "Convite inválido". Só bloqueia origem
+    // presente e estranha (CSRF de outro site), aceitando apex e www.
+    const origin=req.headers.get('Origin');
+    const referer=req.headers.get('Referer')||'';
+    const ownOrigins=['https://jaguaretedicasdefoz.com.br','https://www.jaguaretedicasdefoz.com.br',url.origin];
+    const originOk=!origin||origin==='null'||ownOrigins.includes(origin)||ownOrigins.some(o=>referer.startsWith(o+'/'));
+    if(!originOk)return invitePage('Convite inválido','<p>Confira o link que você recebeu.</p>'+inviteWhats,403,cookieHeaders);
     const formData=await req.formData().catch(()=>null);
     const email=String(formData?.get('email')||'').trim().toLowerCase();
     if(!/^[a-z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)+$/.test(email)||email.length>254)return form('Informe um e-mail válido para começar.');
